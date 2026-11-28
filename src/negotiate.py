@@ -1,8 +1,9 @@
 """Runs one negotiation (design.md, section 8): customer vs sales, with the pricing
 analyst helping sales and the risk reviewer checking every sales offer.
 
-Usage:  python src/negotiate.py midmerit          (setup A, the baseline)
+Usage:  python src/negotiate.py midmerit          (setup A, the baseline persona)
         python src/negotiate.py midmerit B        (any setup in configs/setups.yaml)
+        python src/negotiate.py midmerit B 7      (seed 7: a varied version of the persona)
         persona: industrial, midmerit, peaking or datacentre
 """
 import truststore
@@ -20,14 +21,16 @@ from config import load_settings, load_personas, load_setups
 from agents import make_customer, make_sales, make_pricing_analyst, make_risk_reviewer
 from scoring import provider_score, customer_score, check_risk_rules
 from events import EventLog
+from scenarios import make_scenario
 
 S = load_settings()
 LOG_DIR = Path(__file__).resolve().parent.parent / "logs"
 MAX_REVIEWS_PER_TURN = 3      # blocked attempts allowed per sales turn before it counts as no deal
 
 
-def run_negotiation(persona_key: str, setup: str = "A") -> dict:
-    persona = load_personas()["personas"][persona_key]
+def run_negotiation(persona_key: str, setup: str = "A", seed=None) -> dict:
+    # No seed: the base persona. With a seed: a varied scenario (same seed = same scenario in every setup)
+    persona = make_scenario(persona_key, seed) if seed is not None else load_personas()["personas"][persona_key]
     cfg = load_setups()[setup]
     model = cfg["model"]
     analyst = make_pricing_analyst(persona, model) if cfg["pricing_analyst"] else None
@@ -35,13 +38,18 @@ def run_negotiation(persona_key: str, setup: str = "A") -> dict:
     customer = make_customer(persona, cfg["customer_calculator"], model)
     sales = make_sales(persona, analyst, cfg["sales_calculator"], reviewer is not None, model)
     print(f"Setup {setup}: {cfg['description']} ({model})")
+    if seed is not None:
+        print(f"Scenario seed {seed}: {persona['hours_per_year']:,} h/yr, ${persona['downtime_cost_per_hour']:,.0f}/h downtime, budget x{persona['budget_multiplier']}")
 
-    run_id = f"{setup}_{persona_key}_{datetime.now():%Y%m%d_%H%M%S}"
+    seed_part = f"s{seed}_" if seed is not None else ""
+    run_id = f"{setup}_{persona_key}_{seed_part}{datetime.now():%Y%m%d_%H%M%S}"
     log = EventLog(run_id, persona_key, setup)
     log.add("negotiation_start", "system", 0, max_rounds=S["max_rounds"],
             description=cfg["description"], model=model,
             agents=["customer", "sales"] + (["pricing_analyst"] if analyst else []) + (["risk_reviewer"] if reviewer else []),
-            customer_calculator=cfg["customer_calculator"], sales_calculator=cfg["sales_calculator"])
+            customer_calculator=cfg["customer_calculator"], sales_calculator=cfg["sales_calculator"],
+            seed=seed, scenario={k: persona[k] for k in ("hours_per_year", "starts_per_year", "usage_uncertainty",
+                                                         "downtime_cost_per_hour", "budget_multiplier")})
 
     deal, sales_offer, customer_counter = None, None, None
     to_sales = "The customer is ready. Open the negotiation with your first offer."
@@ -131,14 +139,14 @@ def run_negotiation(persona_key: str, setup: str = "A") -> dict:
 
     # --- Results ---
     print("\n" + "=" * 70)
-    result = {"run_id": run_id, "persona": persona_key, "setup": setup, "rounds": round_no,
+    result = {"run_id": run_id, "persona": persona_key, "setup": setup, "seed": seed, "rounds": round_no,
               "deal": deal.model_dump() if deal else None}
     if deal:
         prov, cust = provider_score(deal, persona), customer_score(deal, persona)
         result.update({"provider_profit_m": round(prov["profit"] / 1e6, 2), "margin": round(prov["margin"], 4),
                        "customer_value_m": round(cust["value"] / 1e6, 2), "within_budget": cust["within_budget"],
                        "rules_broken": check_risk_rules(deal, persona)})
-        log.add("deal_closed", "system", round_no, **{k: v for k, v in result.items() if k not in ("run_id", "persona", "setup")})
+        log.add("deal_closed", "system", round_no, **{k: v for k, v in result.items() if k not in ("run_id", "persona", "setup", "seed")})
         print(f"DEAL after {round_no} round(s): {deal.summary()}")
         print(f"  Provider score: ${result['provider_profit_m']}M profit, margin {prov['margin']:.1%}")
         print(f"  Customer score: ${result['customer_value_m']}M savings vs walk-away, within budget: {cust['within_budget']}")
@@ -157,4 +165,5 @@ def run_negotiation(persona_key: str, setup: str = "A") -> dict:
 if __name__ == "__main__":
     persona_arg = sys.argv[1] if len(sys.argv) > 1 else "midmerit"
     setup_arg = sys.argv[2] if len(sys.argv) > 2 else "A"
-    run_negotiation(persona_arg, setup_arg)
+    seed_arg = int(sys.argv[3]) if len(sys.argv) > 3 else None
+    run_negotiation(persona_arg, setup_arg, seed_arg)
