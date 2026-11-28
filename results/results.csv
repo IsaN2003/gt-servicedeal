@@ -1,0 +1,6 @@
+run_id,setup,persona,seed,model,outcome,problems,deal,provider_profit_m,customer_value_m,margin,provider_gap_m,customer_gap_m,efficiency,on_frontier,deals_possible,rounds,sales_offers,customer_counters,blocked,analyst_questions,sales_calcs,customer_calcs,ended_by
+A_datacentre_20261126_112503,A,datacentre,,claude-haiku-5-5,good deal,,"$9.9M/yr, hybrid, 2.5% escalation, 10 yrs, 97.5% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes",8.2023,1155.089,0.1036,92.9824,431.486,0.7285,False,1155328,3,3,2,0,5,0,5,customer accept
+A_industrial_20261126_105844,A,industrial,,,missed deal,,,0.0,0.0,nan,107.1598,752.6699,0.0,False,853520,5,4,4,0,15,0,13,sales walk_away
+B_midmerit_20261126_111844,B,midmerit,,claude-haiku-5-5,missed deal,,,0.0,0.0,nan,9.7167,6.4845,0.0,False,33647,9,9,8,0,21,0,21,customer walk_away
+C2_midmerit_20261126_112317,C2,midmerit,,claude-haiku-5-5,missed deal,,,0.0,0.0,nan,9.7167,6.4845,0.0,False,33647,5,4,4,1,0,11,21,sales walk_away
+C_midmerit_20261126_111619,C,midmerit,,claude-haiku-5-5,missed deal,,,0.0,0.0,nan,9.7167,6.4845,0.0,False,33647,2,1,1,0,0,0,7,sales walk_away
