@@ -15,7 +15,7 @@ Agents can only offer values from this table, so every offer is valid and can be
 | 2 | Pricing model | Fixed / Hybrid / Per-hour | [Design choice] Based on the common industry split of fixed, usage-based and mixed pricing (`notes_service_contracts.md`, section 4) |
 | 3 | Escalation | 2.0%–5.0% per year, in 0.5% steps | [Assumption] Centred on the latest US annual inflation of 3.7% (September 2026) [Source: BLS] |
 | 4 | Contract length | 5, 7, 10 or 15 years | [Assumption] Typical long-term service agreement lengths of 5–15+ years |
-| 5 | Availability guarantee | 95.0%–98.0%, in 0.5% steps | [Assumption] Typical guarantee range for gas turbine service contracts |
+| 5 | Availability guarantee | 95.0%–98.0%, in 0.5% steps; **above 96% only if engines are in scope** | [Assumption] Typical guarantee range for gas turbine service contracts. A provider can only guarantee high availability if it controls the engine work, which drives the longest outages (added Day 4; the 96% threshold is an assumption) |
 | 6 | Penalty cap | 5%–30% of annual fee, in 5% steps | [Assumption] Caps are commonly a percentage of the annual fee |
 | 7 | Scope | Repairs, Engines, Rotables: each yes/no (at least one yes) | [Design choice] Common industry grouping of aftermarket service types |
 | 8 | Lease engine during overhauls | Yes / No, **only if engines are in scope** | [Design choice] Simplest form of the "extras" term. A lease engine is supplied during engine overhauls, so it requires engines in scope (added Day 4) |
@@ -303,15 +303,20 @@ score and customer score) under constraints.
 | Method | Grid search: every combination of allowed term values is scored |
 
 [Design choice] Grid search is used because every term has a fixed list of values,
-so the number of possible deals is finite (about 5 million per scenario) and
+so the number of possible deals is finite (about 3.5 million valid deals per scenario) and
 checking them all guarantees the true best deals are found.
 
 ### Steps
-1. List every possible deal from the allowed values in section 1.
+1. List every valid deal from the allowed values in section 1 (excluding combinations
+   section 1 rules out, e.g. a lease engine without engines in scope).
 2. Score each deal for both sides with the section 4 formulas.
 3. Keep only acceptable deals (the zone of possible agreement).
 4. Find the Pareto frontier among them.
 5. Compare the agents' outcome with the frontier.
+
+### Implementation
+`src/benchmark.py` scores all valid deals at once with NumPy (about 8 seconds per
+scenario). A self-test checks 300 random deals against `scoring.py`: identical results.
 
 ### Measures
 

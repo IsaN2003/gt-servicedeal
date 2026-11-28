@@ -44,6 +44,8 @@ class Offer(BaseModel):
             raise ValueError("scope must include at least one of repairs, engines, rotables")
         if self.lease_engine and not self.engines:
             raise ValueError("a lease engine is only available when engines are in scope")
+        if self.availability > 96.0 + 1e-9 and not self.engines:
+            raise ValueError("an availability guarantee above 96% is only available when engines are in scope")
         return self
 
     def scope_share(self) -> float:

@@ -25,7 +25,7 @@ TERMS_SCHEMA = {
         "pricing_model": {"type": "string", "enum": ["fixed", "hybrid", "per_hour"]},
         "escalation": {"type": "number", "description": "Yearly price increase as a decimal: one of 0.02, 0.025, 0.03, 0.035, 0.04, 0.045, 0.05"},
         "length_years": {"type": "integer", "enum": [5, 7, 10, 15]},
-        "availability": {"type": "number", "description": "Availability guarantee in %: one of 95.0, 95.5, 96.0, 96.5, 97.0, 97.5, 98.0"},
+        "availability": {"type": "number", "description": "Availability guarantee in %: one of 95.0, 95.5, 96.0, 96.5, 97.0, 97.5, 98.0 (above 96.0 only if engines is true)"},
         "penalty_cap": {"type": "number", "description": "Max yearly penalty as a decimal share of the annual fee: one of 0.05, 0.10, 0.15, 0.20, 0.25, 0.30"},
         "repairs": {"type": "boolean"},
         "engines": {"type": "boolean"},
@@ -41,7 +41,7 @@ TERMS_TEXT = """Negotiable contract terms (only these values are allowed):
 - Pricing model: fixed (whole fee fixed), hybrid (50% fixed, 50% scales with actual running hours), per_hour (10% fixed, 90% scales with actual running hours). The fee is always quoted at the customer's expected hours.
 - Escalation: 2.0% to 5.0% per year, in 0.5% steps
 - Contract length: 5, 7, 10 or 15 years
-- Availability guarantee: 95.0% to 98.0%, in 0.5% steps
+- Availability guarantee: 95.0% to 98.0%, in 0.5% steps (above 96% only if engines are in scope)
 - Penalty cap: 5% to 30% of the annual fee, in 5% steps (max penalty paid per year if the guarantee is missed)
 - Scope: repairs, engines, rotables, each included or not (at least one)
 - Lease engine during overhauls: yes or no (only if engines are in scope)"""
