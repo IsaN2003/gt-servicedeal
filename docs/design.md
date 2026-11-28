@@ -232,6 +232,22 @@ combinations after the change (sampled grid):
 Utilities have much less room to negotiate than high-downtime customers. Repeat
 this check on Day 4 whenever an assumption changes.
 
+**Day 4 re-check** (full benchmark, all ~3.5 million deals, after adding the 96%
+engines rule; seeds 1–10 for each persona):
+
+| Persona | Acceptable deals (base) | Range over seeds 1–10 | Share of all deals |
+|---|---|---|---|
+| Industrial | 853,520 | 656,000–1,092,000 | ~25% |
+| Data centre | 1,155,328 | 966,000–1,209,000 | ~33% |
+| Mid-merit utility | 33,647 | 21,500–47,700 | ~1% |
+| Peaking utility | 4,968 | 1,140–8,800 | ~0.1% |
+
+Every scenario has possible deals, so in the experiment every no-deal is a
+**missed deal**; "correct no deal" will not occur. The very large customer values for
+industrial and data centre (up to ~$1.6B) come from the downtime assumptions and are
+kept as documented (section 11); they do not distort the comparison because each side
+is measured against its own best (section 7).
+
 ## 5. Provider limits and risk reviewer rules
 
 The risk reviewer blocks any offer from the sales agent that breaks these rules
@@ -327,12 +343,16 @@ scenario). A self-test checks 300 random deals against `scoring.py`: identical r
 | Provider gap | Best provider score among deals at least as good for the customer, minus the agents' provider score |
 | Customer gap | Best customer score among deals at least as good for the provider, minus the agents' customer score |
 | Rule violations | Any risk rule broken in the final deal |
+| Gap shares | Each gap as a share of that side's best possible score, so personas of very different sizes can be compared |
+| Efficiency | The deal's balanced score (provider profit ÷ provider's best + customer value ÷ customer's best) as a share of the highest balanced score of any deal. 100% = as good as it gets; missed deals 0%; bad deals not scored |
+| On frontier | Neither side could have gained more than 1% of its best |
 
 **Why the two sides are measured separately [Design choice, Day 2]:** for high-downtime
 customers, avoided downtime makes the customer's score very large (e.g. ~$500M for
 the industrial site, ~$1,000M for the data centre over 10 years) compared with the
 provider's profit (a few $M). Adding the two scores together would let the customer
-side dominate every comparison, so each side's gap is reported on its own.
+side dominate every comparison, so each side's gap is reported on its own, and
+efficiency scores each side against its own best before combining them [Design choice, Day 4].
 
 ### Limitations
 - "Best" means best **according to this model's formulas and assumptions**, not
