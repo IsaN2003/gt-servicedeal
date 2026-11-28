@@ -18,7 +18,7 @@ Agents can only offer values from this table, so every offer is valid and can be
 | 5 | Availability guarantee | 95.0%–98.0%, in 0.5% steps | [Assumption] Typical guarantee range for gas turbine service contracts |
 | 6 | Penalty cap | 5%–30% of annual fee, in 5% steps | [Assumption] Caps are commonly a percentage of the annual fee |
 | 7 | Scope | Repairs, Engines, Rotables: each yes/no (at least one yes) | [Design choice] Common industry grouping of aftermarket service types |
-| 8 | Lease engine during overhauls | Yes / No | [Design choice] Simplest form of the "extras" term |
+| 8 | Lease engine during overhauls | Yes / No, **only if engines are in scope** | [Design choice] Simplest form of the "extras" term. A lease engine is supplied during engine overhauls, so it requires engines in scope (added Day 4) |
 
 ### How the pricing model works
 The annual fee is **always agreed as the price at the customer's expected
@@ -255,23 +255,29 @@ never see the formulas or the other side's information, but their tools return
 their own side's numbers for any offer they check. The full scoring of both sides
 is used **afterwards** to judge whether they decided well.
 
-| Agent | Knows (private brief) | Tools | Goal |
+| Agent | Knows (private brief) | Tools | Final actions |
 |---|---|---|---|
-| Customer | Its persona: hours, usage uncertainty, downtime cost, budget, walk-away option, priorities | **Offer calculator:** shows its value vs the walk-away option and whether the fee is within budget | Get the best deal it can, or walk away if the alternative is better |
-| Sales | The provider's goals; that deals must be profitable; that risk rules exist | Can ask the pricing analyst | Close a profitable deal |
-| Pricing analyst | The provider's cost model | **Cost calculator:** provider cost, profit and margin for any offer | Give sales accurate numbers |
-| Risk reviewer | The four risk rules (section 5) | Rule checker | Block offers that break the rules, with a reason |
+| Customer | Its persona: hours, starts, usage uncertainty, downtime cost, budget, walk-away option | **evaluate_offer:** its savings vs the walk-away option, and whether the fee is within budget | accept, counter, walk away |
+| Sales | Customer type, hours and starts (not budget, downtime cost or alternative); the company rules | **ask_pricing_analyst:** a question in words, optionally with terms | offer, accept, walk away |
+| Pricing analyst | Customer type, hours and starts; the company rules. Does not negotiate | **estimate_profit:** profit, margin and rules broken for any terms | reply (answer to sales) |
+| Risk reviewer | The four company rules. Does not negotiate | **check_rules:** which rules a set of terms breaks | block (note to sales) |
 
-**Each turn, an agent chooses one action:** make an offer, counter-offer, accept,
-or walk away.
+**How they work together [Design choice, Day 3]:**
+- **Sales ↔ pricing analyst:** sales cannot calculate profit itself. It asks the
+  analyst, who runs the calculator and answers in words. This happens inside sales'
+  turn; sales only sees the answer, not the raw numbers.
+- **Risk reviewer:** every sales offer, and any counter-offer sales accepts, is
+  checked against R1–R4 **by code** before the customer sees it. If a rule is broken,
+  the reviewer agent writes a note explaining why and sales must revise (up to 3
+  attempts per turn; 3 blocks in a row end the negotiation). The decision comes from
+  code so it is always correct; the LLM only explains it.
+- **Customer ↔ sales:** only the message and the offer terms pass between them.
+- **Agents never contact each other directly:** Python passes every message, and
+  `negotiate.py` fixes the order of turns.
 
 **Why the customer gets a calculator [Design choice]:** the provider has a pricing
 analyst, so without a calculator the customer would be at an unfair disadvantage.
 Real customers also have finance teams that evaluate offers.
-
-**Extra experiment:** run some negotiations where the customer has **no
-calculator** and must judge offers from its brief alone. This tests whether the
-side with better analysis gets the better deal.
 
 ### Possible outcomes (judged by the scoring)
 
@@ -340,27 +346,65 @@ side dominate every comparison, so each side's gap is reported on its own.
 | Rule | Value | Where it came from |
 |---|---|---|
 | Who opens | Sales makes the first offer | [Design choice] |
-| Turn order | Sales → (pricing analyst if sales asks) → risk reviewer → customer → sales … | [Design choice] |
-| Risk review | Every sales offer is checked before the customer sees it; blocked offers go back to sales with the reason | [Design choice] |
+| Turn order | Sales (consulting the pricing analyst as often as it likes) → risk check → customer → next round | [Design choice] Fixed by the loop in `negotiate.py` |
+| Risk review | Every sales offer, and any counter-offer sales accepts, is checked before the customer sees it; blocked offers go back to sales with the reviewer's note, up to 3 attempts per turn | [Design choice] |
 | Customer actions | Accept, counter-offer, or walk away | [Design choice] |
 | Sales actions | Offer, revise, accept the customer's counter-offer, or walk away | [Design choice] |
 | Round limit | 12 rounds (one sales turn + one customer turn = one round); no agreement by then = no deal | [Assumption] Long enough to negotiate, short enough to control cost |
 | Offer format | Every offer is a structured set of the 8 terms (section 1) plus a short message | [Design choice] Lets every offer be validated and scored |
 | Invalid offers | Values outside section 1 are rejected and the agent is asked to try again | [Design choice] |
+| Steps per turn | Up to 8 model calls per turn; reminded to respond on step 7, forced to respond on step 8 | [Design choice] Added Day 2 after an agent ran out of steps |
+| Round number | Every message starts with "[Round X of 12]" so agents know how much time is left | [Design choice] |
 
 ## 9. Experiments
 
-Each setup runs on the same scenarios (same random seeds) so results can be
-compared fairly.
+Setups are defined in `configs/setups.yaml` and run with one command, e.g.
+`python src/negotiate.py midmerit B`. Each setup runs on the same scenarios (same
+random seeds) so results can be compared fairly.
 
-| Setup | Agents | Model | Question |
-|---|---|---|---|
-| A (baseline) | All 4 | Claude Haiku 5.5 | Reference point |
-| B | No risk reviewer | Claude Haiku 5.5 | Does the guardrail prevent bad deals? |
-| C | No pricing analyst | Claude Haiku 5.5 | Does cost analysis lead to better deals? |
-| D | All 4 | Claude Sonnet 5.5 | Does a stronger model negotiate better? |
-| E (optional) | All 4, customer without calculator | Claude Haiku 5.5 | Does the side with better analysis get the better deal? |
+| Setup | Analyst | Sales calculator | Risk reviewer | Customer calculator | Model | Question |
+|---|---|---|---|---|---|---|
+| A (baseline) | Yes | — | Yes | Yes | Claude Haiku 5.5 | Reference point |
+| B | Yes | — | **No** | Yes | Claude Haiku 5.5 | Does the guardrail prevent bad deals? |
+| C | **No** | **No** | Yes | Yes | Claude Haiku 5.5 | Does cost analysis lead to better deals? |
+| C2 (optional) | **No** | **Yes** | Yes | Yes | Claude Haiku 5.5 | Is a separate analyst better than giving sales the calculator? |
+| D (taster) | Yes | — | Yes | Yes | **Claude Sonnet 5.5** | Does a stronger model negotiate better? |
+| E (optional) | Yes | — | Yes | **No** | Claude Haiku 5.5 | Does the side with better analysis get the better deal? |
 
-Planned runs: about 30 per persona for Setups A, B, C and E (120 per setup), and
-about 12–15 per persona for Setup D (50–60 runs), because the stronger model costs
-more. See the cost plan in the 7-day plan.
+**Planned runs (to fit the $30 budget):** 30 per persona for A, B and C (360 runs);
+10 per persona for C2 and E (80 runs); about 5 mid-merit runs for D, as a taster
+only, since Sonnet costs about 20× more per call. Day 2–3 test runs cost about
+$0.03–0.05 per Haiku negotiation.
+
+## 10. Event logging
+
+Every action is saved as one labelled event in `logs/<setup>_<persona>_<time>.jsonl`
+(`src/events.py`), used for the Day 6 analysis and the deal-room replay.
+
+| Field | Meaning |
+|---|---|
+| seq, time | Order of events and timestamp |
+| run_id, persona, setup, round | Which negotiation and when |
+| agent, type | Who acted and what kind of event it was |
+| location | Where the agent is in the deal room: customer_hq, sales_desk, pricing_lab, risk_office or meeting_room |
+| details | Message, terms, calculator results, rules broken, final scores |
+
+Event types: negotiation_start, ask_analyst, analyst_calc, analyst_reply,
+sales_calc (C2 only), customer_calc, offer, counter, accept, walk_away, blocked,
+blocked_out, deal_closed, no_deal. Blocked offers are logged as `blocked`, not as
+offers, because they never reach the customer.
+
+## 11. Known limitations (model frozen on Day 4)
+
+- **Budget checks the year-1 fee only.** With high escalation, later fees can exceed
+  it; the customer's calculator still counts the total cost over the contract.
+- **Downtime assumes the guarantee is delivered.** Penalties account for the chance
+  of missing it, but the customer's downtime losses do not.
+- **High-downtime customers have very large scores** (hundreds of $M), so each
+  side's gap is measured separately (section 7).
+- **Start costs are a lower bound** (NREL), so start-related wear may be understated.
+- **Single plant size** (105 MW) for all personas.
+- **Downtime is assumed evenly spread** across running hours.
+
+These are documented rather than changed, so the model is not tuned after seeing
+results.

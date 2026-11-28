@@ -30,7 +30,7 @@ TERMS_SCHEMA = {
         "repairs": {"type": "boolean"},
         "engines": {"type": "boolean"},
         "rotables": {"type": "boolean"},
-        "lease_engine": {"type": "boolean", "description": "Lease engine provided during overhauls"},
+        "lease_engine": {"type": "boolean", "description": "Lease engine provided during engine overhauls (only allowed if engines is true)"},
     },
     "required": ["annual_fee_m", "pricing_model", "escalation", "length_years", "availability",
                  "penalty_cap", "repairs", "engines", "rotables", "lease_engine"],
@@ -44,7 +44,7 @@ TERMS_TEXT = """Negotiable contract terms (only these values are allowed):
 - Availability guarantee: 95.0% to 98.0%, in 0.5% steps
 - Penalty cap: 5% to 30% of the annual fee, in 5% steps (max penalty paid per year if the guarantee is missed)
 - Scope: repairs, engines, rotables, each included or not (at least one)
-- Lease engine during overhauls: yes or no"""
+- Lease engine during overhauls: yes or no (only if engines are in scope)"""
 
 
 def _respond_tool(actions: list[str], description: str) -> dict:
