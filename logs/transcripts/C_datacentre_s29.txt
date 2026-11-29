@@ -1,0 +1,40 @@
+Setup C: No pricing analyst and no calculator: sales has no cost information (claude-haiku-5-5)
+Scenario seed 29: 8,330 h/yr, $321,400/h downtime, budget x1.81
+
+[Round 1] SALES → OFFER
+  "We propose a 10-year LTSA for your 105 MW aeroderivative unit, covering repairs, engines and rotables, with a hybrid pricing model tied partly to running hours. We have built in a 2.5% annual escalation and a 97% availability guarantee backed by a 15% penalty cap. Happy to hear your priorities."
+  Terms: $7.5M/yr, hybrid, 2.5% escalation, 10 yrs, 97.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] RISK REVIEWER → BLOCKED
+  "Offer blocked: it breaks R2, since the expected margin is -5.5% against a 10% minimum. The other rules (penalty cap, escalation for 10+ years, availability scope) pass as written. To pass, the economics must change, for example a higher annual fee, a pricing structure with better margin, or a lower-cost delivery scope. Resubmit with revised terms for re-check."
+
+[Round 1] SALES → OFFER
+  "Thank you for your patience. To reflect the full scope and the high-availability commitment on a baseload unit, we have revised the annual fee upward. The structure remains a 10-year LTSA with repairs, engines and rotables, 2.5% escalation, 97% availability and a 15% penalty cap."
+  Terms: $10.0M/yr, hybrid, 2.5% escalation, 10 yrs, 97.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Thanks for the offer. We can't go to $10.0M. Our analysis points to a fee of $5.0M/yr with the same structure, plus a lease engine during overhauls, which is important to us. Hybrid pricing, 2.5% escalation, 10 years, 97% availability, 15% penalty cap, with repairs, engines and rotables. If you can meet this, we can move quickly."
+  Terms: $5.0M/yr, hybrid, 2.5% escalation, 10 yrs, 97.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] SALES → OFFER
+  "We can't go as low as $5.0M with a lease engine included, since the full scope and engine lease carry real cost on a baseload unit. We can meet you partway: $8.5M/yr with the same structure, the lease engine included, and a 2.5% escalation. We also propose a hybrid model so the fee partly tracks your actual running hours."
+  Terms: $8.5M/yr, hybrid, 2.5% escalation, 10 yrs, 97.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] RISK REVIEWER → BLOCKED
+  "Offer blocked: it still breaks R2, since the expected margin is 2.1% against a 10% minimum. The increase from $7.5M to $8.5M and the addition of the lease engine improved margin but not enough. The other rules pass as written. To pass, margin must reach at least 10%, which likely needs a higher annual fee or a change to the cost structure. Resubmit with revised terms for re-check."
+
+[Round 2] SALES → OFFER
+  "We have reviewed the economics and need a fee that reflects the lease engine and full scope on a baseload unit. Our revised offer is $10.0M/yr with the lease engine included. We are keeping the hybrid structure, 2.5% escalation, 10 years, 97% availability and a 15% penalty cap, so the fee partly tracks your running hours."
+  Terms: $10.0M/yr, hybrid, 2.5% escalation, 10 yrs, 97.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] CUSTOMER → COUNTER
+  "We still can't accept $10.0M. Our best position is $6.5M/yr with the same terms: hybrid, 2.5% escalation, 10 years, 97% availability, 15% penalty cap, full scope and lease engine. That still gives you a 10-year contract on a baseload unit, and it's a fair price for the risk. Please come back with a number closer to that."
+  Terms: $6.5M/yr, hybrid, 2.5% escalation, 10 yrs, 97.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 3] SALES → WALK_AWAY
+  "We appreciate the discussion, but at $6.5M/yr with full scope and a lease engine, we cannot deliver a sustainable margin on this unit. We are unable to meet this price, so we will end the negotiation here."
+
+======================================================================
+NO DEAL after 3 round(s).
+
+Log saved: D:\gt-servicedeal\logs\C_datacentre_s29_20261129_132900.jsonl  (24 events)

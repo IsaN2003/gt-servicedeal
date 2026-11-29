@@ -1,0 +1,26 @@
+Setup C2: Optional: no pricing analyst, but sales has the calculator itself (Day 2 style) (claude-haiku-5-5)
+Scenario seed 10: 938 h/yr, $18,000/h downtime, budget x1.19
+
+[Round 1] SALES → OFFER
+  "We propose a 7-year hybrid service agreement covering repairs, with a $6.0M year-1 fee, 3% yearly escalation, 95.5% availability guarantee and a 10% penalty cap. We're happy to refine the structure to fit your peaking profile."
+  Terms: $6.0M/yr, hybrid, 3.0% escalation, 7 yrs, 95.5% availability, 10% penalty cap, scope: repairs, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "$6.0M is well above what we can approve. We need a year-1 fee within $3.4M. We're open to a hybrid structure with repairs in scope, a 2.5% escalation and a 7-year term. Can you come down substantially on the fee and firm up availability?"
+  Terms: $2.8M/yr, hybrid, 2.5% escalation, 7 yrs, 95.5% availability, 10% penalty cap, scope: repairs, lease engine: no
+
+[Round 2] SALES → OFFER
+  "We can move meaningfully on price. Our offer: $3.4M year-1 fee, hybrid pricing, 2.5% escalation, 7 years, repairs in scope, 96.0% availability guarantee, 10% penalty cap, no lease engine. This keeps the fee within your approval limit while giving you firmer availability."
+  Terms: $3.4M/yr, hybrid, 2.5% escalation, 7 yrs, 96.0% availability, 10% penalty cap, scope: repairs, lease engine: no
+
+[Round 2] CUSTOMER → COUNTER
+  "Thanks for moving on price. The $3.4M hybrid with repairs only still comes out negative for us, so the scope needs to change. We can work with a fixed-fee, 5-year, full-scope deal (repairs, engines, rotables, lease engine) at $2.8M year 1, 2.0% escalation, 30% penalty cap and 97.0% availability. Can you agree to those terms?"
+  Terms: $2.8M/yr, fixed, 2.0% escalation, 5 yrs, 97.0% availability, 30% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 3] SALES → WALK_AWAY
+  "We appreciate the flexibility, but the full-scope fixed-fee package at $2.8M with a 30% penalty cap and 97% availability would lose money for us, and our rules also cap penalties at 20%. We can't accept those terms, so we're ending the negotiation here. Thank you for your time."
+
+======================================================================
+NO DEAL after 3 round(s).
+
+Log saved: D:\gt-servicedeal\logs\C2_peaking_s10_20261129_133259.jsonl  (20 events)

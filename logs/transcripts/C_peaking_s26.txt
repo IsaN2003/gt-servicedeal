@@ -1,0 +1,18 @@
+Setup C: No pricing analyst and no calculator: sales has no cost information (claude-haiku-5-5)
+Scenario seed 26: 1,014 h/yr, $21,000/h downtime, budget x1.287
+
+[Round 1] SALES → OFFER
+  "We are pleased to propose a long-term service agreement for your 105 MW aeroderivative plant. This offer covers repairs, engines and rotables with a hybrid pricing model, sized for your peaking duty profile. We are open to discussing the terms to reach a structure that works for both sides."
+  Terms: $8.5M/yr, hybrid, 3.0% escalation, 10 yrs, 97.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Thank you for the proposal. At $8.5M/yr this is well above what we can approve, so we need a much lower fee. We are open to a structure that covers the scope we need. Could you consider a fixed-price fee closer to $3.0M/yr, with a 2.0% escalation and a 5-year term?"
+  Terms: $3.0M/yr, fixed, 2.0% escalation, 5 yrs, 96.0% availability, 10% penalty cap, scope: repairs, lease engine: no
+
+[Round 2] SALES → WALK_AWAY
+  "Thank you for the counter-offer. A $3.0M fixed fee covering repairs only, with no engine or rotable scope, does not work for us. We cannot deliver a sustainable service agreement at that level, so we will not be able to proceed on these terms."
+
+======================================================================
+NO DEAL after 2 round(s).
+
+Log saved: D:\gt-servicedeal\logs\C_peaking_s26_20261129_132624.jsonl  (6 events)

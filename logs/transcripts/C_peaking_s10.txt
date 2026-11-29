@@ -1,0 +1,41 @@
+Setup C: No pricing analyst and no calculator: sales has no cost information (claude-haiku-5-5)
+Scenario seed 10: 938 h/yr, $18,000/h downtime, budget x1.19
+
+[Round 1] SALES → OFFER
+  "We propose a 10-year fixed-fee LTSA for your 105 MW aeroderivative unit, covering repairs, engines and rotables, with a lease engine during overhauls. The annual fee reflects your expected 938 running hours and 120 starts. We are happy to discuss structure to fit your peaking duty."
+  Terms: $7.5M/yr, fixed, 3.0% escalation, 10 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 1] CUSTOMER → COUNTER
+  "Thanks for the proposal. A fixed $7.5M/yr fee is well above what we can approve. We're counter-proposing a hybrid structure at $2.8M year-1 fee, 2% escalation, 7 years, 96.5% availability, 20% penalty cap, with repairs, engines, rotables and a lease engine. Happy to move on the fee if you accept this structure."
+  Terms: $2.8M/yr, hybrid, 2.0% escalation, 7 yrs, 96.5% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] SALES → OFFER
+  "We can't accept $2.8M for full scope including engines and a lease engine; that fee would not cover our costs on a 105 MW aeroderivative with 120 starts a year. We can move on structure: hybrid pricing, 7 years, 96.5% availability, 20% cap, full scope with lease engine, at a fee of $5.2M year 1 with 2.5% escalation."
+  Terms: $5.2M/yr, hybrid, 2.5% escalation, 7 yrs, 96.5% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] CUSTOMER → COUNTER
+  "$5.2M is far outside what we can approve; it would leave us worse off than our alternative. Our budget caps year-1 fee at $3.4M. Our best structure: hybrid, 7 years, 96.5% availability, 20% cap, repairs+engines+rotables with lease engine, 2% escalation, and a $3.2M year-1 fee. If you can meet that, we can close this round."
+  Terms: $3.2M/yr, hybrid, 2.0% escalation, 7 yrs, 96.5% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 3] SALES → OFFER
+  "We are close. $3.2M is still below what full engine and rotable scope supports. We can meet you partway: $4.0M year 1, hybrid, 7 years, 96.5% availability, 20% cap, full scope with lease engine, and 2.0% escalation as you asked. This is our best structure within company limits."
+  Terms: $4.0M/yr, hybrid, 2.0% escalation, 7 yrs, 96.5% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 3] RISK REVIEWER → BLOCKED
+  "Offer blocked. It breaks R2: expected margin is 7.0%, below the 10% minimum. The other terms ($4.0M/yr, hybrid pricing, 2.0% escalation, 7 years, 96.5% availability, 20% penalty cap, full scope with engines, rotables, repairs and lease engine) pass all rules. To pass, the offer needs at least 10% expected margin, which means changing the pricing terms (for example a higher annual fee or a different pricing structure) while keeping the other terms compliant. Resubmit for review once the margin is at or above 10%."
+
+[Round 3] SALES → OFFER
+  "We have looked at your budget and the scope. Our best offer is $4.3M year 1 on a hybrid structure, 7 years, 96.5% availability, 20% penalty cap, full scope with lease engine, and 2.0% escalation. This keeps the terms you asked for while covering the cost of engine and rotable support."
+  Terms: $4.3M/yr, hybrid, 2.0% escalation, 7 yrs, 96.5% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 3] CUSTOMER → COUNTER
+  "$4.3M is still above our approval limit and would put us under our alternative. We are moving closer: hybrid, 7 years, 96.5% availability, 20% cap, full scope with lease engine, 2% escalation, at $3.3M year 1. This is near the top of what we can approve, so I'd ask you to meet us here."
+  Terms: $3.3M/yr, hybrid, 2.0% escalation, 7 yrs, 96.5% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 4] SALES → WALK_AWAY
+  "We cannot go to $3.3M. At that fee, full engine and rotable scope with a lease engine would not meet our margin requirement, so we can't sign it. Thank you for your time; we are ending the negotiation here."
+
+======================================================================
+NO DEAL after 4 round(s).
+
+Log saved: D:\gt-servicedeal\logs\C_peaking_s10_20261129_132535.jsonl  (18 events)

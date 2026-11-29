@@ -1,0 +1,37 @@
+Setup C2: Optional: no pricing analyst, but sales has the calculator itself (Day 2 style) (claude-haiku-5-5)
+Scenario seed 3: 3,816 h/yr, $10,000/h downtime, budget x1.199
+
+[Round 1] SALES → OFFER
+  "We propose a 7-year hybrid service agreement covering repairs and engines, with a $6.0M year-1 fee, 3% annual escalation, 96% availability guarantee, and a 15% penalty cap. Rotables are not included in this scope. We are open to discussing structure to fit your mid-merit duty profile."
+  Terms: $6.0M/yr, hybrid, 3.0% escalation, 7 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Thanks for the proposal. Your $6.0M year-1 fee is well above what this scope is worth to us. We can offer a 7-year hybrid deal covering repairs, engines and rotables, at a $4.5M year-1 fee with 2% escalation, 97% availability, a 15% penalty cap, and no lease engine. Please confirm or come back with a counter closer to that."
+  Terms: $4.5M/yr, hybrid, 2.0% escalation, 7 yrs, 97.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 2] SALES → OFFER
+  "We can't accept $4.5M with 2% escalation and 97% availability with full scope; at that price the contract loses money. We can move on fee if we adjust the structure. Here is a revised offer: full scope (repairs, engines, rotables), 7 years, hybrid pricing, $5.5M year-1 fee, 2.5% escalation, 96.5% availability, 15% penalty cap, no lease engine."
+  Terms: $5.5M/yr, hybrid, 2.5% escalation, 7 yrs, 96.5% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 2] RISK REVIEWER → BLOCKED
+  "This offer is blocked. It breaks R2: the expected margin is 0.7%, below the 10% minimum. The other terms ($5.5M/yr hybrid, 2.5% escalation, 7 years, 96.5% availability, 15% penalty cap, full scope with repairs, engines and rotables, no lease engine) pass the rules. To pass, the pricing or cost structure must change so the expected margin reaches at least 10%, and then the offer can be resubmitted for review."
+
+[Round 2] SALES → OFFER
+  "Our best structure that works for both sides: full scope with repairs, engines and rotables, 7 years, hybrid pricing, $6.0M year-1 fee, 2.5% escalation, 96.0% availability, 15% penalty cap, no lease engine. The fee reflects the full scope; if you prefer a lower fee, we can drop rotables from scope instead, and that combination would be priced accordingly."
+  Terms: $6.0M/yr, hybrid, 2.5% escalation, 7 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 2] CUSTOMER → COUNTER
+  "$6.0M is over our approved limit, and at that fee the deal barely beats our alternative. I can move to a $5.0M year-1 fee with full scope (repairs, engines, rotables), hybrid pricing, 2% escalation, 7 years, 97% availability, 15% penalty cap, no lease engine. That is my best number on this structure; please confirm or come back with a fee closer to it."
+  Terms: $5.0M/yr, hybrid, 2.0% escalation, 7 yrs, 97.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 3] SALES → OFFER
+  "We can't accept $5.0M with 2% escalation and 97% availability on full scope; that structure loses money for us. We can meet you on fee if the scope and risk are structured differently. Our offer: $5.0M year-1 fee, per-hour pricing (so the fee tracks your actual running hours), 2% escalation, 7 years, 96% availability, 15% penalty cap, repairs and engines in scope, rotables excluded, no lease engine."
+  Terms: $5.0M/yr, per_hour, 2.0% escalation, 7 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines, lease engine: no
+
+[Round 3] CUSTOMER → WALK_AWAY
+  "Thanks for the offer, but this structure is worse for us than our alternative: per-hour pricing at $5.0M with rotables excluded and 96% availability comes out negative against our third-party option. We can't approve it, so we're ending the negotiation here."
+
+======================================================================
+NO DEAL after 3 round(s).
+
+Log saved: D:\gt-servicedeal\logs\C2_midmerit_s3_20261129_133050.jsonl  (33 events)

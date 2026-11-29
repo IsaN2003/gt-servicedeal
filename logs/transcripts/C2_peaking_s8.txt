@@ -1,0 +1,18 @@
+Setup C2: Optional: no pricing analyst, but sales has the calculator itself (Day 2 style) (claude-haiku-5-5)
+Scenario seed 8: 1,020 h/yr, $21,500/h downtime, budget x1.379
+
+[Round 1] SALES → OFFER
+  "We propose a 10-year full-scope agreement (repairs, engines, rotables) with a hybrid pricing model, a year-1 fee of $6.0M, 3% annual escalation, 96% availability guarantee, and a 15% penalty cap. We can also include a lease engine during overhauls if that matters to your operations. Happy to adjust the structure to fit your peaking duty profile."
+  Terms: $6.0M/yr, hybrid, 3.0% escalation, 10 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Your 10-year hybrid offer at $6.0M is well above what we can approve. We counter with a 7-year full-scope agreement: $3.0M year-1 fee, hybrid pricing, 2% escalation, 98% availability, 30% penalty cap, and a lease engine during overhauls. This structure works for both sides, so let's close on these terms."
+  Terms: $3.0M/yr, hybrid, 2.0% escalation, 7 yrs, 98.0% availability, 30% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] SALES → WALK_AWAY
+  "Thank you for the counter, but we cannot accept these terms. At $3.0M with 98% availability, a 30% penalty cap, and a lease engine, the agreement would lose money and break our penalty limit. We are unable to proceed on this structure, so we will end the negotiation here."
+
+======================================================================
+NO DEAL after 2 round(s).
+
+Log saved: D:\gt-servicedeal\logs\C2_peaking_s8_20261129_133245.jsonl  (21 events)

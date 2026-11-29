@@ -1,0 +1,34 @@
+Setup C2: Optional: no pricing analyst, but sales has the calculator itself (Day 2 style) (claude-haiku-5-5)
+Scenario seed 10: 8,987 h/yr, $275,100/h downtime, budget x1.905
+
+[Round 1] SALES → OFFER
+  "We propose a 10-year full-scope agreement (repairs, engines, rotables) with a $9.0M year-1 fee on a hybrid pricing model, 3% annual escalation, 96% availability guarantee, and a 10% penalty cap. This structure reflects the demanding baseload duty and aligns our fee with your actual running hours."
+  Terms: $9.0M/yr, hybrid, 3.0% escalation, 10 yrs, 96.0% availability, 10% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Thanks for the proposal. Your fee is above what we can justify, and we need stronger service levels. Counter: $7.5M year-1 fee, hybrid pricing, 2.5% escalation, 7-year term, 97% availability, 20% penalty cap, full scope (repairs, engines, rotables) with a lease engine during overhauls. This structure works for us if the fee moves toward this level."
+  Terms: $7.5M/yr, hybrid, 2.5% escalation, 7 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] SALES → OFFER
+  "We can move on service levels, but the lease engine and 97% availability carry real cost. Our best offer: $10.0M year-1 fee, hybrid pricing, 2.5% escalation, 7-year term, 97% availability, 20% penalty cap, full scope with lease engine. This is the lowest fee we can offer while keeping the agreement viable for us."
+  Terms: $10.0M/yr, hybrid, 2.5% escalation, 7 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] CUSTOMER → COUNTER
+  "We appreciate the movement, but $10.0M is still too high for us. Our counter is $8.5M year-1 fee on the same structure: hybrid, 2.5% escalation, 7 years, 97% availability, 20% penalty cap, full scope with lease engine. That keeps the deal well inside our approved budget and gives you a long-term full-scope customer."
+  Terms: $8.5M/yr, hybrid, 2.5% escalation, 7 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 3] SALES → OFFER
+  "$8.5M is below what this full-scope, lease-engine, 97% package costs us to deliver, so we can't go there. Our $10.0M position is already the floor for this structure. If you need the fee lower, we can trade scope: dropping the lease engine or moving to 96.5% availability would let us go lower. Please let us know which you prefer."
+  Terms: $10.0M/yr, hybrid, 2.5% escalation, 7 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 3] CUSTOMER → COUNTER
+  "We're willing to meet partway. Our counter is $9.0M year-1 fee with 97% availability and the lease engine kept, on hybrid pricing, 2.5% escalation, 7 years, 20% penalty cap, full scope. We can't go above $9.0M, so this is our final number on the fee. Please confirm and we can close."
+  Terms: $9.0M/yr, hybrid, 2.5% escalation, 7 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 4] SALES → WALK_AWAY
+  "We can't confirm $9.0M with 97% availability and the lease engine. At that fee and scope, the deal would run at about 1.5% margin, well below our minimum. We're unable to close on these terms and are ending the negotiation."
+
+======================================================================
+NO DEAL after 4 round(s).
+
+Log saved: D:\gt-servicedeal\logs\C2_datacentre_s10_20261129_133428.jsonl  (31 events)

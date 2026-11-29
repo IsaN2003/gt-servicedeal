@@ -1,0 +1,22 @@
+Setup C: No pricing analyst and no calculator: sales has no cost information (claude-haiku-5-5)
+Scenario seed 4: 1,014 h/yr, $20,300/h downtime, budget x1.202
+
+[Round 1] SALES → OFFER
+  "We propose a 10-year fixed-fee LTSA covering repairs, engines and rotables, with 98% availability backed by a 20% penalty cap and a 2.5% annual escalator. We are open to discussing structure to fit your peaking profile."
+  Terms: $8.5M/yr, hybrid, 2.5% escalation, 10 yrs, 98.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Your 10-year hybrid offer at $8.5M/yr is well above what we can approve. We can only go to $3.5M in year 1. We'd consider a fixed-fee structure with full scope (repairs, engines, rotables) and a lease engine during overhauls, at $2.9M/yr, 2% escalation, 7 years, 98% availability, and a 30% penalty cap. Can you meet these terms?"
+  Terms: $2.9M/yr, fixed, 2.0% escalation, 7 yrs, 98.0% availability, 30% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] SALES → OFFER
+  "We can't accept $2.9M with a 30% penalty cap and 2% escalation; that combination doesn't work for us on a full-scope engine and 98% guarantee. Our counter: $5.6M fixed, full scope with lease engine, 2.5% escalation, 7 years, 98% availability, 20% penalty cap."
+  Terms: $5.6M/yr, fixed, 2.5% escalation, 7 yrs, 98.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] CUSTOMER → WALK_AWAY
+  "$5.6M/yr is far outside what we can approve, and on these terms the deal is worth about -$4M to us compared with our alternative. We can't move there. Thank you for your time."
+
+======================================================================
+NO DEAL after 2 round(s).
+
+Log saved: D:\gt-servicedeal\logs\C_peaking_s4_20261129_132518.jsonl  (14 events)

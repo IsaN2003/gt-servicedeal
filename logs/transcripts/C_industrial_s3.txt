@@ -1,0 +1,33 @@
+Setup C: No pricing analyst and no calculator: sales has no cost information (claude-haiku-5-5)
+Scenario seed 3: 7,648 h/yr, $154,000/h downtime, budget x1.638
+
+[Round 1] SALES → OFFER
+  "We're pleased to propose a long-term service agreement for your 105 MW aeroderivative plant. This opening offer covers a 10-year term with a fixed annual fee, 2.5% escalation, 96% availability, and a 20% penalty cap, with repairs, engines and rotables in scope. We're happy to discuss adjustments to fit your operating profile."
+  Terms: $8.5M/yr, fixed, 2.5% escalation, 10 yrs, 96.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Thanks for the opening offer. The fixed fee and 96% availability are a starting point, but we need a lower fee and better terms. Our counter: $7.5M/yr, hybrid pricing, 2% escalation, 7-year term, 96.5% availability, 20% penalty cap, with repairs, engines and rotables in scope plus a lease engine during overhauls."
+  Terms: $7.5M/yr, hybrid, 2.0% escalation, 7 yrs, 96.5% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] SALES → OFFER
+  "We can move meaningfully toward your position. Our counter: $8.0M in year 1, hybrid pricing (half fixed, half running-hours based), 2.5% escalation, 10-year term, 96.5% availability, 20% penalty cap, full scope with a lease engine during overhauls. The 10-year term is what lets us hold the fee down and fund the engine support, and the escalation is needed to match that length."
+  Terms: $8.0M/yr, hybrid, 2.5% escalation, 10 yrs, 96.5% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] RISK REVIEWER → BLOCKED
+  "Offer blocked: it breaks R2, since the expected margin is 3.4% against the 10% minimum. The other terms ($8.0M/yr hybrid, 2.5% escalation, 10 years, 96.5% availability, 20% penalty cap, full scope with lease engine) pass the rule check. To pass, the margin must reach at least 10%, which likely means a higher annual fee, a cheaper cost structure, or a change to scope or pricing terms. Resubmit with revised terms for re-check."
+
+[Round 2] SALES → OFFER
+  "Our revised proposal: $9.0M in year 1, hybrid pricing, 2.5% escalation, 10-year term, 96.5% availability, 20% penalty cap, full scope with a lease engine during overhauls. This reflects the cost of the full engine and rotable support package. We're open to discussing structure, but the fee level has to cover the scope we're committing to."
+  Terms: $9.0M/yr, hybrid, 2.5% escalation, 10 yrs, 96.5% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] CUSTOMER → COUNTER
+  "We can meet you on scope: repairs, engines, rotables and lease engine all stay in. But $9.0M is above what we can justify. Our counter is $8.0M year 1, hybrid, 2.5% escalation, 10 years, 96.5% availability, 20% penalty cap, full scope with lease engine. That keeps the structure you proposed and brings the fee down to a level we can approve."
+  Terms: $8.0M/yr, hybrid, 2.5% escalation, 10 yrs, 96.5% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 3] SALES → WALK_AWAY
+  "We appreciate the discussion, but $8.0M for this full scope with a lease engine doesn't cover our costs, and the reviewer has confirmed it falls below our minimum margin. We can't accept this structure at that fee, so we're ending the negotiation here."
+
+======================================================================
+NO DEAL after 3 round(s).
+
+Log saved: D:\gt-servicedeal\logs\C_industrial_s3_20261129_132014.jsonl  (14 events)

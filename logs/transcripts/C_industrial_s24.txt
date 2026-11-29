@@ -1,0 +1,40 @@
+Setup C: No pricing analyst and no calculator: sales has no cost information (claude-haiku-5-5)
+Scenario seed 24: 7,647 h/yr, $138,400/h downtime, budget x1.534
+
+[Round 1] SALES → OFFER
+  "We're pleased to propose a long-term service agreement for your 105 MW aeroderivative plant. This opening offer covers repairs, engines and rotables with a fixed annual fee, a 10-year term, and a 97% availability guarantee. We're open to discussing the structure to fit your operating profile."
+  Terms: $8.0M/yr, fixed, 3.0% escalation, 10 yrs, 97.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] RISK REVIEWER → BLOCKED
+  "Offer blocked. It breaks R2: expected margin is 6.8%, below the 10% minimum. The other rules (R1 penalty cap 15%, R3 escalation 3.0% on a 10-year term, R4 97% availability with full scope) pass. To pass, the margin must reach at least 10%, for example by raising the annual fee or changing other terms that affect cost, then resubmitting for a re-check."
+
+[Round 1] SALES → OFFER
+  "Thank you for the feedback. To reflect the full scope of repairs, engines and rotables over a 10-year term, we've adjusted the annual fee upward. The fixed structure and 97% availability guarantee remain, and we're happy to discuss the details."
+  Terms: $9.0M/yr, fixed, 3.0% escalation, 10 yrs, 97.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Thanks for the revised offer. The $9.0M fixed fee is still high for us. We'd like a hybrid pricing structure, with the lease engine included during overhauls, a 20% penalty cap, and an annual fee of $8.0M. We can keep 97% availability and 10-year term with 2.5% escalation."
+  Terms: $8.0M/yr, hybrid, 2.5% escalation, 10 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] SALES → OFFER
+  "We can meet you partway. Your hybrid structure, 20% penalty cap, lease engine, 10-year term and 97% availability are all acceptable, but we need the annual fee at $8.5M to keep the scope fully supported. We've also moved escalation to 2.5% as you proposed, which is the minimum for a 10-year term."
+  Terms: $8.5M/yr, hybrid, 2.5% escalation, 10 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] RISK REVIEWER → BLOCKED
+  "Offer blocked. It breaks R2: expected margin is 5.7%, below the 10% minimum. R1 (20% penalty cap, at the limit), R3 (2.5% escalation on a 10-year term, at the minimum), and R4 (97% availability with full scope) all pass. To pass, the margin must reach at least 10%. Changing the annual fee or other cost-affecting terms is needed, then resubmit for a re-check."
+
+[Round 2] SALES → OFFER
+  "We've considered your structure carefully. To keep the full scope including the lease engine and rotables viable, the annual fee needs to be $9.5M under the hybrid model. Other terms remain as you proposed: 10 years, 2.5% escalation, 97% availability and a 20% penalty cap."
+  Terms: $9.5M/yr, hybrid, 2.5% escalation, 10 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] CUSTOMER → COUNTER
+  "$9.5M is at the top of our approval limit, and the savings case is weaker at that level. We'll meet you partway at $8.5M on the same hybrid structure, with lease engine, 97% availability, 20% penalty cap, 10 years and 2.5% escalation. That gives you a committed 10-year contract with full scope."
+  Terms: $8.5M/yr, hybrid, 2.5% escalation, 10 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 3] SALES → WALK_AWAY
+  "We appreciate the effort to find middle ground, but at $8.5M the hybrid structure with full scope, lease engine and a 20% penalty cap doesn't meet our margin requirements. We're unable to proceed on these terms, so we'll end the negotiation here."
+
+======================================================================
+NO DEAL after 3 round(s).
+
+Log saved: D:\gt-servicedeal\logs\C_industrial_s24_20261129_132152.jsonl  (13 events)

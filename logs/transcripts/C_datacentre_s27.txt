@@ -1,0 +1,38 @@
+Setup C: No pricing analyst and no calculator: sales has no cost information (claude-haiku-5-5)
+Scenario seed 27: 8,702 h/yr, $304,300/h downtime, budget x1.987
+
+[Round 1] SALES → OFFER
+  "We're pleased to propose a long-term service agreement for your 105 MW aeroderivative plant. This opening offer is built around your baseload duty profile, with a fixed annual fee and full scope to keep the unit available for prime power. We're open to discussing the details."
+  Terms: $8.5M/yr, hybrid, 3.0% escalation, 10 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Thanks for the opening offer. The fee is above what we can justify, and we need stronger availability protection given downtime costs on a prime power plant. Our counter: $7.0M/yr year-1 fee, hybrid pricing, 2.0% escalation, 10 years, 97.0% availability guarantee, 25% penalty cap, repairs+engines+rotables included, with a lease engine during overhauls."
+  Terms: $7.0M/yr, hybrid, 2.0% escalation, 10 yrs, 97.0% availability, 25% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] SALES → OFFER
+  "We appreciate the counter and want to meet you partway. Our 2.0% escalation is below our 2.5% minimum for 10-year terms, and a 25% penalty cap exceeds our 20% limit. We can accept 97.0% availability and the lease engine with full scope. Here is a revised offer."
+  Terms: $7.6M/yr, hybrid, 2.5% escalation, 10 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] RISK REVIEWER → BLOCKED
+  "This offer is blocked. It breaks R2: the expected margin is -13.9%, below the 10% minimum. The other terms pass (R1 penalty cap 20%, R3 escalation 2.5% on a 10-year term, R4 98%-or-lower availability with full scope is not triggered at 97.0%). To pass, the pricing must change so the expected margin reaches at least 10%, for example through a higher annual fee or lower cost exposure (such as the lease engine or the scope). Please resubmit with revised terms and I will re-run the check."
+
+[Round 2] SALES → OFFER
+  "Thank you for your patience. To meet our margin requirements on full scope with engines and a lease engine, we need a higher annual fee. We've kept 97.0% availability, the 2.5% escalation and the 20% penalty cap. This is our best revised position."
+  Terms: $9.0M/yr, hybrid, 2.5% escalation, 10 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] RISK REVIEWER → BLOCKED
+  "This revised offer is still blocked. It breaks R2: the expected margin is 2.5%, below the 10% minimum. Raising the annual fee to $9.0M improved the margin from -13.9% but not enough. The other rules pass (R1 penalty cap 20%, R3 escalation 2.5% on a 10-year term, R4 not triggered at 97.0%). To pass, the margin must reach at least 10%, which requires a further change to pricing or cost terms beyond the fee alone. Please resubmit with revised terms and I will re-run the check."
+
+[Round 2] SALES → OFFER
+  "We've looked again at the cost exposure. To reach a workable margin, we need to adjust the structure: we're moving to per-hour pricing so fees track actual running hours, and we're keeping full scope at a fee of $9.5M with 2.5% escalation, 97.0% availability and a 20% penalty cap. This is our final structure for a 10-year deal."
+  Terms: $9.5M/yr, per_hour, 2.5% escalation, 10 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] RISK REVIEWER → BLOCKED
+  "This offer is blocked. It breaks R2: the expected margin is 7.3%, below the 10% minimum. Switching to per-hour pricing at $9.5M/yr is an improvement, but it is still short. The other rules pass (R1 penalty cap 20%, R3 escalation 2.5% on a 10-year term, R4 not triggered at 97.0%). To pass, the margin must reach at least 10%, so the pricing or cost terms need to change further. Please resubmit with revised terms and I will re-run the check."
+
+[Round 2] Sales was blocked 3 times in a row. Negotiation ends with no deal.
+
+======================================================================
+NO DEAL after 2 round(s).
+
+Log saved: D:\gt-servicedeal\logs\C_datacentre_s27_20261129_132848.jsonl  (10 events)

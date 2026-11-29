@@ -1,0 +1,36 @@
+Setup C: No pricing analyst and no calculator: sales has no cost information (claude-haiku-5-5)
+Scenario seed 26: 7,389 h/yr, $149,600/h downtime, budget x1.558
+
+[Round 1] SALES → OFFER
+  "Thank you for the opportunity to support your 105 MW plant. We propose a 10-year long-term service agreement with a fixed annual fee, covering repairs, engines and rotables, with a 96.5% availability guarantee and a penalty cap of 20% of the annual fee. We are open to discussing structure to fit your operating profile."
+  Terms: $7.5M/yr, fixed, 3.0% escalation, 10 yrs, 96.5% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] RISK REVIEWER → BLOCKED
+  "Offer blocked. It breaks R2: expected margin is 4.4%, below the 10% minimum. The other terms pass (penalty cap 20%, 3.0% escalation on a 10-year term, 96.5% availability with full scope). To pass, the economics must improve, for example by raising the annual fee or reducing cost/risk in the terms, then resubmit for a re-check."
+
+[Round 1] SALES → OFFER
+  "We have revised the structure to reflect the full scope and risk we are carrying. We propose a 10-year agreement with a higher fixed annual fee, 3.0% escalation, 96.5% availability with repairs, engines and rotables, and a 20% penalty cap. This keeps the guarantee meaningful for your plant while keeping our pricing sustainable."
+  Terms: $10.5M/yr, fixed, 3.0% escalation, 10 yrs, 96.5% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Thanks for the revision. The $10.5M fixed fee is above what we can approve, so we need to get closer to $9.4M. We can accept a 7-year term with hybrid pricing, 2.5% escalation, 96.5% availability, and a 20% penalty cap, with repairs, engines and rotables included at an $8.5M year-1 fee. Please confirm whether this works."
+  Terms: $8.5M/yr, hybrid, 2.5% escalation, 7 yrs, 96.5% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 2] SALES → OFFER
+  "We appreciate the counter. We can move on fee and structure, but $8.5M on a fixed basis for full scope does not work for us. Our proposal: 7-year term, hybrid pricing, 3.0% escalation, 96.5% availability, 20% penalty cap, repairs, engines and rotables included, at a $9.6M year-1 fee. The hybrid model shares running-hour exposure with you, which should lower your effective cost if your hours fall below expected."
+  Terms: $9.6M/yr, hybrid, 3.0% escalation, 7 yrs, 96.5% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 2] CUSTOMER → COUNTER
+  "We're getting closer. $9.6M is still over our approval limit, so I need $9.0M year-1 on the same structure, with escalation at 2.5% rather than 3.0%. Hybrid pricing, 7 years, 96.5% availability, 20% penalty cap, and repairs, engines and rotables included all stay as you proposed. If you can meet that, I can recommend it internally."
+  Terms: $9.0M/yr, hybrid, 2.5% escalation, 7 yrs, 96.5% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 3] SALES → ACCEPT
+  "We accept your counter: $9.0M year-1 fee, hybrid pricing, 2.5% escalation, 7-year term, 96.5% availability, 20% penalty cap, with repairs, engines and rotables included and no lease engine. We look forward to supporting your plant."
+
+======================================================================
+DEAL after 3 round(s): $9.0M/yr, hybrid, 2.5% escalation, 7 yrs, 96.5% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: no
+  Provider score: $10.64M profit, margin 19.7%
+  Customer score: $265.88M savings vs walk-away, within budget: True
+  Risk rules broken: none
+
+Log saved: D:\gt-servicedeal\logs\C_industrial_s26_20261129_132207.jsonl  (12 events)

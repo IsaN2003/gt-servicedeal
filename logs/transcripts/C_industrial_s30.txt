@@ -1,0 +1,25 @@
+Setup C: No pricing analyst and no calculator: sales has no cost information (claude-haiku-5-5)
+Scenario seed 30: 7,941 h/yr, $148,100/h downtime, budget x1.514
+
+[Round 1] SALES → OFFER
+  "Thank you for the opportunity to support your 105 MW plant. Based on your expected running profile, we propose a 10-year long-term service agreement with a fixed annual fee, full scope coverage, and a 97% availability guarantee. We are open to discussing the structure to fit your operating budget."
+  Terms: $8.5M/yr, fixed, 3.0% escalation, 10 yrs, 97.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] RISK REVIEWER → BLOCKED
+  "Offer blocked: it breaks R2 (expected margin 9.7%, below the 10% minimum). The other rules pass as submitted (penalty cap 15%, 3.0% escalation for a 10-year term, 97.0% availability with full scope). To pass, the offer needs an expected margin of at least 10%, for example through a higher annual fee or other term changes that improve margin. Resubmit for re-check once the margin is at or above 10%."
+
+[Round 1] SALES → OFFER
+  "Thank you for the opportunity to support your 105 MW plant. We propose a 10-year long-term service agreement with a fixed annual fee, full scope coverage, and a 97% availability guarantee. We are open to discussing the structure to fit your operating budget."
+  Terms: $9.2M/yr, fixed, 3.0% escalation, 10 yrs, 97.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Thanks for the proposal. Your offer is above what we can approve for this scope. We propose a 10-year fixed-fee agreement at $7.5M/yr with 2% escalation, 98% availability guarantee, 30% penalty cap, full scope (repairs, engines, rotables) and a lease engine during overhauls. This structure protects both sides, and we are ready to sign on these terms."
+  Terms: $7.5M/yr, fixed, 2.0% escalation, 10 yrs, 98.0% availability, 30% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] SALES → WALK_AWAY
+  "Thank you for your time. We cannot accept this structure: 2% escalation on a 10-year term, a 30% penalty cap and 98% availability fall outside what we can deliver profitably. We are not able to meet your counter-offer, so we will close this discussion here."
+
+======================================================================
+NO DEAL after 2 round(s).
+
+Log saved: D:\gt-servicedeal\logs\C_industrial_s30_20261129_132227.jsonl  (11 events)

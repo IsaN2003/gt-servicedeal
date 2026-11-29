@@ -1,0 +1,18 @@
+Setup C: No pricing analyst and no calculator: sales has no cost information (claude-haiku-5-5)
+Scenario seed 25: 1,016 h/yr, $20,300/h downtime, budget x1.4
+
+[Round 1] SALES → OFFER
+  "We are pleased to propose a long-term service agreement for your 105 MW aeroderivative plant. This opening offer covers a 10-year term with a fixed annual fee, full scope, and an availability guarantee designed to keep your peaking fleet dependable. We are open to discussing structure to fit your operating profile."
+  Terms: $7.5M/yr, hybrid, 3.0% escalation, 10 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Thank you for the proposal. $7.5M a year is well above what we can approve, so we need a much lower fee to proceed. We are open to a structure that ties more of the fee to actual running hours, since our operating hours vary. Please come back with a fee closer to our budget."
+  Terms: $3.5M/yr, per_hour, 2.0% escalation, 5 yrs, 96.0% availability, 10% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 2] SALES → WALK_AWAY
+  "We appreciate the counter, but $3.5M per year with per-hour pricing, full scope, 2% escalation, and a 5-year term does not work for us. The scope we are covering on a 105 MW engine program carries real cost, and we cannot sustain that economics. Thank you for your time."
+
+======================================================================
+NO DEAL after 2 round(s).
+
+Log saved: D:\gt-servicedeal\logs\C_peaking_s25_20261129_132619.jsonl  (6 events)

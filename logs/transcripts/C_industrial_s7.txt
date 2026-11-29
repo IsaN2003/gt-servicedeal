@@ -1,0 +1,46 @@
+Setup C: No pricing analyst and no calculator: sales has no cost information (claude-haiku-5-5)
+Scenario seed 7: 8,629 h/yr, $139,100/h downtime, budget x1.75
+
+[Round 1] SALES → OFFER
+  "Thank you for the opportunity to support your 105 MW plant. We propose a 10-year long-term service agreement with a fixed annual fee, 3% annual escalation, and a 96% availability guarantee with a 15% penalty cap. Scope covers repairs, engines and rotables, with a lease engine during overhauls. We are open to discussing structure to fit your operating profile."
+  Terms: $8.5M/yr, fixed, 3.0% escalation, 10 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 1] RISK REVIEWER → BLOCKED
+  "Offer blocked. It breaks R2: expected margin is 6.1%, below the 10% minimum. The other terms pass (penalty cap 15%, 3.0% escalation on a 10-year term, 96.0% availability with full scope, and the rest). To pass, the expected margin must reach at least 10%. Options include raising the annual fee or changing the cost-side terms (such as pricing model or scope), then resubmitting for a check."
+
+[Round 1] SALES → OFFER
+  "Thank you for the opportunity to support your 105 MW plant. We propose a 10-year agreement with a higher annual fee, 3% annual escalation, and a 96% availability guarantee with a 15% penalty cap. Scope covers repairs, engines and rotables, with a lease engine during overhauls. Pricing is fixed for predictable budgeting."
+  Terms: $10.5M/yr, fixed, 3.0% escalation, 10 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 1] CUSTOMER → COUNTER
+  "Thanks for the proposal. We like the 10-year term, scope and lease engine, but the $10.5M fee and 3% escalation are above what we can support. Our counter: $8.5M/yr fixed, 2.5% escalation, 96.5% availability, 15% penalty cap, same scope with lease engine. Let's close the gap on fee and escalation and we can move quickly."
+  Terms: $8.5M/yr, fixed, 2.5% escalation, 10 yrs, 96.5% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] SALES → OFFER
+  "We appreciate the counter. $8.5M fixed is below what full scope with lease engine requires, so we cannot go that low. We can meet you on escalation at 2.5% for the 10-year term and accept 96.5% availability, with a 15% penalty cap. Our best proposal is $9.8M fixed in year 1."
+  Terms: $9.8M/yr, fixed, 2.5% escalation, 10 yrs, 96.5% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] CUSTOMER → COUNTER
+  "We're getting closer. Escalation at 2.5%, 96.5% availability and the 15% cap work for us. $9.8M is still too high for us, so we propose $9.2M fixed in year 1 with everything else as you've outlined, including the lease engine. If you can meet that, we can sign this round."
+  Terms: $9.2M/yr, fixed, 2.5% escalation, 10 yrs, 96.5% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 3] SALES → ACCEPT
+  "We accept your proposal: $9.2M fixed in year 1, 2.5% escalation, 10 years, 96.5% availability, 15% penalty cap, full scope with lease engine. We look forward to supporting your plant."
+
+[Round 3] RISK REVIEWER → BLOCKED
+  "Offer blocked. It breaks R2: expected margin is 8.6%, below the 10% minimum. The other terms pass (15% penalty cap, 2.5% escalation on a 10-year term, 96.5% availability with full scope). To pass, the expected margin must reach at least 10%. This could come from a higher annual fee or cost-side changes, then resubmit for a check."
+
+[Round 3] SALES → OFFER
+  "We value the progress, but $9.2M does not clear our margin requirement for this scope. We can meet you at $9.5M fixed in year 1, keeping 2.5% escalation, 10 years, 96.5% availability, 15% penalty cap, full scope and lease engine. This is our final position on fee."
+  Terms: $9.5M/yr, fixed, 2.5% escalation, 10 yrs, 96.5% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 3] CUSTOMER → ACCEPT
+  "We accept $9.5M fixed in year 1, 2.5% escalation, 10 years, 96.5% availability, 15% penalty cap, with repairs, engines, rotables and lease engine. Please send the contract for signature."
+
+======================================================================
+DEAL after 3 round(s): $9.5M/yr, fixed, 2.5% escalation, 10 yrs, 96.5% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+  Provider score: $8.53M profit, margin 11.2%
+  Customer score: $462.35M savings vs walk-away, within budget: True
+  Risk rules broken: none
+
+Log saved: D:\gt-servicedeal\logs\C_industrial_s7_20261129_132035.jsonl  (17 events)

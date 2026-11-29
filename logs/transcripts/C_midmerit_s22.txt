@@ -1,0 +1,33 @@
+Setup C: No pricing analyst and no calculator: sales has no cost information (claude-haiku-5-5)
+Scenario seed 22: 3,313 h/yr, $9,100/h downtime, budget x1.347
+
+[Round 1] SALES → OFFER
+  "We propose a 10-year LTSA covering repairs, engines and rotables, with a hybrid pricing model to align costs with your running hours. Availability guarantee of 96.5% with a 15% penalty cap, and a 3% annual escalation. We're open to discussing the fee structure to fit your budget."
+  Terms: $6.5M/yr, hybrid, 3.0% escalation, 10 yrs, 96.5% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Your $6.5M hybrid offer is well above what we can approve. We can work with a $5.0M annual fee on a 10-year LTSA covering repairs, engines and rotables, with hybrid pricing, 2% escalation, 98% availability, a 30% penalty cap and a lease engine during overhauls. That structure gives us a deal that clears our internal bar. Let us know if you can meet these terms."
+  Terms: $5.0M/yr, hybrid, 2.0% escalation, 10 yrs, 98.0% availability, 30% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] SALES → OFFER
+  "We can't accept the full counter as written: company rules cap penalties at 20% of the annual fee, and a 10-year term needs at least 2.5% escalation. Here is a version we can sign: $5.6M hybrid fee, 2.5% escalation, 10 years, 96.5% availability with a 20% penalty cap, full scope with lease engine included."
+  Terms: $5.6M/yr, hybrid, 2.5% escalation, 10 yrs, 96.5% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] RISK REVIEWER → BLOCKED
+  "Offer blocked. It breaks R2: expected margin is 1.4%, below the 10% minimum. The other terms ($5.6M/yr hybrid, 2.5% escalation, 10 years, 96.5% availability, 20% penalty cap, full scope with lease engine) pass all rules. To pass, the margin must reach at least 10%, which means raising the annual fee or otherwise improving the economics (such as cost or pricing structure), then resubmitting for a re-check."
+
+[Round 2] SALES → OFFER
+  "Our best structure that meets our requirements: $6.8M hybrid fee, 2.5% escalation, 10 years, 96.5% availability with a 20% penalty cap, full scope including lease engine. This is the minimum we can sustain given the lease engine and full scope."
+  Terms: $6.8M/yr, hybrid, 2.5% escalation, 10 yrs, 96.5% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] CUSTOMER → COUNTER
+  "$6.8M is outside our approval limit, so we can't accept that structure. Our counter: $5.5M hybrid fee, 2% escalation, 10 years, 97.5% availability, 25% penalty cap, full scope with lease engine. This keeps the availability and lease protections you've emphasized while staying within what we can approve. Please confirm or send your best figure within the $6.0M ceiling."
+  Terms: $5.5M/yr, hybrid, 2.0% escalation, 10 yrs, 97.5% availability, 25% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 3] SALES → WALK_AWAY
+  "We can't accept this. Their counter breaks our rules (2% escalation on a 10-year term, 25% penalty cap above our 20% limit), and at $5.5M with this scope and lease engine we would not clear the minimum margin. We are unable to reach a compliant, profitable deal on these terms, so we are ending the negotiation."
+
+======================================================================
+NO DEAL after 3 round(s).
+
+Log saved: D:\gt-servicedeal\logs\C_midmerit_s22_20261129_132418.jsonl  (17 events)

@@ -1,0 +1,33 @@
+Setup C2: Optional: no pricing analyst, but sales has the calculator itself (Day 2 style) (claude-haiku-5-5)
+Scenario seed 9: 9,105 h/yr, $295,400/h downtime, budget x1.738
+
+[Round 1] SALES → OFFER
+  "We propose a 10-year fixed-fee service agreement at $11.0M per year in year 1, with 3% annual escalation. It covers repairs, engines and rotables, with 96% availability, a 15% penalty cap, and no lease engine. We think this reflects the reliability a 24/7 data centre needs."
+  Terms: $11.0M/yr, fixed, 3.0% escalation, 10 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Thanks for the proposal. Your reliability point is fair, but $11.0M fixed is too rich for us. We'd counter at $9.0M per year, hybrid pricing, 2% escalation, 10 years, 97% availability, 20% penalty cap, with repairs, engines and rotables included and a lease engine during overhauls. That gives us the uptime a data centre needs at a fee we can justify."
+  Terms: $9.0M/yr, hybrid, 2.0% escalation, 10 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] SALES → OFFER
+  "We appreciate the movement. We can't go to $9.0M with a lease engine and 97% availability, since that loses money on a 10-year term. Our revised offer is $9.5M fixed in year 1, 2.5% escalation (the minimum for a 10-year term), 96% availability, a 15% penalty cap, repairs, engines and rotables included, and no lease engine."
+  Terms: $9.5M/yr, fixed, 2.5% escalation, 10 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 2] CUSTOMER → COUNTER
+  "We're getting closer. Our best is $9.5M, hybrid pricing, 2.0% escalation, 10 years, 96.5% availability, 15% penalty cap, with repairs, engines and rotables included and a lease engine during overhauls. The hybrid model ties part of the fee to actual running hours, which lowers your risk if our hours dip, and the lease engine protects both sides during overhauls. If that works, we can sign this round."
+  Terms: $9.5M/yr, hybrid, 2.0% escalation, 10 yrs, 96.5% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 3] SALES → OFFER
+  "We're close. Hybrid pricing works for us, but we need 2.5% escalation on a 10-year term and cannot include the lease engine at this fee. Our offer is $9.5M hybrid in year 1, 2.5% escalation, 10 years, 96% availability, 15% penalty cap, repairs, engines and rotables included, and no lease engine. This is our final position for this round."
+  Terms: $9.5M/yr, hybrid, 2.5% escalation, 10 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 3] CUSTOMER → ACCEPT
+  "We accept: $9.5M year 1, hybrid pricing, 2.5% escalation, 10 years, 96.0% availability, 15% penalty cap, repairs, engines and rotables included, no lease engine. Looking forward to finalizing the paperwork."
+
+======================================================================
+DEAL after 3 round(s): $9.5M/yr, hybrid, 2.5% escalation, 10 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+  Provider score: $11.81M profit, margin 15.6%
+  Customer score: $764.12M savings vs walk-away, within budget: True
+  Risk rules broken: none
+
+Log saved: D:\gt-servicedeal\logs\C2_datacentre_s9_20261129_133416.jsonl  (23 events)

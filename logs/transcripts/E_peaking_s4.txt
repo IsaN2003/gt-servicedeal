@@ -1,0 +1,53 @@
+Setup E: Optional: customer has no calculator (claude-haiku-5-5)
+Scenario seed 4: 1,014 h/yr, $20,300/h downtime, budget x1.202
+
+[Round 1] SALES → PRICING ANALYST: "Please evaluate a candidate opening offer: fixed pricing model, $6.0M annual fee, 3% escalation, 10-year length, 96.0% availability, 20% penalty cap, full scope (repairs, engines, rotables), no lease engine. What are expected profit and margin? Also tell me the margin sensitivity if I switch to hybrid or per_hour pricing for a peaking plant with 1,014 hours and 120 starts."
+  ANALYST: "The candidate offer passes all company rules. Fixed pricing at $6.0M/yr, 3% escalation, 10 years, 96.0% availability, 20% penalty cap, full scope (repairs, engines, rotables), no lease engine gives an expected profit of $17.51M and a margin of 35.8% over the contract (today's money).
+Pricing model sensitivity, same terms otherwise:
+- Hybrid (50% fixed, 50% scales with actual hours): $19.49M profit, 39.8% margin (+4.0 pts vs. fixed).
+- Per_hour (10% fixed, 90% scales with actual hours): $14.60M profit, 29.8% margin (-6.0 pts vs. fixed).
+Hybrid and per_hour shift running-hour risk between us and the customer. Per_hour is the lowest-margin option here, so if the customer pushes for per-hour billing, the fee would need to rise to hold margin. The margin remains well above the 10% floor in all three cases."
+
+[Round 1] SALES → OFFER
+  "We propose a 10-year fixed-fee LTSA covering repairs, engines and rotables at $6.0M in year 1, with 3% annual escalation, 96% availability backed by a 20% annual penalty cap. This gives you predictable budgeting and strong availability protection for a peaking fleet."
+  Terms: $6.0M/yr, fixed, 3.0% escalation, 10 yrs, 96.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Thanks for the proposal. $6.0M is well above what we can approve, and our alternative is a third-party option at about $2.9M. We need a fee within our budget. Our counter: $3.2M year 1, fixed pricing, 2.5% escalation, 10 years, 96.0% availability, 20% penalty cap, repairs+engines+rotables, with lease engine included."
+  Terms: $3.2M/yr, fixed, 2.5% escalation, 10 yrs, 96.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] SALES → PRICING ANALYST: "Evaluate the customer's counter: $3.2M fixed fee, 2.5% escalation, 10 years, 96.0% availability, 20% penalty cap, full scope (repairs, engines, rotables), lease engine yes. Profit and margin? Also: what is the minimum year-1 fee that keeps margin at or above 10% under these terms, and how do the margins change if I keep the $3.2M but drop lease engine?"
+  ANALYST: "The customer's counter ($3.2M fixed, 2.5% escalation, 10 yrs, 96.0% availability, 20% cap, full scope, lease engine yes) is deeply unprofitable: profit of -$3.94M, margin -15.4%, breaking the 10% minimum margin rule.
+Minimum year-1 fee for at least 10% margin (with lease engine, all else equal): about $4.3M gives 12.5%... more precisely, $4.3M gives 12.5%? No, correcting: $4.3M gives 10.7% (profit $3.69M), and $4.2M gives 8.9%, so the floor is about $4.3M (sanity check: $4.4M gives 12.5%, $4.3M gives 10.7%; the threshold falls between $4.2M and $4.3M, and $4.3M is the lowest tested fee that passes).
+Dropping the lease engine at $3.2M still fails: profit -$2.74M, margin -10.7%. Without the lease engine, the minimum passing fee is about $4.1M (10.7%); $4.0M gives 8.8% and fails.
+Drivers: the lease engine costs roughly $0.6–0.7M of margin per year at this fee level; the fee itself is the dominant lever. Note that the lease engine removal lets the fee drop from about $4.3M to $4.1M for the same 10% margin floor."
+
+[Round 2] SALES → OFFER
+  "We understand budget constraints, but $3.2M with lease engine included is not viable for the scope and availability you need. We can move meaningfully: $4.4M year 1, fixed pricing, 2.5% escalation, 10 years, 96% availability, 20% penalty cap, full scope, and lease engine removed. That gives you a lower annual cost than our opening while keeping the protections your peaking fleet needs."
+  Terms: $4.4M/yr, fixed, 2.5% escalation, 10 yrs, 96.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 2] CUSTOMER → COUNTER
+  "$4.4M is still above our approved ceiling, so I can't accept that. Our hard limit is $3.5M in year 1, and our alternative is about $2.9M with only 92% availability. Counter: $3.3M year 1, fixed, 2.5% escalation, 10 years, 96.0% availability, 20% penalty cap, full scope (repairs, engines, rotables), no lease engine. That is a meaningful step from your $4.4M and reflects the full scope you want to sell."
+  Terms: $3.3M/yr, fixed, 2.5% escalation, 10 yrs, 96.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 3] SALES → PRICING ANALYST: "Evaluate $3.3M fixed, 2.5% escalation, 10 years, 96.0% availability, 20% penalty cap, full scope, no lease engine. Profit and margin? Also check alternatives that might clear 10% margin at a lower fee: per_hour or hybrid pricing at $3.3M, a lower penalty cap (10%), a lower availability (95.5%), or 7-year length at 3.0% escalation with $3.3M fixed."
+  ANALYST: "$3.3M fixed, 2.5% escalation, 10 yrs, 96.0% availability, 20% cap, full scope, no lease engine: profit -$2.05M, margin -7.8%. It fails the 10% minimum margin rule.
+Alternatives at $3.3M (all still fail the 10% floor):
+- Hybrid: -$0.98M, -3.7% (best of the pricing options tested)
+- Per_hour: -$3.61M, -13.7%
+- Penalty cap 10% (fixed): -$1.39M, -5.3%
+- Availability 95.5% (fixed): -$1.17M, -4.4%
+- 7 yrs at 3.0% escalation (fixed): -$1.07M, -5.3%. This case is not directly comparable: it uses 3.0% escalation, which I did not verify against the 2.5% baseline, and the 7-year length change is what matters here.
+None of these levers closes the gap alone. Combining the lowest-margin-impact changes might get close, but the fee is the main driver. Earlier results show that without the lease engine, the fixed-fee floor for 10% margin is about $4.1M, so $3.3M is roughly $0.8M short."
+
+[Round 3] SALES → OFFER
+  "We've moved from $6.0M to $4.4M, and we can't go to $3.3M on a full-scope, 96% availability contract without losing money on it. Our best offer: $4.1M year 1, fixed, 2.5% escalation, 10 years, 96% availability, 20% penalty cap, full scope, no lease engine. This is the floor for a sustainable service arrangement."
+  Terms: $4.1M/yr, fixed, 2.5% escalation, 10 yrs, 96.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 3] CUSTOMER → WALK_AWAY
+  "$4.1M is still $0.6M above our hard ceiling of $3.5M, so we can't do this deal. We're walking away from the negotiation. Thank you for your time."
+
+======================================================================
+NO DEAL after 3 round(s).
+
+Log saved: D:\gt-servicedeal\logs\E_peaking_s4_20261129_133947.jsonl  (36 events)

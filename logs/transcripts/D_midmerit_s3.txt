@@ -1,0 +1,70 @@
+Setup D: Stronger model: full team on Claude Sonnet (claude-sonnet-5-5)
+Scenario seed 3: 3,816 h/yr, $10,000/h downtime, budget x1.199
+
+[Round 1] SALES → PRICING ANALYST: "What are the profit and margin of these terms?"
+  ANALYST: "For these terms ($6.0M/yr, hybrid, 3.0% escalation, 10 years, 96.0% availability, 15% penalty cap, full scope of repairs, engines and rotables, no lease engine), the estimated profit is $5.79M over the whole contract, in today's money. The margin is 11.8%. No company rules are broken. The 15% penalty cap is under the 20% limit. The 3.0% escalation meets the 2.5% minimum for 10+ year deals. The 96.0% availability is allowed. The margin is only 1.8 points above the 10% floor, so there is little room to cut the fee or add terms such as a lease engine or higher availability without checking them first. I can run variations if you want."
+
+[Round 1] SALES → PRICING ANALYST: "What are the profit and margin of these terms?"
+  ANALYST: "For these terms ($4.0M/yr, hybrid, 3.0% escalation, 10 years, 96.0% availability, 15% penalty cap, repairs + rotables only, no lease engine), the estimated profit is $10.63M over the whole contract, in today's money. The margin is 32.6%. No company rules are broken. The margin is much higher than in the full-scope deal at $6.0M, which had 11.8%. The main driver is the scope. Engines are left out, so we don't carry the cost of engine overhauls, and 96.0% availability is allowed without engines. This leaves a lot of room above the 10% margin floor."
+
+[Round 1] SALES → PRICING ANALYST: "What are the profit and margin of these terms?"
+  ANALYST: "For these terms ($7.5M/yr, hybrid, 3.0% escalation, 10 years, 96.0% availability, 15% penalty cap, full scope of repairs, engines and rotables, no lease engine), the estimated profit is $17.4M over the whole contract, in today's money. The margin is 28.5%. No company rules are broken. Compared with the same scope at $6.0M/yr (profit $5.79M, margin 11.8%), the extra $1.5M a year adds about $11.6M of profit. The costs stay the same, so the added fee goes almost entirely to profit. The fee level is the main driver of the margin here. The scope is full, so engine overhaul costs are included."
+
+[Round 1] SALES → OFFER
+  "We propose a 10-year full-scope agreement (repairs, engines, rotables) at $7.5M/yr with 96% availability guarantee and 3% escalation. It gives you predictable costs and strong support for your mid-merit duty cycle."
+  Terms: $7.5M/yr, hybrid, 3.0% escalation, 10 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Thanks for the proposal, but $7.5M is well outside what we can support. We value the full scope, a lease engine and a stronger 97% guarantee backed by a meaningful penalty cap. On that basis we can offer $4.5M/yr, hybrid, 2.5% escalation, 10 years."
+  Terms: $4.5M/yr, hybrid, 2.5% escalation, 10 yrs, 97.0% availability, 30% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] SALES → PRICING ANALYST: "Profit and margin for full scope, lease engine, 97% availability, 20% cap, hybrid, 2.5% escalation, 10 years at $6.5M?"
+  ANALYST: "These terms break a company rule, so they can't be approved as they stand. The terms are $6.5M/yr, hybrid, 2.5% escalation, 10 years, 97.0% availability, 20% penalty cap, full scope, with a lease engine. The estimated profit is $2.94M over the whole contract, in today's money. The margin is 5.7%, which is below the 10% minimum (rule R2). The other rules are met: the 20% cap is at the limit, the 2.5% escalation meets the 10-year minimum, and 97% availability is allowed with engines in scope. The margin is low because the deal adds cost and risk compared with the earlier $6.0M full-scope case, which had 11.8%. The additions are the lease engine, the higher 97% availability guarantee, the larger 20% penalty exposure and the lower 2.5% escalation. The $0.5M higher fee doesn't cover them. I can test options, such as a higher fee or dropping the lease engine, to see what gets the margin to 10% or more."
+
+[Round 2] SALES → PRICING ANALYST: "Profit and margin for full scope, no lease engine, 96% availability, 20% cap, hybrid, 2.5% escalation, 10 years at $5.5M?"
+  ANALYST: "These terms break a company rule, so they can't be approved as they stand. The terms are $5.5M/yr, hybrid, 2.5% escalation, 10 years, 96.0% availability, 20% penalty cap, full scope, no lease engine. The estimated profit is only $0.53M over the whole contract, in today's money. The margin is 1.2%, which is below the 10% minimum (rule R2). No other rules are broken. The fee is the main driver. The $6.0M case with a 15% cap and 3.0% escalation had 11.8%, so the $0.5M lower fee, the lower escalation and the higher penalty exposure take the margin almost to zero. This scope has high costs and little room to cut the fee. I can look for the lowest fee or the combination of terms that gets the margin to 10% or more."
+
+[Round 2] SALES → PRICING ANALYST: "What is the lowest fee that gets 10% margin for full scope + lease engine + 97% availability, 20% cap, 10 years? Does pricing model (fixed/per_hour), length (5/7/15 years) or escalation help margin? Give best combination with fee about $6.5-7.0M."
+  ANALYST: "Lowest fee for 10% margin, with full scope, lease engine, 97% availability, 20% cap and 10 years, depends on the pricing model and escalation. With hybrid and 2.5% escalation it is $6.9M/yr (10.6% margin, $5.84M profit). $6.8M gives only 9.4%. At $6.5M the margin is 5.7%.
+
+Pricing model: hybrid is best. At $6.5M with 2.5% escalation over 10 years, fixed gives -1.8% and per_hour gives 2.4%. At 5% escalation over 15 years, hybrid gives 16.1%, per_hour 12.8% and fixed 8.6%.
+
+Length: at 2.5% escalation, longer is worse. At $6.5M, 5 years gives 7.5%, 7 years 6.7%, 10 years 5.7% and 15 years 4.0%. At 5% escalation the order reverses. At $6.5M, 5 years gives 11.2%, 7 years 12.3%, 10 years 13.8% and 15 years 16.1%.
+
+Escalation: it helps most. At $6.5M over 10 years the margin is 5.7% at 2.5%, 9.0% at 3.5%, 10.6% at 4.0% and 13.8% at 5.0%.
+
+Best combination: hybrid, 15 years, 5.0% escalation, full scope, lease engine, 97% availability, 20% cap. At $6.5M this gives $13.0M profit and a 16.1% margin, with no rules broken. The 10% floor is reached at about $6.1M/yr (11.2%). $6.0M gives 9.9%, which is too low. With the same terms over 10 years, $6.2M gives 10.1%.
+
+The 5% escalation is what makes this work. I don't know whether the customer will accept it. If they won't, hybrid at 4.0% over 10 years at $6.5M still gives 10.6%."
+
+[Round 2] SALES → PRICING ANALYST: "Profit and margin: repairs+engines+rotables, lease engine, 97%, 20% cap, per_hour, 3% esc, 10 years at $6.5M?"
+  ANALYST: "These terms break a company rule, so they can't be approved as they stand. The terms are $6.5M/yr, per_hour, 3.0% escalation, 10 years, 97.0% availability, 20% penalty cap, full scope, with a lease engine. The estimated profit is $2.14M over the whole contract, in today's money. The margin is 4.0%, which is below the 10% minimum (rule R2). No other rules are broken. Raising escalation from 2.5% to 3.0% lifts the margin from 2.4% to 4.0% for per_hour. That is still far short of 10%. The pricing model is a major reason. Hybrid at the same fee with 2.5% escalation gave 5.7%, and hybrid at 4.0% escalation gave 10.6%. Per_hour is the weakest model for this deal. To pass with per_hour you would need a much higher fee or 5% escalation over a longer term. Even then, hybrid at 5% over 15 years gave 16.1% at $6.5M, against 12.8% for per_hour."
+
+[Round 2] SALES → OFFER
+  "We can include full scope, the lease engine and the 97% guarantee you asked for. We've moved from $7.5M to a $6.4M year-1 fee, with escalation at 5% to keep the long-term cost in line. Our rules cap the penalty at 20% of the annual fee, so that is the most we can offer there."
+  Terms: $6.4M/yr, hybrid, 5.0% escalation, 10 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] CUSTOMER → COUNTER
+  "We appreciate the move on scope, lease engine and 97%, and we can accept the 20% penalty cap. But 5% escalation on top of $6.4M doesn't work for us. We can do $5.0M year-1 with 3% escalation, 10 years, full scope."
+  Terms: $5.0M/yr, hybrid, 3.0% escalation, 10 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 3] SALES → PRICING ANALYST: "For hybrid, 10 yrs, full scope, 20% cap, 3.5% escalation: what is the minimum fee for 10% margin in each case: (a) lease engine + 97%, (b) no lease engine + 97%, (c) lease engine + 96%, (d) no lease + 96%? Also what is margin of the customer's offer ($5.0M, 3%, lease, 97%)?"
+  ANALYST: "Minimum fee for 10% margin (hybrid, 10 yrs, full scope, 20% cap, 3.5% escalation): (a) lease engine + 97%: $6.6M (10.2% margin, $5.62M profit; $6.5M gives 9.0%). (b) no lease engine + 97%: $6.3M (10.1%, $5.31M; $6.2M gives 8.8%). (c) lease engine + 96%: $6.2M (11.1%, $5.71M; $6.1M gives 9.7%). (d) no lease engine + 96%: $5.9M (10.9%, $5.33M; $5.8M gives 9.4%). So the lease engine costs about $0.3M/yr of fee and the step from 96% to 97% costs about $0.4M/yr. Together they add about $0.7M/yr. The customer's offer ($5.0M, 3.0% escalation, lease engine, 97%) loses money: -$7.2M profit over the contract, a -17.7% margin, which breaks the 10% minimum rule. I assumed hybrid, 10 years, full scope and a 20% cap, because the offer didn't state the cap. It is about $1.6M/yr below the minimum fee for case (a), and the 3.0% escalation makes the gap a little wider. Dropping the lease engine and going to 96% brings the minimum to about $5.9M, still well above $5.0M."
+
+[Round 3] SALES → PRICING ANALYST: "Margins at hybrid, 10 yrs, 3% escalation, 20% cap, $5.0M for: (a) repairs+engines+rotables, no lease, 96%; (b) repairs+engines, lease, 97%; (c) engines+rotables, lease, 97%; (d) repairs+rotables 96%. Also min fee for 10% in (a)-(c) if possible."
+  ANALYST: "Margins at $5.0M (hybrid, 10 yrs, 3% escalation, 20% cap):
+(a) repairs+engines+rotables, no lease, 96%: -6.0% (-$2.46M profit). Fails the 10% rule.
+(b) repairs+engines, lease, 97%: 8.2% ($3.35M). Fails the 10% rule.
+(c) engines+rotables, lease, 97%: 8.2% ($3.35M). Fails the 10% rule. The tool gives the same result as (b), so dropping repairs or dropping rotables makes no difference here.
+(d) repairs+rotables, 96% (no engines, so no lease): 43.8% ($17.86M). Passes.
+
+Minimum fee for 10% margin:
+(a) $6.0M (10.6%, $5.18M profit; $5.9M gives 9.2%).
+(b) $5.2M (11.4%, $4.83M; $5.1M gives 9.8%).
+(c) $5.2M (11.4%, $4.83M; $5.1M gives 9.8%).
+
+Engines in scope are what drive the cost. Full scope without the lease engine needs $6.0M. Dropping repairs or rotables lowers the minimum to $5.2M even with the lease engine and 97%. Without engines, the deal is very profitable at $5.0M."
+
+[Round 3] SALES → OFFER
+  "Full scope with a lease engine and 97% can't be done near $5.0M without losing money. As an alternative, we can keep engines and repairs in scope with the lease engine, 97% guarantee and 20% penalty cap, at $5.4M year-1 and 3% escalation as you asked. Rotables could stay with you, or we can price them back in separately."
+  Terms: $5.4M/yr, hybrid, 3.0% escalation, 10 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines, lease engine: yes

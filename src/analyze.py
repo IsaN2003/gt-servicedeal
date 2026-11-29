@@ -261,6 +261,27 @@ def summary_table(rows):
                   f"{o['cost_usd_total']:>9.2f}")
 
 
+def paired_comparison(rows):
+    """Each setup vs A on exactly the same customers (same persona and seed), so smaller setups
+    (C2, E, F with 10 seeds, D with 5) are compared fairly with A."""
+    a_runs = {(r["persona"], r["seed"]): r for r in rows if r["setup"] == "A"}
+    print("\nEach setup vs A on the same customers (same persona + seed):")
+    print(f"{'setup':<6}{'pairs':>6}{'good: setup / A':>18}{'bad: setup / A':>17}{'efficiency: setup / A':>24}")
+    for s in present(rows, "setup"):
+        if s == "A":
+            continue
+        pairs = [(r, a_runs[(r["persona"], r["seed"])]) for r in rows
+                 if r["setup"] == s and (r["persona"], r["seed"]) in a_runs]
+        if not pairs:
+            continue
+        good = lambda rs: sum(r["outcome"] == "good deal" for r in rs)
+        bad = lambda rs: sum(r["outcome"] == "bad deal" for r in rs)
+        mine, base = [p[0] for p in pairs], [p[1] for p in pairs]
+        e_mine, e_base = mean_ci([r["efficiency"] for r in mine])[0], mean_ci([r["efficiency"] for r in base])[0]
+        print(f"{s:<6}{len(pairs):>6}{good(mine):>10} / {good(base):<5}{bad(mine):>9} / {bad(base):<5}"
+              f"{100 * e_mine:>14.0f}% / {100 * e_base:.0f}%")
+
+
 if __name__ == "__main__":
     rows = load_rows()
     print(f"Analysing {len(rows)} negotiations from results/results.csv ...")
@@ -270,3 +291,4 @@ if __name__ == "__main__":
     chart_split(rows)
     chart_endings(rows)
     summary_table(rows)
+    paired_comparison(rows)

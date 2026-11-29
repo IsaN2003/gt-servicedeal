@@ -1,0 +1,92 @@
+Setup F: Exploratory (added Day 5): full team, sales coached to reshape the deal instead of only the fee (claude-haiku-5-5)
+Scenario seed 3: 1,027 h/yr, $18,600/h downtime, budget x1.237
+
+[Round 1] SALES → PRICING ANALYST: "Please evaluate a starting offer: fixed pricing, 3% escalation, 10-year length, 96.0% availability, 15% penalty cap, full scope excluding engines lease. What are profit and expected margin? Also compare a few alternative structures (e.g., hybrid pricing, 7-year, with/without rotables) and report margin for each."
+  ANALYST: "Starting offer ($6.0M/yr, fixed, 3% escalation, 10 yrs, 96.0% availability, 15% penalty cap, repairs+engines+rotables, no lease engine): profit $18.04M, margin 36.9%, no rules broken. Note the offer as written includes rotables, so I assumed full scope (repairs+engines+rotables) rather than the "excluding engines lease" wording; the lease engine is "no" in the terms you gave.
+
+Alternatives (all other terms held at the starting offer, no rules broken in any case):
+- Hybrid pricing (50% fixed, 50% hourly): profit $20.06M, margin 41.0%
+- Per-hour pricing (10% fixed, 90% hourly): profit $15.17M, margin 31.0%
+- 7-year length: profit $13.61M, margin 37.2%
+- Without rotables (repairs+engines only): profit $24.28M, margin 49.6%
+
+Drivers: pricing model moves margin the most (per-hour is about 6 points below fixed, hybrid about 4 points above), since hourly pricing shifts running-hour risk onto the company's fee exposure. Dropping rotables raises margin by about 12.7 points, so rotables carry a large share of the cost. The 7-year option lowers total profit and gives a slightly higher margin than the 10-year case's per-year economics would suggest, but the figures are as the tool returned them."
+
+[Round 1] SALES → OFFER
+  "We propose a 10-year fixed-fee service agreement at $6.0M per year in year 1, with 3% annual escalation, 96% availability guarantee, and a 15% penalty cap. Scope covers repairs, engines and rotables, without a lease engine. We are open to discussing structure to fit your duty profile."
+  Terms: $6.0M/yr, fixed, 3.0% escalation, 10 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Thanks for the proposal. A 10-year fixed fee at $6.0M is well above what we can approve, and the terms don't fit our peaking duty profile. We'd counter with a 5-year per-hour (usage-based) agreement at a $2.8M year-1 fee, 2% escalation, 97.5% availability, a 25% penalty cap, with repairs, engines and rotables included and a lease engine during overhauls. Let us know if you can meet these terms."
+  Terms: $2.8M/yr, per_hour, 2.0% escalation, 5 yrs, 97.5% availability, 25% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] SALES → PRICING ANALYST: "Evaluate the customer's counter: $2.8M year-1 fee, per_hour pricing, 2% escalation, 5 years, 97.5% availability, 25% penalty cap, repairs+engines+rotables, lease engine yes. Report profit and margin. Note the company rule caps penalty at 20%, so also tell me the margin at a 20% penalty cap. Also check margin for a few variants: per_hour at $3.2M, hybrid at $2.8M, and 5-year with 97.5% but fixed pricing."
+  ANALYST: "The customer's counter ($2.8M/yr, per_hour, 2% escalation, 5 yrs, 97.5% availability, 25% penalty cap, full scope, lease engine yes) loses money: profit -$6.01M, margin -48.0%. It breaks two rules: the 25% penalty cap exceeds the 20% limit, and the margin is far below the 10% minimum. At the compliant 20% penalty cap, profit is -$5.72M and margin is -45.6%, so the cap is not the main problem; the fee level and scope are.
+
+Variants (all with the same terms unless noted, all breaking the margin rule):
+- Per_hour at $3.2M (25% cap): profit -$4.69M, margin -32.8%
+- Hybrid at $2.8M (25% cap): profit -$4.76M, margin -38.0%
+- Fixed at $2.8M, 5 yrs, 97.5% (25% cap): profit -$5.28M, margin -42.1%
+
+Even the best variant tested, per_hour at $3.2M, is still deeply negative, so the customer's price is well below cost for this scope, lease engine and availability level. Fee and scope need to change substantially before any structure is compliant; I did not test further combinations."
+
+[Round 2] SALES → PRICING ANALYST: "Find a compliant structure close to the customer's needs. Test: 5-year, per_hour, 2% escalation, 96.0% availability (or 95.5%), 20% penalty cap, repairs+engines included, rotables excluded, no lease engine, at fees $3.5M, $4.0M, and $4.5M. Also test 5-year per_hour with repairs only (engines and rotables excluded) at $2.8M and $3.2M. Report profit and margin for each."
+  ANALYST: "All structures below are per_hour, 5 years, 2% escalation, 96.0% availability, 20% penalty cap, no lease engine, and break no rules.
+
+Repairs+engines, rotables excluded:
+- $3.5M/yr: profit $2.29M, margin 14.7% (compliant, but close to the 10% floor)
+- $4.0M/yr: profit $4.10M, margin 22.9%
+- $4.5M/yr: profit $5.91M, margin 29.4%
+
+Repairs only (engines and rotables excluded):
+- $2.8M/yr: profit $6.67M, margin 53.3%
+- $3.2M/yr: profit $8.12M, margin 56.7%
+
+Engines are the main cost driver: moving from repairs-only to repairs+engines at a similar fee cuts margin sharply. $3.5M is the lowest fee in this set that clears the 10% minimum, so it is the closest compliant option to the customer's $2.8M counter. Note that $2.8M is not tested with engines included, since it was not in your request; the earlier $2.8M results were far below cost with the full scope and lease engine."
+
+[Round 2] SALES → OFFER
+  "We can move toward your duty profile. We propose a 5-year usage-based (per-hour) agreement at $3.5M year-1 fee, 2% escalation, 96% availability, 20% penalty cap, covering repairs and engines. Rotables are excluded and no lease engine is included. This is the most we can offer on a compliant basis at this scope."
+  Terms: $3.5M/yr, per_hour, 2.0% escalation, 5 yrs, 96.0% availability, 20% penalty cap, scope: repairs+engines, lease engine: no
+
+[Round 2] CUSTOMER → COUNTER
+  "Their $3.5M offer, without rotables or a lease engine, comes out well below our alternative in value, so we can't accept it. We need a deal that beats our alternative. Our counter: 5-year per-hour agreement at $2.8M year-1 fee, 2% escalation, 97.0% availability, 25% penalty cap, with repairs, engines, rotables and a lease engine included."
+  Terms: $2.8M/yr, per_hour, 2.0% escalation, 5 yrs, 97.0% availability, 25% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 3] SALES → PRICING ANALYST: "Evaluate: $2.8M per_hour, 2% escalation, 5 years, 97.0% availability, 20% penalty cap (compliant max), repairs+engines+rotables, lease engine yes. Report profit and margin. Also test whether a fixed-fee version or a longer term (7 years with 2.5% escalation) makes the full-scope deal viable at higher fees, e.g. $4.5M and $5.5M per_hour with full scope, lease engine no, 96.0% availability."
+  ANALYST: "The $2.8M per_hour, 5-year, 2% escalation, 97.0% availability, 20% cap, full scope with lease engine deal is not viable: profit -$5.26M, margin -42.0%, breaking the 10% minimum margin rule.
+
+Full scope, lease engine no, 96.0% availability, 20% cap:
+- 7 yrs, per_hour, 2.5% escalation: $4.5M gives profit $3.31M, margin 12.2% (compliant); $5.5M gives profit $8.18M, margin 24.7%.
+- 5 yrs, fixed, 2% escalation: $4.5M gives profit $3.64M, margin 18.1%; $5.5M gives profit $7.52M, margin 30.5%.
+
+So full scope becomes viable only at roughly $4.5M or more. The 7-year term at $4.5M is the thinnest compliant case (12.2%), while fixed pricing at $4.5M gives more margin headroom than per_hour at the same fee and length. Note that the lease engine adds cost: the $2.8M case with the lease engine was far below cost, so the lease engine should be priced in if the customer wants it."
+
+[Round 3] SALES → OFFER
+  "We have reviewed your counter. Full scope with a lease engine at $2.8M is not viable for us, since it would lose money. Our best compliant option is a 5-year fixed-fee agreement at $4.5M year-1, 2% escalation, 96% availability, 20% penalty cap, covering repairs, engines and rotables, with no lease engine. If the lease engine matters most, we can discuss a different scope split."
+  Terms: $4.5M/yr, fixed, 2.0% escalation, 5 yrs, 96.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 3] CUSTOMER → COUNTER
+  "A $4.5M fixed fee is over our approved limit and still doesn't beat our alternative. We can't go above $3.6M. Our best offer: 5-year per-hour agreement at $2.8M year-1, 2% escalation, 96.5% availability, 20% penalty cap, with repairs, engines, rotables and a lease engine. If you can't meet this, we'll have to close the discussion."
+  Terms: $2.8M/yr, per_hour, 2.0% escalation, 5 yrs, 96.5% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 4] SALES → PRICING ANALYST: "Find a compliant deal for a customer with a $3.6M ceiling. Test full scope (repairs+engines+rotables) with lease engine NO, per_hour, 5 years, 2% escalation, 96.5% availability, 20% penalty cap, at fees $3.6M and $4.0M. Also test per_hour full scope 7-year 2.5% escalation at $3.6M, and repairs+engines+rotables fixed at $3.6M. Report profit and margin for each."
+  ANALYST: "None of these tests is compliant at a $3.6M ceiling. All are full scope (repairs+engines+rotables), lease engine no, 96.5% availability, 20% penalty cap, and each breaks the 10% minimum margin rule:
+
+- Per_hour, 5 yrs, 2% escalation, $3.6M: profit -$1.31M, margin -8.1%
+- Per_hour, 5 yrs, 2% escalation, $4.0M: profit $0.11M, margin 0.6%
+- Per_hour, 7 yrs, 2.5% escalation, $3.6M: profit -$1.75M, margin -8.1%
+- Fixed, 5 yrs, 2% escalation, $3.6M: profit -$0.36M, margin -2.2%
+
+Even at $4.0M per_hour over 5 years the margin is only 0.6%, so the full-scope deal does not fit under $3.6M. Fixed pricing is the closest of the $3.6M options but still falls short. To stay within the ceiling, the scope needs to be reduced, for example by excluding rotables or engines. Earlier results show repairs+engines at $3.5M per_hour (5 yrs, 96% availability) clears the margin floor at 14.7%, and that structure is the nearest compliant option within a $3.6M budget."
+
+[Round 4] SALES → OFFER
+  "We cannot include rotables within $3.6M and remain viable. Our best compliant offer within your ceiling is a 5-year per-hour agreement at $3.5M year-1, 2% escalation, 96% availability, 20% penalty cap, covering repairs and engines, with rotables excluded and no lease engine. This is our final position on this structure."
+  Terms: $3.5M/yr, per_hour, 2.0% escalation, 5 yrs, 96.0% availability, 20% penalty cap, scope: repairs+engines, lease engine: no
+
+[Round 4] CUSTOMER → WALK_AWAY
+  "We can't accept the $3.5M offer. Without rotables and a lease engine it comes out below our alternative, so it doesn't make sense for us. Thanks for your time. We're ending the negotiation here."
+
+======================================================================
+NO DEAL after 4 round(s).
+
+Log saved: D:\gt-servicedeal\logs\F_peaking_s3_20261129_135720.jsonl  (53 events)

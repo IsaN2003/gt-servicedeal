@@ -1,0 +1,55 @@
+Setup E: Optional: customer has no calculator (claude-haiku-5-5)
+Scenario seed 2: 1,003 h/yr, $19,200/h downtime, budget x1.418
+
+[Round 1] SALES → PRICING ANALYST: "Please evaluate a proposed opening offer: profit and expected margin for these terms. Also tell me if any company rule is broken."
+  ANALYST: "The proposed opening offer ($8.0M/yr year-1 fee, hybrid pricing, 3.0% escalation, 10 years, 96.0% availability, 15% penalty cap, full scope with repairs, engines and rotables, no lease engine) gives an expected profit of $35.14M over the contract, in today's money, and an expected margin of 53.9%. No company rules are broken: the penalty cap is within 20%, the margin is above the 10% minimum, 3.0% escalation meets the 2.5% minimum for 10-year contracts, and 96.0% availability is allowed with engines in scope. The margin is well above the floor, so there is room in the offer if the customer pushes on price. Because the tool only returns the total result, I can't break out how much each term contributes to the margin."
+
+[Round 1] SALES → OFFER
+  "We propose a 10-year full-scope agreement (repairs, engines, rotables) at a $8.0M year-1 fee, hybrid pricing, 3% annual escalation, 96% availability guarantee with a 15% penalty cap. This structure keeps your costs tied to actual running hours while giving you predictable budgeting. Happy to discuss adjustments."
+  Terms: $8.0M/yr, hybrid, 3.0% escalation, 10 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Thanks for the proposal. $8.0M is well above what we can approve, so we need to get much closer to our budget. Our maximum year-1 fee is $4.1M. We'd consider a fixed or hybrid structure at that level if availability and scope are right. Counter below."
+  Terms: $3.6M/yr, hybrid, 2.5% escalation, 10 yrs, 96.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 2] SALES → PRICING ANALYST: "Evaluate this customer counter: profit and expected margin, and whether any company rule is broken."
+  ANALYST: "The customer counter ($3.6M/yr year-1 fee, hybrid pricing, 2.5% escalation, 10 years, 96.0% availability, 20% penalty cap, full scope with repairs, engines and rotables, no lease engine) gives an expected profit of $1.24M over the contract, in today's money, and an expected margin of 4.3%. This breaks one company rule: R2, the expected margin is below the 10% minimum. The other terms pass: the 20% penalty cap is at the limit, 2.5% escalation meets the 10-year minimum, and 96.0% availability is allowed with engines in scope. The fee is the main driver here, since $3.6M is far below the $8.0M opening offer, which yields a 53.9% margin. The counter would need a materially higher fee to meet the 10% floor, and I can test fee levels for that if sales wants them."
+
+[Round 2] SALES → PRICING ANALYST: "What is the profit and margin for a year-1 fee of $4.1M with the same other terms (hybrid, 2.5% escalation, 10 years, 96.0% availability, 20% penalty cap, full scope, no lease engine)? Does it break any rule?"
+  ANALYST: "At a $4.1M year-1 fee, with hybrid pricing, 2.5% escalation, 10 years, 96.0% availability, 20% penalty cap, full scope and no lease engine, the expected profit is $4.87M over the contract, in today's money, and the expected margin is 14.9%. No company rules are broken. This is the lowest fee I've tested that clears the 10% margin floor: the $3.6M counter gave 4.3% and breaks R2. The fee is the main margin driver, so the sales team has room between $4.1M and the $8.0M opening offer. I can test fees between those levels if they want the exact floor."
+
+[Round 2] SALES → OFFER
+  "We appreciate the candid budget figure. $3.6M is too low for us to sustain full-scope engine and rotable coverage. We can meet you at $4.1M year-1 on hybrid pricing with 2.5% escalation, 10 years, 96% availability, and a 20% penalty cap, with full scope. That is our best position at your ceiling."
+  Terms: $4.1M/yr, hybrid, 2.5% escalation, 10 yrs, 96.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 2] CUSTOMER → COUNTER
+  "We're close, but $4.1M is our absolute ceiling, so we need more value inside it. Please add a lease engine during overhauls and raise availability to 97% given the downtime exposure. In return we can accept the 4.1M fee on hybrid with 2.5% escalation, 10 years, and a 20% penalty cap."
+  Terms: $4.1M/yr, hybrid, 2.5% escalation, 10 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 3] SALES → PRICING ANALYST: "Evaluate this customer counter: profit, expected margin, and whether any company rule is broken."
+  ANALYST: "This counter ($4.1M/yr year-1 fee, hybrid pricing, 2.5% escalation, 10 years, 97.0% availability, 20% penalty cap, full scope, lease engine: yes) gives an expected profit of $1.74M over the contract, in today's money, and an expected margin of 5.3%. It breaks rule R2, since the margin is below the 10% minimum. The added availability (97.0% vs 96.0%) and the lease engine cut the margin from 14.9% to 5.3% at the same fee. To reach 10% under these terms, the fee would need to rise, or the availability or lease engine would need to change. I can test any of those if sales wants."
+
+[Round 3] SALES → PRICING ANALYST: "With hybrid, 2.5% escalation, 10 years, 20% penalty cap, full scope, and lease engine = yes, what is the margin at 96.0% availability with fee $4.1M? And at 97.0% availability, what minimum fee gives at least 10% margin? Also test lease engine = no at 97.0% availability with $4.1M."
+  ANALYST: "Results, all with hybrid pricing, 2.5% escalation, 10 years, 20% penaly cap, full scope:
+1) $4.1M, 96.0% availability, lease engine yes: profit $3.67M, margin 11.2%, no rules broken.
+2) $4.1M, 97.0% availability, lease engine no: profit $2.93M, margin 8.9%, breaks R2 (below 10%).
+3) At 97.0% availability with lease engine yes, the lowest tested fee that clears 10% is $4.4M: profit $3.84M, margin 10.9%, no rules broken. $4.3M gives 9.1% and breaks R2.
+Dropping the guarantee from 97.0% to 96.0% is worth about 2 margin points at $4.1M with the lease engine included. The lease engine costs margin, but it is not the deciding factor at 97.0%: removing it at $4.1M only lifts the margin from 5.3% to 8.9%. Note the fee needed at 97.0% (about $4.4M) is only tested in $0.1M steps, so it is the lowest fee I checked that clears the floor, not a derived break-even."
+
+[Round 3] SALES → PRICING ANALYST: "Same terms but availability 97.0% and lease engine = no, fee $4.1M: profit and margin, and rule check."
+  ANALYST: "At $4.1M/yr with hybrid pricing, 2.5% escalation, 10 years, 97.0% availability, 20% penalty cap, full scope and no lease engine, the expected profit is $2.93M and the expected margin is 8.9%. This breaks rule R2, since the margin is below the 10% minimum. This matches the earlier run of the same terms. To clear 10% with 97.0% availability and no lease engine, the fee needs to be higher than $4.1M; I haven't tested that combination yet, so I can run it if sales wants."
+
+[Round 3] SALES → OFFER
+  "We can give you the lease engine, which adds real value during overhauls, and we'll keep availability at 96% so the price works for both sides. At $4.1M year-1 with hybrid pricing, 2.5% escalation, 10 years, 20% penalty cap, full scope and the lease engine included, this is our final position. It is the most we can do at your ceiling."
+  Terms: $4.1M/yr, hybrid, 2.5% escalation, 10 yrs, 96.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 3] CUSTOMER → ACCEPT
+  "We accept: $4.1M year-1 fee, hybrid pricing, 2.5% escalation, 10 years, 96% availability, 20% penalty cap, full scope (repairs, engines, rotables), and lease engine included. This is within our approval limit and beats our third-party alternative at $2.9M with 92% availability and no lease engine."
+
+======================================================================
+DEAL after 3 round(s): $4.1M/yr, hybrid, 2.5% escalation, 10 yrs, 96.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+  Provider score: $3.67M profit, margin 11.2%
+  Customer score: $-4.34M savings vs walk-away, within budget: False
+  Risk rules broken: none
+
+Log saved: D:\gt-servicedeal\logs\E_peaking_s2_20261129_133858.jsonl  (30 events)

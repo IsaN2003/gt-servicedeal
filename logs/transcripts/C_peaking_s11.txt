@@ -1,0 +1,33 @@
+Setup C: No pricing analyst and no calculator: sales has no cost information (claude-haiku-5-5)
+Scenario seed 11: 1,027 h/yr, $20,300/h downtime, budget x1.372
+
+[Round 1] SALES → OFFER
+  "We're pleased to propose a long-term service agreement for your 105 MW aeroderivative plant. This opening offer covers a full scope with a fixed annual fee, a 5-year term, and an availability guarantee suited to peaking duty. We're open to discussing the structure to fit your operating profile."
+  Terms: $7.5M/yr, hybrid, 3.0% escalation, 5 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Thanks for the opening offer. At $7.5M we are well outside what we can approve, so this doesn't work for us. We need a fee within a $4.0M annual ceiling, and we'd like a structure that reflects our peaking profile. Please revisit the fee and pricing model with that in mind."
+  Terms: $3.2M/yr, per_hour, 2.0% escalation, 5 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 2] SALES → OFFER
+  "We understand the budget constraint and want to find a structure that works for a peaking plant. We can move on fee and pricing model: a per-hour structure ties most of the cost to actual running, which fits your 1,027 hours a year. Our fee floor is higher than $3.2M for full scope, so we propose $4.0M at your expected hours with per-hour pricing, keeping the other terms we discussed."
+  Terms: $4.0M/yr, per_hour, 3.0% escalation, 5 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 2] RISK REVIEWER → BLOCKED
+  "Offer blocked. It breaks R2: expected margin is 6.3%, below the 10% minimum. The other rules (penalty cap, escalation, availability, scope) pass as written. To pass, the margin must reach at least 10%, which means changing the commercial terms, such as a higher annual fee or a cost reduction, and then re-submitting for review."
+
+[Round 2] SALES → OFFER
+  "We understand the budget constraint, but full scope at this plant requires a fee that covers our costs. We can offer a per-hour structure that ties most of the cost to actual running hours, which fits your peaking profile. Our revised proposal is $4.6M at your expected hours, with the other terms unchanged."
+  Terms: $4.6M/yr, per_hour, 3.0% escalation, 5 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 2] CUSTOMER → COUNTER
+  "$4.6M is still above our approvable ceiling, and it doesn't beat our alternative. We can move to a per-hour structure, but the fee needs to come down. Our counter is $3.2M with 2.0% escalation and a 5-year term, keeping the rest of your proposal. Scope and availability stay as proposed."
+  Terms: $3.2M/yr, per_hour, 2.0% escalation, 5 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 3] SALES → WALK_AWAY
+  "We appreciate the discussion, but $3.2M with 2.0% escalation for full scope would leave us below our required margin, so we can't accept that. We're unable to close on these terms and will end the negotiation here."
+
+======================================================================
+NO DEAL after 3 round(s).
+
+Log saved: D:\gt-servicedeal\logs\C_peaking_s11_20261129_132539.jsonl  (11 events)

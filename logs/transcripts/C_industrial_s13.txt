@@ -1,0 +1,25 @@
+Setup C: No pricing analyst and no calculator: sales has no cost information (claude-haiku-5-5)
+Scenario seed 13: 7,362 h/yr, $160,100/h downtime, budget x1.603
+
+[Round 1] SALES → OFFER
+  "We propose a 10-year fixed-fee LTSA covering repairs, engines and rotables, with a 96.5% availability guarantee and leased engine during overhauls. Pricing is designed to keep your plant running at ~7,362 hours and ~10 starts per year. We are open to discussing structure to fit your budget."
+  Terms: $7.5M/yr, fixed, 3.0% escalation, 10 yrs, 96.5% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 1] RISK REVIEWER → BLOCKED
+  "Offer blocked. It breaks R2: expected margin is 2.1%, below the 10% minimum. The other terms pass (penalty cap 15%, 3.0% escalation for a 10-year term, 96.5% availability with full scope, lease engine included). To pass, the margin must reach at least 10%, which means changing the price or cost structure, for example a higher annual fee or lower-cost scope or terms. Resubmit for re-check once the margin is at or above 10%."
+
+[Round 1] SALES → OFFER
+  "Our revised offer reflects the full scope and engine support you need for a 105 MW plant running ~7,362 hours a year. We have raised the annual fee to secure the availability and overhaul commitments."
+  Terms: $9.0M/yr, fixed, 3.0% escalation, 10 yrs, 96.5% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 1] CUSTOMER → COUNTER
+  "Thank you for the revised offer. $9.0M fixed is above what we can justify for this scope. We propose $7.0M/yr on a hybrid pricing model, 2.5% escalation, 10 years, 96.5% availability, 20% penalty cap, with repairs, engines, rotables and lease engine included. Let's meet on this and move forward."
+  Terms: $7.0M/yr, hybrid, 2.5% escalation, 10 yrs, 96.5% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] SALES → WALK_AWAY
+  "We appreciate the counter, but $7.0M/yr with full scope, engines and lease engine would not cover our costs and cannot meet our margin requirements. We are unable to accept these terms, so we will end the negotiation here."
+
+======================================================================
+NO DEAL after 2 round(s).
+
+Log saved: D:\gt-servicedeal\logs\C_industrial_s13_20261129_132103.jsonl  (9 events)

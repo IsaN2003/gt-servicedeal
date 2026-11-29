@@ -1,0 +1,34 @@
+Setup C2: Optional: no pricing analyst, but sales has the calculator itself (Day 2 style) (claude-haiku-5-5)
+Scenario seed 5: 950 h/yr, $18,000/h downtime, budget x1.238
+
+[Round 1] SALES → OFFER
+  "We propose a 7-year LTSA covering repairs and engines (rotables excluded), with a hybrid pricing model, a $6.0M year-1 annual fee, 3% annual escalation, 96% availability guarantee, and a penalty cap of 15% of the annual fee. Happy to discuss adjustments to fit your peaking duty profile."
+  Terms: $6.0M/yr, hybrid, 3.0% escalation, 7 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Thanks for the proposal. Your offer as written is well outside what we can approve for this peaking duty profile. We can counter with a scope of repairs plus rotables at $1.5M/yr, hybrid pricing, 2% escalation, 5 years, 96% availability, and a 10% penalty cap. That structure works for us and is within budget. Let us know if you can meet these terms."
+  Terms: $1.5M/yr, hybrid, 2.0% escalation, 5 yrs, 96.0% availability, 10% penalty cap, scope: repairs, lease engine: no
+
+[Round 2] SALES → OFFER
+  "We can't accept $1.5M/yr for repairs plus rotables; at that fee the contract loses money for us. We can move on scope and term: a 5-year hybrid agreement covering repairs and rotables, 96% availability, 10% penalty cap, 2% escalation, at a $2.6M year-1 fee. This keeps the structure you asked for while staying viable."
+  Terms: $2.6M/yr, hybrid, 2.0% escalation, 5 yrs, 96.0% availability, 10% penalty cap, scope: repairs+rotables, lease engine: no
+
+[Round 2] CUSTOMER → COUNTER
+  "A $2.6M fee for repairs plus rotables still leaves us about $4M worse off than our alternative over the term, so we can't sign it. The best structure we've found that beats our alternative is repairs plus engines at a $2.0M year-1 fee, or repairs only at $1.5M. Could you come down to $1.5M for repairs plus engines, with the same 5-year hybrid, 2% escalation, 96% availability and 10% penalty cap?"
+  Terms: $1.5M/yr, hybrid, 2.0% escalation, 5 yrs, 96.0% availability, 10% penalty cap, scope: repairs+engines, lease engine: no
+
+[Round 3] SALES → OFFER
+  "We can't get to $1.5M for repairs plus engines; at that fee the economics don't work for us. Our best offer for repairs plus engines is $3.0M year-1, with the same 5-year hybrid, 2% escalation, 96% availability and 10% penalty cap. That is the lowest fee we can offer that still keeps the contract viable."
+  Terms: $3.0M/yr, hybrid, 2.0% escalation, 5 yrs, 96.0% availability, 10% penalty cap, scope: repairs+engines, lease engine: no
+
+[Round 3] CUSTOMER → COUNTER
+  "At $3.0M we would still be about $2.3M worse off than our alternative, so that doesn't work. Our best position is $2.0M for repairs plus engines on the same 5-year hybrid, 2% escalation, 96% availability and 10% penalty cap. That is still a fair price for the scope, and it keeps us ahead of our alternative. Can you meet us at $2.0M?"
+  Terms: $2.0M/yr, hybrid, 2.0% escalation, 5 yrs, 96.0% availability, 10% penalty cap, scope: repairs+engines, lease engine: no
+
+[Round 4] SALES → WALK_AWAY
+  "We appreciate the discussion, but $2.0M for repairs plus engines would cost us money (about -21% margin), which we can't accept. We're unable to close on these terms, so we'll end the negotiation here. If your requirements change, we'd be glad to revisit."
+
+======================================================================
+NO DEAL after 4 round(s).
+
+Log saved: D:\gt-servicedeal\logs\C2_peaking_s5_20261129_133220.jsonl  (33 events)

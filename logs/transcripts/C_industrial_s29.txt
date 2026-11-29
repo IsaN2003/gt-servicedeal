@@ -1,0 +1,33 @@
+Setup C: No pricing analyst and no calculator: sales has no cost information (claude-haiku-5-5)
+Scenario seed 29: 7,291 h/yr, $164,600/h downtime, budget x1.514
+
+[Round 1] SALES → OFFER
+  "Thank you for the opportunity to support your 105 MW plant. Based on your expected running profile, we propose a 10-year long-term service agreement with a fixed annual fee, full scope coverage, and a 96% availability guarantee. We are open to discussing the structure to fit your operating needs."
+  Terms: $8.5M/yr, hybrid, 3.0% escalation, 10 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Thanks for the proposal. Our full-scope requirement is clear, but the terms need to move. We counter at $7.0M/yr year-1 fee, hybrid pricing, 2.0% escalation, 10 years, 96.5% availability, 20% penalty cap, with repairs, engines, and rotables included and a lease engine during overhauls. This structure works for us if we can close on these terms."
+  Terms: $7.0M/yr, hybrid, 2.0% escalation, 10 yrs, 96.5% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] SALES → OFFER
+  "We appreciate the counter. We can meet you on several points, but 2.0% escalation on a 10-year term is below what we can support, since company policy requires at least 2.5% on contracts of 10+ years. We propose $7.6M year-1 fee, hybrid pricing, 2.5% escalation, 10 years, 96.5% availability, 20% penalty cap, full scope with a lease engine."
+  Terms: $7.6M/yr, hybrid, 2.5% escalation, 10 yrs, 96.5% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] RISK REVIEWER → BLOCKED
+  "Offer blocked. It breaks R2: expected margin is 1.7%, below the 10% minimum. The other terms (R1 penalty cap 20%, R3 escalation 2.5% on a 10-year term, R4 full scope with 96.5% availability) pass. To pass, the economics must change: raise the annual fee and/or adjust pricing or cost terms until expected margin reaches at least 10%, then resubmit for a re-check."
+
+[Round 2] SALES → OFFER
+  "We have reviewed the structure and need stronger economics to support full scope, engines, rotables and a lease engine. We propose $9.0M year-1 fee, hybrid pricing, 2.5% escalation, 10 years, 96.5% availability, 20% penalty cap, with full scope and lease engine included. This reflects the value of the full-scope coverage we are providing."
+  Terms: $9.0M/yr, hybrid, 2.5% escalation, 10 yrs, 96.5% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] CUSTOMER → COUNTER
+  "We can't go to $9.0M with 2.5% escalation. Our counter is $7.5M year-1 fee, hybrid pricing, 2.0% escalation, 10 years, 96.5% availability, 20% penalty cap, with full scope and lease engine included. That keeps full-scope coverage and a lease engine while reflecting the economics of this plant. Please come back with a fee near this level."
+  Terms: $7.5M/yr, hybrid, 2.0% escalation, 10 yrs, 96.5% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 3] SALES → WALK_AWAY
+  "We appreciate your engagement, but we cannot accept $7.5M with 2.0% escalation on a 10-year full-scope agreement with a lease engine. Those terms do not meet the margin and escalation requirements we must follow, so we are unable to reach a deal on this structure."
+
+======================================================================
+NO DEAL after 3 round(s).
+
+Log saved: D:\gt-servicedeal\logs\C_industrial_s29_20261129_132214.jsonl  (13 events)

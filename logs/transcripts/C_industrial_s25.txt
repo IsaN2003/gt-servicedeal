@@ -1,0 +1,71 @@
+Setup C: No pricing analyst and no calculator: sales has no cost information (claude-haiku-5-5)
+Scenario seed 25: 7,488 h/yr, $155,100/h downtime, budget x1.675
+
+[Round 1] SALES → OFFER
+  "Thank you for the opportunity to support your 105 MW plant. We propose a 10-year fixed-fee LTSA covering repairs, engines and rotables, with a 96.0% availability guarantee and a 15% penalty cap, to give you predictable costs. We are open to discussing structure to fit your operating profile."
+  Terms: $6.5M/yr, fixed, 3.0% escalation, 10 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] RISK REVIEWER → BLOCKED
+  "Offer blocked. It breaks R2: expected margin is -5.3% against the 10% minimum. The other rules (penalty cap, escalation for a 10-year term, availability, and scope) pass as written. To pass, the economics must change, for example a higher annual fee, a lower-cost delivery structure, or a different pricing model. Any revised offer must be re-checked before it goes to the customer."
+
+[Round 1] SALES → OFFER
+  "Thank you for the opportunity to support your 105 MW plant. We propose a 10-year LTSA covering repairs, engines and rotables, with a higher fixed annual fee that reflects the full scope, a 96.0% availability guarantee, and a 15% penalty cap. Escalation of 3% keeps the contract predictable over the term."
+  Terms: $9.0M/yr, fixed, 3.0% escalation, 10 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Thanks for the proposal. Full scope and a 10-year term work for us, but $9.0M is above what we can justify. We'd like $7.5M fixed, with 2.5% escalation, 97.0% availability (with a lease engine during overhauls), and a 20% penalty cap. Let's see if we can meet in the middle."
+  Terms: $7.5M/yr, fixed, 2.5% escalation, 10 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] SALES → OFFER
+  "We can move toward your position. Our counter: $8.0M fixed annual fee, 2.5% escalation, 10 years, full scope with the engine lease included, 96.5% availability, and a 15% penalty cap. This keeps the full-scope protection in place while bringing the fee down meaningfully from our opening."
+  Terms: $8.0M/yr, fixed, 2.5% escalation, 10 yrs, 96.5% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] RISK REVIEWER → BLOCKED
+  "Offer blocked. It breaks R2: expected margin is 5.1% against the 10% minimum. The other rules pass: 2.5% escalation meets the 10-year minimum, the 15% penalty cap is within limit, and the full scope with lease engine is in place. To pass, the margin must reach at least 10%, which likely means a higher annual fee or lower delivery cost. Please re-submit the revised terms for checking before they go to the customer."
+
+[Round 2] SALES → OFFER
+  "We value the discussion and want to close. Our best structure: $8.5M fixed annual fee, 2.5% escalation, 10 years, full scope including the engine lease, 96.5% availability, and a 15% penalty cap. This is the most we can move on fee while meeting our delivery commitments."
+  Terms: $8.5M/yr, fixed, 2.5% escalation, 10 yrs, 96.5% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] CUSTOMER → COUNTER
+  "We're getting closer. Our counter is $7.8M fixed, 2.5% escalation, 10 years, full scope with engine lease, 97.0% availability, and a 15% penalty cap. The higher availability guarantee is important to us given our downtime exposure, so we need that firm, but we can meet you on fee."
+  Terms: $7.8M/yr, fixed, 2.5% escalation, 10 yrs, 97.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 3] SALES → OFFER
+  "We are close. We can accept 97.0% availability with full scope and the engine lease, but we need the fee at $8.3M fixed to support that guarantee. Other terms stay as proposed: 2.5% escalation, 10 years, 15% penalty cap. This is our final position on fee."
+  Terms: $8.3M/yr, fixed, 2.5% escalation, 10 yrs, 97.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 3] RISK REVIEWER → BLOCKED
+  "Offer blocked. It breaks R2: expected margin is 5.6% against the 10% minimum. The other rules pass: 2.5% escalation meets the 10-year minimum, the 15% penalty cap is within limit, and 97.0% availability is allowed with full scope. The $8.3M fee raised margin only slightly from the $8.0M version, so the price alone will not fix this. The margin must reach 10% through a combination of higher fee and/or lower delivery cost, and the revised terms must be re-checked before they go to the customer."
+
+[Round 3] SALES → OFFER
+  "We need to reflect the cost of delivering a 97% guarantee with full scope and an engine lease. To meet that, our fee must be $9.5M fixed. Other terms as discussed: 2.5% escalation, 10 years, 15% penalty cap, full scope with engine lease. We believe this is the fair price for the protection you are asking for."
+  Terms: $9.5M/yr, fixed, 2.5% escalation, 10 yrs, 97.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 3] CUSTOMER → COUNTER
+  "$9.5M is too far from where we can go. We can move to $8.2M fixed, with the other terms as you outlined: 2.5% escalation, 10 years, 97.0% availability, 15% penalty cap, full scope with engine lease. That is a meaningful step from our side. Please come back with a fee closer to this."
+  Terms: $8.2M/yr, fixed, 2.5% escalation, 10 yrs, 97.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 4] SALES → OFFER
+  "We appreciate the movement. At $8.2M fixed our margin on a 97% guarantee with full scope and engine lease falls short of what we can sustain. We can close if we restructure the pricing: a hybrid model (50% fixed, 50% scaling with actual running hours) at a $9.0M annual fee, with 2.5% escalation, 10 years, 97.0% availability, 15% penalty cap, full scope and engine lease. Hybrid pricing ties part of the fee to your actual usage, which we think is fair given your run profile."
+  Terms: $9.0M/yr, hybrid, 2.5% escalation, 10 yrs, 97.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 4] CUSTOMER → COUNTER
+  "Hybrid pricing at $9.0M gives us less value than fixed at $8.2M, so we can't accept that structure. We'll hold at fixed pricing. Our best move is $8.0M fixed, with 2.5% escalation, 10 years, 97.0% availability, 15% penalty cap, full scope with engine lease. This is near our limit, so please take it seriously."
+  Terms: $8.0M/yr, fixed, 2.5% escalation, 10 yrs, 97.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 5] SALES → OFFER
+  "We have looked hard at this. $8.0M fixed for a 97% guarantee with full scope and engine lease is below what we can deliver profitably, so we cannot accept it. To close, we need either a fee of $8.8M fixed, or we can drop the availability guarantee to 96.5% and keep the fee at $8.3M with the rest unchanged. Please choose one of these, and we are ready to sign quickly."
+  Terms: $8.8M/yr, fixed, 2.5% escalation, 10 yrs, 97.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 5] CUSTOMER → COUNTER
+  "We can't accept either option as presented. We need the 97.0% guarantee, since downtime is our main exposure. Our final proposal is $8.4M fixed, 2.5% escalation, 10 years, 97.0% availability, 15% penalty cap, full scope with engine lease. This is the most we can offer, and we're ready to sign if you accept it."
+  Terms: $8.4M/yr, fixed, 2.5% escalation, 10 yrs, 97.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 6] SALES → WALK_AWAY
+  "Thank you for your time and for the constructive discussion. At $8.4M fixed with a 97.0% guarantee, full scope and engine lease, we cannot reach the margin we need to deliver this safely and profitably, so we are unable to proceed. We remain available if your requirements change."
+
+======================================================================
+NO DEAL after 6 round(s).
+
+Log saved: D:\gt-servicedeal\logs\C_industrial_s25_20261129_132206.jsonl  (25 events)

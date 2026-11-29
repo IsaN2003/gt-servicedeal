@@ -1,0 +1,18 @@
+Setup C: No pricing analyst and no calculator: sales has no cost information (claude-haiku-5-5)
+Scenario seed 30: 1,028 h/yr, $20,700/h downtime, budget x1.368
+
+[Round 1] SALES → OFFER
+  "We propose a 10-year fixed-fee service agreement covering repairs, engines and rotables, with a lease engine during overhauls, backed by a 97% availability guarantee. Escalation is 3% per year, and the penalty is capped at 15% of the annual fee. We are open to discussing the structure to fit your duty profile."
+  Terms: $6.5M/yr, fixed, 3.0% escalation, 10 yrs, 97.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 1] CUSTOMER → COUNTER
+  "Your 10-year fixed offer at $6.5M is well above what we can approve. We can move to a 5-year hybrid structure with full scope (repairs, engines, rotables, lease engine) at $2.0M/yr, 2% escalation, 97% availability and a 30% penalty cap. Your 97% guarantee and lease engine stay in the deal. If you can meet these terms, we can close this round."
+  Terms: $2.0M/yr, hybrid, 2.0% escalation, 5 yrs, 97.0% availability, 30% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] SALES → WALK_AWAY
+  "We appreciate the proposal, but $2.0M per year with full scope, a lease engine and a 30% penalty cap is below what we can deliver profitably, and the 30% cap also breaks our company rule of 20% maximum. We are not able to accept these terms, so we will end the negotiation here."
+
+======================================================================
+NO DEAL after 2 round(s).
+
+Log saved: D:\gt-servicedeal\logs\C_peaking_s30_20261129_132626.jsonl  (12 events)

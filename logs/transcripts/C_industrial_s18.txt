@@ -1,0 +1,36 @@
+Setup C: No pricing analyst and no calculator: sales has no cost information (claude-haiku-5-5)
+Scenario seed 18: 8,179 h/yr, $157,900/h downtime, budget x1.618
+
+[Round 1] SALES → OFFER
+  "We propose a 10-year fixed-fee LTSA covering repairs, engines and rotables, with a 2.5% annual escalation, 97% availability guarantee, and a 15% penalty cap. We're open to discussing the fee structure and terms to fit your operating profile."
+  Terms: $8.5M/yr, fixed, 2.5% escalation, 10 yrs, 97.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] RISK REVIEWER → BLOCKED
+  "Offer blocked. It breaks R2: expected margin is 6.3%, below the 10% minimum. The other terms ($8.5M/yr fixed, 2.5% escalation, 10 years, 97.0% availability, 15% penalty cap, full scope with repairs, engines and rotables, no lease engine) pass the rules. To pass, the offer must raise expected margin to at least 10%, for example through a higher annual fee or a cost change. Any change to the terms must be re-checked before resubmission."
+
+[Round 1] SALES → OFFER
+  "We can offer a 10-year fixed-fee LTSA covering repairs, engines and rotables, with 2.5% annual escalation, 97% availability, and a 15% penalty cap, at a fee that reflects the full scope and your expected running profile."
+  Terms: $10.5M/yr, fixed, 2.5% escalation, 10 yrs, 97.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Thanks for the offer. The full-scope fixed fee at $10.5M is above what we can support. We'd like a hybrid pricing model (fixed plus running-hours component) at $8.5M year 1, with the same 2.5% escalation, 10 years, 97% availability, 15% penalty cap, and full scope. Happy to discuss from there."
+  Terms: $8.5M/yr, hybrid, 2.5% escalation, 10 yrs, 97.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 2] SALES → OFFER
+  "We can move to a hybrid structure, but the fee must reflect the full scope. Our counter is $9.8M year 1 hybrid, with 2.5% escalation, 10 years, 97% availability, 15% penalty cap, and full scope. The running-hours component means you pay for what you use."
+  Terms: $9.8M/yr, hybrid, 2.5% escalation, 10 yrs, 97.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 2] CUSTOMER → COUNTER
+  "We're getting closer. Our budget is limited, so we need $8.8M year 1 on the same hybrid structure (2.5% escalation, 10 years, 97% availability, 15% penalty cap, full scope, no lease engine). That keeps the full scope and gives you a firm, multi-year commitment from us."
+  Terms: $8.8M/yr, hybrid, 2.5% escalation, 10 yrs, 97.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 3] SALES → ACCEPT
+  "We accept your counter: $8.8M year 1 hybrid, 2.5% escalation, 10 years, 97% availability, 15% penalty cap, full scope (repairs, engines, rotables), no lease engine. Let's proceed to documentation."
+
+======================================================================
+DEAL after 3 round(s): $8.8M/yr, hybrid, 2.5% escalation, 10 yrs, 97.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+  Provider score: $7.34M profit, margin 10.4%
+  Customer score: $455.05M savings vs walk-away, within budget: True
+  Risk rules broken: none
+
+Log saved: D:\gt-servicedeal\logs\C_industrial_s18_20261129_132122.jsonl  (13 events)

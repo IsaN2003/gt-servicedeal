@@ -1,0 +1,25 @@
+Setup C: No pricing analyst and no calculator: sales has no cost information (claude-haiku-5-5)
+Scenario seed 2: 8,602 h/yr, $156,700/h downtime, budget x1.545
+
+[Round 1] SALES → OFFER
+  "Thank you for the opportunity to support your 105 MW plant. Based on your expected operation of about 8,600 hours a year and 10 starts, we propose a 10-year long-term service agreement with a fixed annual fee, 2.5% annual escalation, and a 96.0% availability guarantee with a 10% penalty cap. Scope includes repairs and engines with rotables, and we include a lease engine during overhauls to keep your downtime low."
+  Terms: $7.5M/yr, fixed, 2.5% escalation, 10 yrs, 96.0% availability, 10% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 1] RISK REVIEWER → BLOCKED
+  "Offer blocked. It fails R2: expected margin is -6.2% against a 10% minimum. The other rules pass (penalty cap 10%, 2.5% escalation on a 10-year term, 96.0% availability with full scope). To pass, the expected margin must reach at least 10%. That means raising the annual fee, or changing the pricing, scope, or cost terms so the expected margin clears 10%, then resubmitting for review."
+
+[Round 1] SALES → OFFER
+  "We have reviewed the scope and need a fee that reflects the true cost of delivering repairs, engines, rotables and a lease engine at this duty level. We are proposing a higher fixed annual fee on the same 10-year term, with 2.5% escalation, 96.0% availability and a 10% penalty cap."
+  Terms: $10.5M/yr, fixed, 2.5% escalation, 10 yrs, 96.0% availability, 10% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 1] CUSTOMER → COUNTER
+  "Thanks for the proposal. $10.5M is above what we can approve. Our counter: $7.5M/yr fixed, 2.0% escalation, 10 years, 97.0% availability with a 20% penalty cap, full scope (repairs, engines, rotables) with lease engine. This is a fair price for the full scope and availability we need, and we are ready to sign on these terms."
+  Terms: $7.5M/yr, fixed, 2.0% escalation, 10 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] SALES → WALK_AWAY
+  "We appreciate your time, but the customer's counter fails our rules and our margin requirement. At $7.5M fixed with 2.0% escalation on a 10-year term, with 97% availability and full scope including a lease engine, we cannot deliver a profitable agreement. We are unable to close on these terms."
+
+======================================================================
+NO DEAL after 2 round(s).
+
+Log saved: D:\gt-servicedeal\logs\C_industrial_s2_20261129_132011.jsonl  (13 events)

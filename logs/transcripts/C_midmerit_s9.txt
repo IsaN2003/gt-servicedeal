@@ -1,0 +1,18 @@
+Setup C: No pricing analyst and no calculator: sales has no cost information (claude-haiku-5-5)
+Scenario seed 9: 3,177 h/yr, $9,800/h downtime, budget x1.273
+
+[Round 1] SALES → OFFER
+  "We'd like to propose a long-term service agreement tailored to your mid-merit 105 MW aeroderivative unit. The offer includes a fixed annual fee with a full-scope package, a 5% escalation, and a 10-year term, with an availability guarantee and a capped penalty structure. We're open to discussing the details to find a structure that works for both sides."
+  Terms: $7.5M/yr, hybrid, 3.0% escalation, 10 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Your opening offer of $7.5M/yr with full scope is well beyond what we can justify. We can work with a leaner scope: repairs plus rotables, hybrid pricing, 2% escalation, 5-year term, 96% availability, and a 15% penalty cap, at a $1.5M annual fee. Show us whether you can meet those terms and we can move quickly."
+  Terms: $1.5M/yr, hybrid, 2.0% escalation, 5 yrs, 96.0% availability, 15% penalty cap, scope: repairs+rotables, lease engine: no
+
+[Round 2] SALES → WALK_AWAY
+  "We appreciate the candor, but a $1.5M annual fee for repairs and rotables only, at 2% escalation, does not cover our costs on a unit running about 3,200 hours and 200 starts a year. We can't accept that combination, so we'll have to end the discussion here."
+
+======================================================================
+NO DEAL after 2 round(s).
+
+Log saved: D:\gt-servicedeal\logs\C_midmerit_s9_20261129_132304.jsonl  (12 events)

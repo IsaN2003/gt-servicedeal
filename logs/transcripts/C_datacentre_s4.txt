@@ -1,0 +1,25 @@
+Setup C: No pricing analyst and no calculator: sales has no cost information (claude-haiku-5-5)
+Scenario seed 4: 8,258 h/yr, $304,400/h downtime, budget x1.792
+
+[Round 1] SALES → OFFER
+  "We propose a 10-year fixed-fee LTSA for your 105 MW aeroderivative unit, covering repairs, engines and rotables, with a 96.5% availability guarantee and a 20% penalty cap. Escalation of 2.5% per year reflects the long term. We are open to discussing structure to fit your baseload operation."
+  Terms: $7.5M/yr, fixed, 2.5% escalation, 10 yrs, 96.5% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] RISK REVIEWER → BLOCKED
+  "Offer blocked. It breaks R2: expected margin is -4.8%, below the 10% minimum. The other rules (penalty cap, 10-year escalation at 2.5%, availability, and full scope) pass as written. To pass, the economics must improve, for example by raising the annual fee, reducing the cost base or scope, or changing pricing terms. Resubmit with revised terms and the rule check will be rerun."
+
+[Round 1] SALES → OFFER
+  "Revised proposal: a higher annual fee to reflect full scope on a 10-year baseload unit, with 96.5% availability and a 20% penalty cap. Escalation stays at 2.5% per year. Hybrid pricing shares running-hour exposure between us."
+  Terms: $9.5M/yr, hybrid, 2.5% escalation, 10 yrs, 96.5% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Thanks for the revised proposal. The full scope and hybrid structure are workable, but the fee is too high for us. We'd like to move to $8.0M/yr, with a 97% availability guarantee and a lease engine during overhauls, keeping hybrid pricing, 2.5% escalation, 10 years, 20% penalty cap, and full scope. That gives both sides a fair shared-risk deal."
+  Terms: $8.0M/yr, hybrid, 2.5% escalation, 10 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] SALES → WALK_AWAY
+  "We appreciate the counter, but $8.0M with 97% availability and a lease engine does not work for us. Our cost base for full scope on a baseload unit with this availability level is not covered at that fee, so we cannot accept these terms."
+
+======================================================================
+NO DEAL after 2 round(s).
+
+Log saved: D:\gt-servicedeal\logs\C_datacentre_s4_20261129_132644.jsonl  (9 events)

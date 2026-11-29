@@ -1,0 +1,40 @@
+Setup C: No pricing analyst and no calculator: sales has no cost information (claude-haiku-5-5)
+Scenario seed 28: 8,347 h/yr, $294,700/h downtime, budget x1.833
+
+[Round 1] SALES → OFFER
+  "Thank you for the opportunity to support your 105 MW plant. We propose a 10-year long-term service agreement covering repairs, engines and rotables, with a hybrid pricing structure that reflects your baseload running profile. We are opening at a fee that reflects full scope and a firm availability commitment."
+  Terms: $9.0M/yr, hybrid, 3.0% escalation, 10 yrs, 97.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Thanks for the opening proposal. Full scope is what we want, but $9.0M is above what we can justify. We propose $7.5M/yr with 2% escalation, a 25% penalty cap, 97% availability and a lease engine during overhauls, on the same 10-year hybrid structure with repairs, engines and rotables."
+  Terms: $7.5M/yr, hybrid, 2.0% escalation, 10 yrs, 97.0% availability, 25% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] SALES → OFFER
+  "We can move on fee, but we need to hold on escalation and penalty cap to stay within our rules for a 10-year full-scope agreement. Our counter: $8.2M/yr hybrid, 2.5% escalation, 97% availability, 20% penalty cap, full scope with a lease engine during overhauls."
+  Terms: $8.2M/yr, hybrid, 2.5% escalation, 10 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] RISK REVIEWER → BLOCKED
+  "This offer is blocked. It breaks R2: the expected margin is -3.3%, below the 10% minimum. The other terms ($8.2M/yr hybrid, 2.5% escalation, 10 years, 97.0% availability, 20% penalty cap, full scope with lease engine) pass all rules. To pass, the economics must change, for example a higher annual fee or a lower cost basis, so the expected margin reaches at least 10%. Resubmit with the revised pricing for re-check."
+
+[Round 2] SALES → OFFER
+  "We have reviewed our position and need a fee that supports a sustainable full-scope agreement. Our revised offer: $9.5M/yr hybrid, 2.5% escalation, 10 years, 97% availability, 20% penalty cap, full scope with a lease engine during overhauls."
+  Terms: $9.5M/yr, hybrid, 2.5% escalation, 10 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] RISK REVIEWER → BLOCKED
+  "This offer is blocked. It breaks R2: the expected margin is 9.6%, just below the 10% minimum. The other terms ($9.5M/yr hybrid, 2.5% escalation, 10 years, 97.0% availability, 20% penalty cap, full scope with lease engine) pass all rules. To pass, the margin must reach at least 10%, which means a slightly higher annual fee or lower cost assumptions. Resubmit with revised pricing for re-check."
+
+[Round 2] SALES → OFFER
+  "To keep this agreement sustainable at full scope, we need a slightly higher fee. Revised offer: $9.8M/yr hybrid, 2.5% escalation, 10 years, 97% availability, 20% penalty cap, full scope with a lease engine during overhauls."
+  Terms: $9.8M/yr, hybrid, 2.5% escalation, 10 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] CUSTOMER → COUNTER
+  "We can't go to $9.8M. Our budget for this scope is well below that. Our counter is $8.4M/yr hybrid, 2% escalation, 25% penalty cap, 97% availability, 10 years, full scope with lease engine. That keeps the full package intact while staying within what we can approve."
+  Terms: $8.4M/yr, hybrid, 2.0% escalation, 10 yrs, 97.0% availability, 25% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 3] SALES → WALK_AWAY
+  "We appreciate the discussion, but we cannot accept $8.4M with 2% escalation and a 25% penalty cap on a 10-year full-scope agreement. Our rules and the economics of this scope do not allow it, so we will have to stop here."
+
+======================================================================
+NO DEAL after 3 round(s).
+
+Log saved: D:\gt-servicedeal\logs\C_datacentre_s28_20261129_132849.jsonl  (13 events)

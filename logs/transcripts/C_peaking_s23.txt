@@ -1,0 +1,18 @@
+Setup C: No pricing analyst and no calculator: sales has no cost information (claude-haiku-5-5)
+Scenario seed 23: 902 h/yr, $21,300/h downtime, budget x1.265
+
+[Round 1] SALES → OFFER
+  "We'd like to propose a long-term service agreement tailored to your 105 MW peaking plant. The offer includes repairs, engines and rotables, with a 96.5% availability guarantee and a 20% penalty cap, on a hybrid pricing model to share running-hour risk. We're open to discussing the details to find the right balance for your operation."
+  Terms: $7.5M/yr, hybrid, 3.0% escalation, 10 yrs, 96.5% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Thanks for the proposal. $7.5M/yr is well above what we can approve, so we need a much lower fee. Our current counter: $3.0M/yr fixed-fee pricing... (see terms) with a 2.5% escalator, 7-year term, and 96.5% availability with a 20% penalty cap, including repairs, engines and rotables. We're prepared to move quickly if this is workable."
+  Terms: $3.0M/yr, fixed, 2.5% escalation, 7 yrs, 96.5% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 2] SALES → WALK_AWAY
+  "We appreciate the proposal, but a $3.0M fixed annual fee for full repairs, engines and rotables on a 105 MW peaking plant with about 120 starts a year is below what we can deliver profitably. We can't accept these terms, so we'll have to end the negotiation here."
+
+======================================================================
+NO DEAL after 2 round(s).
+
+Log saved: D:\gt-servicedeal\logs\C_peaking_s23_20261129_132613.jsonl  (6 events)
