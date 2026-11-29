@@ -4,8 +4,8 @@
 
 Four Claude-powered agents (a customer, a sales manager, a pricing analyst and a risk reviewer) negotiate long-term
 service agreements for an aeroderivative gas turbine plant. Every deal they agree is scored for both sides and compared
-with the best possible deals, found by scoring all ~3.5 million valid contracts. Six team setups (and one exploratory
-follow-up) show which parts of the team actually help.
+with the best possible deals, found by scoring all ~3.5 million valid contracts. Across 480 negotiations, five team
+setups and one exploratory follow-up show which parts of the team actually help.
 
 > Personal portfolio project. Built with public cost data (EIA, NREL) and my own assumptions; no company data.
 
@@ -17,7 +17,7 @@ follow-up) show which parts of the team actually help.
 ## The question
 
 When AI agents negotiate a contract **without seeing each other's numbers**, how close do they get to the best
-possible deals? And what helps: cost analysis, a compliance check, a stronger model, or better coaching?
+possible deals? And what helps: cost analysis, a compliance check, information for the customer, or better coaching?
 
 ## How it works
 
@@ -64,33 +64,56 @@ are filtered to the **Pareto frontier**: the deals where neither side can gain w
 | **B** | No risk reviewer | Does the compliance check prevent bad deals? |
 | **C** | No analyst, no calculator | How much does cost information matter? |
 | **C2** | No analyst; sales has the calculator | Is a separate analyst better than sales doing its own sums? |
-| **D** | Full team on Claude Sonnet 5.5 | Does a stronger model negotiate better? (taster: 2 runs) |
 | **E** | Customer without a calculator | How much does the customer lose without the numbers? |
 | **F** *(exploratory)* | Sales coached to reshape the deal, not just the fee | Does advice fix "structure lock-in"? |
 
-Runs: 30 per persona for A, B and C; 10 per persona for C2, E and F; ~600 negotiations in total, about $25 of API cost.
-The model and agent briefs were frozen before the experiment; F was added afterwards and is reported as exploratory.
+Runs: 30 per persona for A, B and C; 10 per persona for C2, E and F, on the same customers (same seeds) so setups can
+be compared run by run: **480 negotiations, about $18 of API cost**. All agents run on Claude Haiku 5.5. The model and
+agent briefs were frozen before the experiment; F was added after seeing the first results and is reported as
+exploratory.
 
 ## Findings
 
-<!-- TODO: replace with final numbers after the full run (results/summary.csv) -->
+| Setup | Good deals | Bad deals | Missed | Efficiency (95% CI) |
+|---|---|---|---|---|
+| A full team | 48% | 2% | 50% | 18% (15–22%) |
+| B no reviewer | 46% | 6% | 48% | 17% (14–21%) |
+| C no cost info | 17% | 0% | 83% | 7% (4–9%) |
+| C2 sales calculator | 40% | 0% | 60% | 15% (10–21%) |
+| E customer no calculator | 28% | **30%** | 42% | 15% (8–22%) |
+| F coached sales | 58% | 2% | 40% | 21% (15–27%) |
 
-**1. Agents usually reach a deal with high-downtime customers, but capture only about a third of the value.**
-In setup A, around 80% of industrial and data centre negotiations closed, at about **31% efficiency**. Even the best
-deal in the experiment reached only 55%.
+*Efficiency: the deal's score as a share of the best possible deal (missed deals count as 0%).*
 
-**2. Value pricing: sales gives the value away.** Sales cannot see the customer's downtime cost, so it prices on
-cost plus margin. For an industrial site losing $150k per hour of downtime, reliability is worth hundreds of millions;
-deals typically gave the provider ~5–20% of its best and the customer ~40–80%. Cheap levers worth tens of millions
-(longer contracts, higher escalation, lower penalty caps) went unused.
+**1. Even the full team captures only about a fifth of the available value.** Agents closed 80% of negotiations with
+high-downtime customers (industrial site, data centre) at about 30% efficiency, and the best deal in the experiment
+reached 55%. Utilities almost never closed: 27% of mid-merit and 3% of peaking negotiations.
 
-**3. Structure lock-in: they haggle over price, not over the shape of the deal.** Whoever sets the deal's structure
-first fixes the frame, and both sides then trade small fee steps inside it, even when that frame has almost no room.
-Mid-merit utilities missed most deals; the best deals (engines only, 15 years) were never proposed. Peaking plants,
-with the least room to negotiate, almost never closed.
+**2. Sales prices on cost, not on value.** In every setup, deals cluster at ~5–10% of the provider's best and ~40–70%
+of the customer's. Sales cannot see the customer's downtime cost, so it aims for a margin above cost. For a site losing
+$150k per hour of downtime, reliability is worth far more: cheap levers worth tens of millions (longer contracts,
+higher escalation, lower penalty caps) went unused.
 
-**4. Setup comparisons:** <!-- TODO: B, C, C2, D, E, F results -->
+**3. Structure lock-in.** Whoever set the deal's structure first fixed the frame, and both sides then traded small fee
+steps inside it, even when that frame had almost no room for a deal. For utilities, the best deals (engines only,
+15 years) were almost never proposed.
 
+**4. Cost information matters most.** Without the analyst or a calculator (C), good deals fell from 57 to 20 and
+efficiency to 7%; in 91 of 100 missed deals, sales walked away. Who holds the numbers matters less: sales with its own
+calculator (C2) did about as well as sales with a separate analyst.
+
+**5. Without the numbers, the customer gets exploited.** A customer without a calculator (E) signed 12 deals worse than
+walking away, against none on the same customers in A. In those deals, the value moved to the provider.
+
+**6. The compliance check prevents some bad deals, not bad outcomes.** Without the risk reviewer (B), bad deals rose
+from 3 to 7, but efficiency was unchanged.
+
+**7. Coaching helps where there is room, not where there isn't.** One paragraph telling sales to reshape the deal
+before walking away (F) closed all 20 industrial and data centre negotiations and raised industrial efficiency from 31%
+to 43%. Overall it was better than A on the same customers (21% vs 17%), but mid-merit and peaking utilities barely
+changed: advice alone did not break structure lock-in where the room was narrow.
+
+![How each negotiation ended](results/charts/outcomes.png)
 ![Efficiency by setup](results/charts/efficiency.png)
 ![Who won the split](results/charts/split.png)
 
@@ -118,7 +141,7 @@ python src/run_experiment.py pilot                 # 9 runs, a quick end-to-end 
 python src/run_experiment.py full --workers 6      # the full experiment (resumable)
 python src/evaluate.py                             # logs -> results/results.csv
 python src/analyze.py                              # charts -> results/charts/, results/summary.csv
-python -m pytest                                   # 38 unit tests (no API calls)
+python -m pytest                                   # unit tests (no API calls)
 ```
 
 Runs are resumable (finished runs are skipped), stop starting new runs at `--max-cost`, and save a readable
@@ -152,16 +175,20 @@ results/        results.csv, summary.csv, charts
   simplified, and several values are assumptions (each one is labelled in `docs/design.md`).
 - High-downtime customers have very large values (hundreds of $M), driven by the downtime assumptions; each side is
   therefore measured against its own best.
-- Setup D differs from A in more than the model: Claude Sonnet 5.5 does not support forced tool use, so its agents
-  choose when to use tools, and it thinks before answering by default. With 2 runs, D is a taster, not a result.
-- LLM outputs vary from run to run; results are averages over repeated runs with 95% confidence intervals.
+- LLM outputs vary from run to run; results are averages over repeated runs with 95% confidence intervals. C2, E and
+  F have 40 runs each, so only large differences from A are clear.
+- F was designed after seeing early results (exploratory), so its result is a lead to test further, not a proof.
+
+## Future work
+
+- **A stronger model.** A planned Claude Sonnet 5.5 setup was not run (API spend limit). One exploratory Sonnet
+  negotiation used levers the Haiku agents never tried, such as holding the year-1 fee while raising escalation, but
+  was still negotiating after 10 rounds. Do stronger models break structure lock-in?
+- **Value discovery.** Let sales ask about, or infer, what reliability is worth to the customer.
+- **Structural help.** Give the analyst a tool that proposes alternative deal structures, not just prices them.
 
 ## How it was built
 
 Built in a week as a portfolio project, with Claude as an AI coding partner. I designed the experiment, made the
 modelling decisions and checked the results; the design decisions and their sources are documented in
 `docs/design.md`.
-
-## License
-
-MIT — see LICENSE.

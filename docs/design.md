@@ -396,6 +396,11 @@ random seeds) so results can be compared fairly.
 | D (taster) | Yes | — | Yes | Yes | **Claude Sonnet 5.5** | Does a stronger model negotiate better? |
 | E (optional) | Yes | — | Yes | **No** | Claude Haiku 5.5 | Does the side with better analysis get the better deal? |
 
+**Runs actually made (Day 5):** A, B and C: 30 per persona (360); C2 and E: 10 per persona (80); F: 10 per persona
+(40); **480 in total, about $18**. **D was not run:** the first Sonnet attempt ran out of credit at round 10, and the
+retry hit the account's monthly API spend limit. D was also the least clean comparison (it changes the model, forced
+tool use and built-in thinking at once), so it was dropped and listed as future work.
+
 **Planned runs (to fit the $30 budget):** 30 per persona for A, B and C (360 runs);
 10 per persona for C2 and E (80 runs); about 5 mid-merit runs for D, as a taster
 only, since Sonnet costs about 20× more per call. Day 2–3 test runs cost about
