@@ -1,0 +1,8 @@
+anthropic
+pydantic>=2
+pyyaml
+python-dotenv
+numpy
+matplotlib
+pytest
+truststore    # only needed behind corporate SSL inspection (e.g. antivirus web scanning)
