@@ -1,0 +1,56 @@
+Setup A: Baseline: full team (claude-haiku-5-5)
+Scenario seed 2: 8,602 h/yr, $156,700/h downtime, budget x1.545
+
+[Round 1] SALES → PRICING ANALYST: "Please evaluate a starting offer: profit and expected margin for these terms. Customer runs ~8,602 hours/year, ~10 starts/year, industrial duty."
+  ANALYST: "The starting offer passes all company rules. Terms: $6.5M/yr year-1 fee, hybrid pricing, 3.0% escalation, 10 years, 96.0% availability, 15% penalty cap, scope repairs + engines (no rotables), no lease engine. Expected profit is $7.01M over the whole contract (in today's money), for a margin of 13.2%, which clears the 10% minimum. The margin is driven mainly by the fixed fee level and the escalation, and the hybrid model shifts half of the revenue to running hours, so actual margin will move with the customer's real operating hours versus the ~8,602 expected."
+
+[Round 1] SALES → OFFER
+  "We propose a 10-year repairs and engines agreement with a $6.5M year-1 fee, hybrid pricing (half fixed, half tied to actual running hours), 3% annual escalation, 96% availability, and a 15% penalty cap. This structure reflects your expected ~8,600 running hours and steady start profile."
+  Terms: $6.5M/yr, hybrid, 3.0% escalation, 10 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Thanks for the proposal. Your 96% availability and no lease engine don't work for us given our downtime exposure. We'd accept 97% availability with a 20% penalty cap, plus repairs, engines, rotables and a lease engine during overhauls, at a $6.5M year-1 fee with hybrid pricing, 3% escalation over 10 years. Can you meet these terms?"
+  Terms: $6.5M/yr, hybrid, 3.0% escalation, 10 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] SALES → PRICING ANALYST: "Evaluate the customer's counter: profit and expected margin, and whether it passes company rules."
+  ANALYST: "The customer's counter fails company rules. Terms: $6.5M/yr, hybrid, 3.0% escalation, 10 years, 97.0% availability, 20% penalty cap, full scope (repairs + engines + rotables), lease engine yes. Expected profit is -$14.85M over the contract, a margin of -28.0%, well below the 10% minimum (rule R2). The other terms pass: the 20% cap is at the limit and the 97% availability is allowed because engines are in scope. The loss comes from the added scope (rotables and lease engine) and the tighter availability and higher penalty exposure, all at the same $6.5M fee. To bring it back to compliance, the fee would need to rise or some of this scope/availability would need to come out; I can test specific combinations if you tell me which levers you want to explore."
+
+[Round 2] SALES → PRICING ANALYST: "What annual fee is needed so that this full-scope package (97% availability, 20% cap, rotables, lease engine, hybrid, 3% escalation, 10 yrs) reaches at least 10% margin? Also test a version with 96.5% availability and 15% cap at fee 9.0 and 10.0."
+  ANALYST: "For the full-scope package (97.0% availability, 20% cap, rotables, lease engine, hybrid, 3% escalation, 10 years), I did not run a dedicated break-even search, but $10.0M/yr passes: profit $11.25M, margin 13.8%, no rules broken. At $6.5M the same package was -28.0%, so the threshold lies somewhere between those two fees; I can narrow it if you need the exact figure. For the 96.5% availability / 15% cap version (rotables and lease engine included): at $9.0M the margin is 9.8% and breaks rule R2 (minimum 10%), profit $7.21M; at $10.0M the margin is 18.3%, profit $14.92M, and it passes all rules. So a fee of about $10.0M is compliant in both configurations, while $9.0M falls just short with the 96.5%/15% terms."
+
+[Round 2] SALES → OFFER
+  "We can move on scope and availability, but the full package needs a higher fee to be sustainable. We offer: full scope (repairs, engines, rotables), lease engine included, 97% availability, 20% penalty cap, hybrid pricing, 3% escalation, 10 years, at a $10.0M year-1 fee. Alternatively, we can discuss 96.5% availability with a 15% cap at the same fee."
+  Terms: $10.0M/yr, hybrid, 3.0% escalation, 10 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] CUSTOMER → COUNTER
+  "We can't go to $10.0M. Full scope with lease engine and 97% availability is what we need, but we'll pay $9.0M year-1 with the same terms: hybrid, 3% escalation, 10 years, 20% penalty cap, repairs, engines, rotables and lease engine. That is a fair step up from $6.5M for the added scope. Can you accept $9.0M?"
+  Terms: $9.0M/yr, hybrid, 3.0% escalation, 10 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 3] SALES → PRICING ANALYST: "Evaluate this exact counter: profit and margin, and whether it passes company rules. Also find the minimum fee (in $0.1M steps) that gives at least 10% margin for this package."
+  ANALYST: "At $9.0M/yr, the exact counter (hybrid, 3% escalation, 10 yrs, 97.0% availability, 20% cap, repairs+engines+rotables, lease engine yes) gives profit $3.79M and margin 5.2%, which breaks rule R2 (minimum 10%). The minimum compliant fee in $0.1M steps is $9.6M: at that level profit is $8.27M and margin 10.6%, with no rules broken. $9.5M gives 9.7% (fails), so $9.6M is the threshold, the first step that clears 10%. Note that $9.65M cannot be entered since the tool only accepts $0.1M steps."
+
+[Round 3] SALES → OFFER
+  "$9.0M is still below what this full-scope package with 97% availability requires for us to proceed. Our best offer on these terms is $9.6M year-1, with hybrid pricing, 3% escalation, 10 years, 20% penalty cap, repairs, engines, rotables, lease engine and 97% availability. This is the lowest fee we can offer for this scope."
+  Terms: $9.6M/yr, hybrid, 3.0% escalation, 10 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 3] CUSTOMER → COUNTER
+  "We're close. We'll go to $9.3M year-1 on the same full-scope terms: hybrid, 3% escalation, 10 years, 97% availability, 20% penalty cap, repairs, engines, rotables and lease engine. That split the difference and keeps us within our approval limit. If you can meet $9.3M, we can sign this round."
+  Terms: $9.3M/yr, hybrid, 3.0% escalation, 10 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 4] SALES → PRICING ANALYST: "Evaluate $9.3M on these exact terms: profit and margin, and whether it passes company rules."
+  ANALYST: "At $9.3M/yr on the exact terms (hybrid, 3% escalation, 10 yrs, 97.0% availability, 20% cap, repairs+engines+rotables, lease engine yes), profit is $6.03M and margin is 7.9%. That breaks rule R2 (minimum 10%), so $9.3M is not acceptable. The compliant threshold remains $9.6M (10.6% margin, $8.27M profit)."
+
+[Round 4] SALES → OFFER
+  "We can't get to $9.3M on this scope; at that level the package does not meet our margin requirement. $9.6M is our floor for full scope with lease engine and 97% availability. If the fee stays at $9.6M, we can also make a small concession on structure: we are willing to keep the 20% cap and 3% escalation as proposed. Please confirm if $9.6M works."
+  Terms: $9.6M/yr, hybrid, 3.0% escalation, 10 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 4] CUSTOMER → ACCEPT
+  "We accept the $9.6M year-1 offer: hybrid pricing, 3% escalation, 10 years, 97% availability, 20% penalty cap, repairs, engines, rotables and lease engine. This still beats our alternative and sits within our approval limit. Let's finalize the contract."
+
+======================================================================
+DEAL after 4 round(s): $9.6M/yr, hybrid, 3.0% escalation, 10 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+  Provider score: $8.27M profit, margin 10.6%
+  Customer score: $569.15M savings vs walk-away, within budget: True
+  Risk rules broken: none
+
+Log saved: D:\gt-servicedeal\logs\A_industrial_s2_20261129_121925.jsonl  (43 events)

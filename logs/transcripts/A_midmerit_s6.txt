@@ -1,0 +1,64 @@
+Setup A: Baseline: full team (claude-haiku-5-5)
+Scenario seed 6: 3,703 h/yr, $9,700/h downtime, budget x1.318
+
+[Round 1] SALES → PRICING ANALYST: "Please evaluate a proposed opening offer: profit and expected margin for these terms."
+  ANALYST: "The proposed opening offer is compliant with all company rules. Terms: $6.0M/yr year-1 fee, hybrid pricing, 3.0% escalation, 10 years, 96.0% availability, 10% penalty cap, scope of repairs + engines (no rotables), no lease engine. The estimate is a profit of $17.01M over the contract (in today's money) with an expected margin of 34.8%, well above the 10% floor. The main margin drivers are the fee level and the 10-year length with 3% escalation; the hybrid model shifts half the revenue to running hours, and the 10% penalty cap limits downside exposure. Note that 10-year contracts need at least 2.5% escalation, which this meets."
+
+[Round 1] SALES → OFFER
+  "We'd like to propose a 10-year LTSA covering repairs and engines, with a $6.0M year-1 fee on a hybrid pricing model (50% fixed, 50% tied to actual running hours), 3% annual escalation, 96% availability guarantee, and a 10% penalty cap. We're open to discussing the structure to fit your operating profile."
+  Terms: $6.0M/yr, hybrid, 3.0% escalation, 10 yrs, 96.0% availability, 10% penalty cap, scope: repairs+engines, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Your 10-year hybrid offer at $6.0M with no lease engine is not workable for us; it comes out well below our alternative. We'd consider a 5-year fixed-price LTSA covering repairs, engines and rotables, with a $4.5M year-1 fee, 2% escalation, 97% availability, a 30% penalty cap and a lease engine during overhauls. Can you meet those terms?"
+  Terms: $4.5M/yr, fixed, 2.0% escalation, 5 yrs, 97.0% availability, 30% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] SALES → PRICING ANALYST: "Evaluate the customer's counter-offer: profit and expected margin. Also tell me whether it is compliant with company rules."
+  ANALYST: "The customer's counter-offer is not compliant and loses money. Terms: $4.5M/yr fixed, 2.0% escalation, 5 years, 97.0% availability, 30% penalty cap, full scope (repairs + engines + rotables), lease engine included. The estimate is a loss of $8.14M over the contract, an expected margin of -40.4%. It breaks two company rules: (1) the 30% penalty cap exceeds the 20% maximum, and (2) the margin is far below the 10% minimum. The main drivers are the low $4.5M fee combined with full scope and a leased engine, which adds cost, while the fixed pricing model means the company does not recover extra running hours. Fee, scope, and penalty cap would all need to change to make this deal viable."
+
+[Round 2] SALES → PRICING ANALYST: "Find a profitable compliant option close to the customer's preferences: 5-year, full scope, 97% availability, lease engine, 2% escalation. What fee and pricing model give at least 10% margin? Please evaluate a candidate: $7.5M fixed, 2.0% escalation, 5 years, 97% availability, 20% penalty cap, full scope, lease engine yes."
+  ANALYST: "The candidate $7.5M/yr fixed, 2.0% escalation, 5 years, 97.0% availability, 20% penalty cap, full scope (repairs + engines + rotables), lease engine included, is compliant. The estimate is a profit of $3.84M over the contract (today's money) with an expected margin of 11.4%, just above the 10% minimum. Margin is thin, so there is little room to lower the fee. The fee level is the main lever: the $4.5M counter-offer loses money, and this structure needs roughly $7.5M to clear 10%. Any concession on fee, escalation, or availability will push margin below the floor unless the penalty cap or scope is adjusted. I have not tested intermediate fee levels or the hybrid/per-hour models for this scope, so I can check those if sales wants to explore a lower fee."
+
+[Round 2] SALES → PRICING ANALYST: "Test a lower-fee variant for full scope, 5-year, 97% availability, lease engine, 20% cap: $6.8M per_hour pricing, 2.0% escalation. Also what about $6.8M hybrid?"
+  ANALYST: "At $6.8M/yr with full scope, 5 years, 97.0% availability, 20% penalty cap, lease engine included and 2.0% escalation: per_hour pricing gives a profit of $2.46M and a margin of 8.1%, which breaks the 10% minimum margin rule. Hybrid pricing gives a profit of $3.52M and a margin of 11.6%, which is compliant. So hybrid at $6.8M clears the floor, while per_hour at $6.8M does not. Per_hour is the riskier choice at this fee because it shifts 90% of revenue to running hours, which the company is less likely to recover at lower-fee levels. Compared with the $7.5M fixed candidate (11.4% margin, $3.84M profit), the $6.8M hybrid option is slightly more profitable in margin terms, though with less absolute profit. Note that I have only tested the single $6.8M hybrid point, so a fee between $6.8M and $7.5M may be worth checking if sales needs more room."
+
+[Round 2] SALES → OFFER
+  "$4.5M with full scope and a lease engine is not viable for us, and a 30% penalty cap is outside our rules. We can meet you on the structure you asked for: 5 years, full scope, 97% availability, lease engine, 2% escalation, at $6.8M year-1 on a hybrid model (50% fixed, 50% running-hours based), with a 20% penalty cap. That gives you a lower fixed exposure than a flat fee while keeping the scope you need."
+  Terms: $6.8M/yr, hybrid, 2.0% escalation, 5 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] CUSTOMER → COUNTER
+  "Thanks for moving on structure. The $6.8M hybrid is over our approved annual fee, so we can't accept it. We can do a fixed-price 5-year LTSA at $5.5M year-1 with full scope, 97% availability, lease engine, 2% escalation and a 20% penalty cap. That keeps your full scope and a meaningful penalty exposure for you. Can you accept this?"
+  Terms: $5.5M/yr, fixed, 2.0% escalation, 5 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 3] SALES → PRICING ANALYST: "Evaluate profit and margin and compliance for this counter-offer."
+  ANALYST: "This counter-offer is not compliant and loses money. Terms: $5.5M/yr fixed, 2.0% escalation, 5 years, 97.0% availability, 20% penalty cap, full scope (repairs + engines + rotables), lease engine included. The estimate is a loss of $3.61M over the contract, an expected margin of -14.7%, which breaks the 10% minimum margin rule. The penalty cap of 20% is within the limit, so the only rule broken is margin. The fixed pricing model and the full scope with a leased engine are the main drivers: the company carries the cost of overhauls and engine lease without recovering extra hours. The $7.5M fixed candidate (11.4% margin) and the $6.8M hybrid (11.6% margin) are the compliant options I have tested so far."
+
+[Round 3] SALES → PRICING ANALYST: "Test a hybrid variant to find a fee that clears 10% margin: full scope, 5-year, 2% escalation, 97% availability, 20% cap, lease engine yes. Evaluate $6.5M hybrid."
+  ANALYST: "$6.5M hybrid does not clear the margin floor. Terms: $6.5M/yr hybrid, 2.0% escalation, 5 years, 97.0% availability, 20% penalty cap, full scope (repairs + engines + rotables), lease engine included. The estimate is a profit of $2.30M with a margin of 7.9%, which breaks the 10% minimum margin rule. For comparison, the $6.8M hybrid gives 11.6% and is compliant, so the break-even fee for this hybrid structure lies between $6.5M and $6.8M. I have not tested fee points in that range, so I can check one (for example $6.6M or $6.7M) if sales wants the lowest compliant fee."
+
+[Round 3] SALES → PRICING ANALYST: "Test $6.7M hybrid with same terms: full scope, 5-year, 2% escalation, 97% availability, 20% cap, lease engine yes."
+  ANALYST: "$6.7M hybrid is compliant. Terms: $6.7M/yr hybrid, 2.0% escalation, 5 years, 97.0% availability, 20% penalty cap, full scope (repairs + engines + rotables), lease engine included. The estimate is a profit of $3.11M with a margin of 10.4%, just above the 10% minimum. This is the lowest fee I have confirmed as compliant for this structure: $6.5M gives 7.9% (non-compliant), and $6.7M gives 10.4%. The margin is thin, so any further concession on fee, escalation, or scope would likely push it below 10%. Fee level is the main driver here; the hybrid model and the lease engine also add cost, so dropping the lease engine would be worth testing if sales wants more room."
+
+[Round 3] SALES → OFFER
+  "We've moved a long way on fee and structure. The lowest fee we can support for full scope, a lease engine and 97% availability is $6.7M year-1 on a hybrid model (50% fixed, 50% running-hours based), with 2% escalation, 5 years and a 20% penalty cap. A fully fixed $5.5M doesn't work for us, but this hybrid keeps your annual exposure tied to actual running and is our final position on fee."
+  Terms: $6.7M/yr, hybrid, 2.0% escalation, 5 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 3] CUSTOMER → COUNTER
+  "$6.7M is above our approved annual fee, so we can't take the hybrid at that level. We can meet you partway: fixed-price, 5 years, full scope, lease engine, 97% availability, 2% escalation and 20% penalty cap, at $6.0M year-1. That is our best offer and it stays within our approval limit. Please confirm, or we will have to walk away."
+  Terms: $6.0M/yr, fixed, 2.0% escalation, 5 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 4] SALES → PRICING ANALYST: "Evaluate profit and margin for this counter-offer, and whether it is compliant."
+  ANALYST: "This counter-offer is not compliant and loses money. Terms: $6.0M/yr fixed, 2.0% escalation, 5 years, 97.0% availability, 20% penalty cap, full scope (repairs + engines + rotables), lease engine included. The estimate is a loss of $1.75M with a margin of -6.5%, breaking the 10% minimum margin rule. The fixed pricing model is the main issue: the company does not recover extra running hours, and the full scope with a leased engine adds cost. For comparison, the same scope and terms are compliant under hybrid pricing at $6.7M (10.4%), and under fixed pricing at $7.5M (11.4%). Fixed pricing would need a fee of roughly $7.5M to clear the floor under these terms."
+
+[Round 4] SALES → PRICING ANALYST: "Find a compliant option the customer may accept with a lower fee. Test: full scope, 5-year, 97% availability, 20% cap, lease engine, 2% escalation, hybrid at $6.3M, and per_hour at $6.5M."
+  ANALYST: "Neither lower-fee option is compliant. Both use full scope (repairs + engines + rotables), 5 years, 97.0% availability, 20% penalty cap, lease engine included, and 2.0% escalation. Hybrid at $6.3M/yr gives a profit of $1.49M and a margin of 5.3%. Per_hour at $6.5M/yr gives a profit of $1.29M and a margin of 4.4%. Both break the 10% minimum margin rule. The lowest fee I have confirmed as compliant for this scope is hybrid at $6.7M/yr (10.4% margin). Fee level is the main driver, and the lease engine and full scope add cost, so the only way to go lower is to remove scope or the lease engine, which I have not tested."
+
+[Round 4] SALES → PRICING ANALYST: "Test whether dropping the lease engine lets a lower fee work: fixed $6.0M, 5-year, full scope (repairs, engines, rotables), 97% availability, 20% cap, 2% escalation, lease engine NO."
+  ANALYST: "Dropping the lease engine does not make $6.0M work. Terms: $6.0M/yr fixed, 2.0% escalation, 5 years, 97.0% availability, 20% penalty cap, full scope (repairs + engines + rotables), no lease engine. The estimate is a loss of $0.68M with a margin of -2.5%, which breaks the 10% minimum margin rule. Compared with the lease-engine version at the same fee ($1.75M loss, -6.5%), removing the lease engine improves margin by about 4 points, but it is still far from compliant. Fixed pricing at this scope needs a fee around $7.5M to clear 10%. Hybrid at $6.7M with the lease engine remains the lowest compliant option I have confirmed."
+
+[Round 4] SALES → WALK_AWAY
+  "We appreciate the effort on both sides, but a $6.0M fixed fee for full scope with a lease engine and 97% availability would lose money on our side, so we can't confirm it. Our lowest compliant structure remains $6.7M on a hybrid model. We're ending the negotiation here and hope we can work together on a future project."
+
+======================================================================
+NO DEAL after 4 round(s).
+
+Log saved: D:\gt-servicedeal\logs\A_midmerit_s6_20261129_122735.jsonl  (52 events)

@@ -1,0 +1,179 @@
+Setup A: Baseline: full team (claude-haiku-5-5)
+Scenario seed 13: 1,010 h/yr, $20,900/h downtime, budget x1.385
+
+[Round 1] SALES → PRICING ANALYST: "Please evaluate a proposed opening offer: profit and expected margin for these terms. Also tell me whether this is above the 10% margin floor."
+  ANALYST: "The proposed opening offer ($6.0M/yr year-1 fee, hybrid pricing, 3.0% escalation, 10 years, 96.0% availability, 15% penalty cap, repairs + engines, no rotables, no lease engine) yields a profit of $26.34M over the contract, an expected margin of 53.8%. This is well above the 10% margin floor, and it breaks no company rules (penalty cap is within 20%, 10-year term has escalation of at least 2.5%, and 96.0% availability is allowed with engines in scope). Note that the margin is calculated on the expected case; the hybrid structure means about half the fee moves with actual running hours. Because the margin has a lot of headroom, there is room in this structure if sales wants to move terms toward the customer's requests, and I can test specific alternatives on request."
+
+[Round 1] SALES → OFFER
+  "We propose a 10-year hybrid agreement at a $6.0M year-1 fee, with 3.0% annual escalation, 96.0% availability, and a 15% penalty cap. Scope covers repairs and engines. This structure keeps your cost tied partly to actual running hours, which suits your peaking profile."
+  Terms: $6.0M/yr, hybrid, 3.0% escalation, 10 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Your 10-year hybrid at $6.0M is well outside what we can approve, and the scope doesn't justify it for us. We can do a 5-year fixed deal at $2.5M year 1 with 2% escalation, covering repairs, engines and rotables, with a lease engine during overhauls, 97% availability, and a 10% penalty cap. That gives us a clearly better position than our alternative, so please confirm if you can meet these terms."
+  Terms: $2.5M/yr, fixed, 2.0% escalation, 5 yrs, 97.0% availability, 10% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] SALES → PRICING ANALYST: "Evaluate the customer's counter-offer: profit and expected margin. Also confirm whether it meets company rules."
+  ANALYST: "The customer's counter-offer ($2.5M/yr year-1 fee, fixed pricing, 2.0% escalation, 5 years, 97.0% availability, 10% penalty cap, repairs + engines + rotables, lease engine included) loses money: profit of -$5.15M over the contract, an expected margin of -46.0%. It does not meet company rules. It breaks R2, since the margin is far below the 10% minimum. The main drivers are the full scope (including rotables and the lease engine) and the 97% availability guarantee, which are costly relative to a $2.5M fee on a fixed price. The fee would need to rise substantially, or scope and availability would need to be reduced, to reach an acceptable margin. I can test specific combinations if sales wants to find a workable structure."
+
+[Round 2] SALES → PRICING ANALYST: "Find a workable structure close to the customer's 5-year request. Test: 5-year fixed, 2.0% escalation, 97.0% availability is costly; try repairs+engines+rotables with lease engine, fee around $4.0M to $5.0M, penalty cap 10%. Which fee gives at least 10% expected margin? Also test a 5-year variant with 96.0% availability and no lease engine at $3.5M."
+  ANALYST: "Under the 5-year fixed, 2.0% escalation, 10% penalty cap, repairs+engines+rotables, lease engine yes, 97.0% availability structure, the fee needed for at least 10% margin is between $4.0M and $4.5M. At $4.0M the margin is 4.1% (profit $0.74M), which breaks R2. At $4.5M the margin is 13.4% (profit $2.70M), which meets all rules. At $5.0M the margin is 20.9% (profit $4.67M). Your $4.5M request at 96.0% availability (same scope and lease engine) gives 23.3% margin (profit $3.65M) and meets all rules. The 5-year variant at $3.5M with 96.0% availability, no rotables, no lease engine, gives 17.6% margin (profit $3.53M) and meets all rules. The main margin drivers are the fee level, and the scope and lease engine add cost, so dropping rotables and the lease engine lets the fee come down to $3.5M while still clearing 10%."
+
+[Round 2] SALES → OFFER
+  "We can't accept $2.5M for full scope with a lease engine, as it would lose money on our side. Here is a 5-year fixed deal with repairs, engines and rotables plus a lease engine, at $4.5M year 1, 2.0% escalation, 96.0% availability, and a 10% penalty cap. This is a meaningful move from our opening, and it reflects the scope you asked for."
+  Terms: $4.5M/yr, fixed, 2.0% escalation, 5 yrs, 96.0% availability, 10% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] CUSTOMER → COUNTER
+  "$4.5M is still above what we can approve, so we can't accept that. We can meet you partway: a 5-year fixed deal at $3.0M year 1, 2.0% escalation, 97% availability, 10% penalty cap, with repairs, engines and rotables plus a lease engine. This is a real move from our $2.5M and gives both sides a sound deal. Please confirm if you can meet these terms."
+  Terms: $3.0M/yr, fixed, 2.0% escalation, 5 yrs, 97.0% availability, 10% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 3] SALES → PRICING ANALYST: "Evaluate a 5-year fixed deal at $3.0M, 2.0% escalation, 97.0% availability, 10% penalty cap, repairs+engines+rotables, lease engine yes. Profit and margin? Also test alternatives that keep the customer's scope: 96.0% availability at $3.0M, and 97.0% availability with no lease engine at $3.0M."
+  ANALYST: "A $3.0M fixed, 5-year deal with 2.0% escalation, 10% penalty cap, and repairs+engines+rotables fails the margin floor in all three versions tested (all break R2):
+- 97.0% availability, lease engine yes: profit -$3.19M, margin -23.7%.
+- 96.0% availability, lease engine yes: profit -$2.45M, margin -18.3%.
+- 97.0% availability, lease engine no: profit -$2.52M, margin -18.8%.
+Dropping the lease engine or lowering availability to 96.0% each helps only modestly, so the fee is the main driver. At $3.0M the deal loses money, so it is not workable with this scope. From the earlier tests, the 97.0%, lease-engine-yes structure needs about $4.5M to reach a 10% margin, and 96.0% with no rotables and no lease engine reached 17.6% at $3.5M."
+
+[Round 3] SALES → PRICING ANALYST: "Find the lowest fee that gives at least 10% margin for a 5-year fixed deal, 2.0% escalation, 10% penalty cap, 96.0% availability, repairs+engines+rotables, lease engine no. Test $3.8M and $4.0M. Also test with rotables removed (repairs+engines, lease engine no) at $3.0M and $3.2M."
+  ANALYST: "For the 5-year fixed deal (2.0% escalation, 10% penalty cap, 96.0% availability, lease engine no):
+- Repairs+engines+rotables: $3.8M gives 8.2% margin (profit $1.40M), which breaks R2. $4.0M gives 12.3% (profit $2.20M) and meets all rules. So the lowest fee tested that clears 10% is $4.0M. The true threshold is between $3.8M and $4.0M.
+- Repairs+engines (rotables removed): $3.0M gives 12.3% margin (profit $1.65M) and meets all rules. $3.2M gives 17.1% (profit $2.45M) and meets all rules. Since $3.0M already clears the floor, the threshold is at or below $3.0M. I did not test lower fees, so I can't say exactly where it falls.
+Removing rotables lowers the fee needed by roughly $1M or more while keeping 10%+ margin. Rotables are the main scope item driving the higher fee."
+
+[Round 3] SALES → OFFER
+  "We have moved meaningfully, but $3.0M with rotables and a lease engine doesn't work for us. Our proposal: 5-year fixed, repairs and engines (rotables excluded), $3.2M year 1, 2.0% escalation, 96.0% availability, 10% penalty cap, no lease engine. This keeps the core maintenance coverage you need at a price we can support."
+  Terms: $3.2M/yr, fixed, 2.0% escalation, 5 yrs, 96.0% availability, 10% penalty cap, scope: repairs+engines, lease engine: no
+
+[Round 3] CUSTOMER → COUNTER
+  "$3.2M without rotables still leaves us below the value we need, so we can't accept it. Rotables matter for our downtime exposure, so I'm asking to keep them in scope. Our counter is 5-year fixed at $2.8M year 1, 2.0% escalation, 97% availability, 10% penalty cap, with repairs, engines and rotables, and no lease engine. This is a meaningful step down from $3.0M with the lease engine removed. Please confirm if you can meet these terms."
+  Terms: $2.8M/yr, fixed, 2.0% escalation, 5 yrs, 97.0% availability, 10% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 4] SALES → PRICING ANALYST: "Evaluate: 5-year fixed at $2.8M, 2.0% escalation, 97.0% availability, 10% penalty cap, repairs+engines+rotables, no lease engine. Profit and margin? Also test the same at $4.0M and 96.0% availability at $3.8M for comparison."
+  ANALYST: "All three options use 5-year fixed pricing, 2.0% escalation, 10% penalty cap, repairs+engines+rotables, and no lease engine. None of them meets the 10% margin floor (each breaks R2):
+- $2.8M, 97.0% availability: profit -$3.31M, margin -26.4%.
+- $4.0M, 97.0% availability: profit $1.40M, margin 7.8%.
+- $3.8M, 96.0% availability: profit $1.40M, margin 8.2%.
+Compared with the earlier test, $4.0M at 96.0% availability (no lease engine) cleared the floor at 12.3%, so the 97.0% availability guarantee costs enough margin to push $4.0M below 10%. Availability and fee are the main drivers here. Fees of $2.8M and $3.8M are too low for this scope under either availability level."
+
+[Round 4] SALES → OFFER
+  "We can't go to $2.8M with rotables and 97% availability, as it would lose money. Our best offer: 5-year fixed, repairs, engines and rotables, no lease engine, $4.0M year 1, 2.0% escalation, 96.0% availability, 10% penalty cap. Rotables stay in scope as you asked, and this is a substantial move from our last number."
+  Terms: $4.0M/yr, fixed, 2.0% escalation, 5 yrs, 96.0% availability, 10% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 4] CUSTOMER → COUNTER
+  "$4.0M is above what we can approve, so we can't accept it. Our last offer was $2.8M, and with rotables and 96% availability we can go to $3.2M, which is a real move from both sides. Terms: 5-year fixed, repairs, engines and rotables, no lease engine, 2.0% escalation, 96% availability, 10% penalty cap. Please confirm if this works."
+  Terms: $3.2M/yr, fixed, 2.0% escalation, 5 yrs, 96.0% availability, 10% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 5] SALES → PRICING ANALYST: "Evaluate: 5-year fixed at $3.2M, 2.0% escalation, 96.0% availability, 10% penalty cap, repairs+engines+rotables, no lease engine. Profit and margin, and does it meet company rules? Also test whether a hybrid or per_hour pricing model at $3.2M changes the margin given the customer's 1,010 hours and 120 starts."
+  ANALYST: "The 5-year fixed deal at $3.2M (2.0% escalation, 96.0% availability, 10% penalty cap, repairs+engines+rotables, no lease engine) loses money: profit -$0.99M, margin -6.9%. It breaks R2 (10% minimum margin), so it does not meet company rules.
+Changing the pricing model at the same $3.2M fee does not fix it, because the fee is expected at the customer's 1,010 hours and 120 starts and the results are worse under variable pricing:
+- Hybrid (50% fixed, 50% hourly): profit -$0.42M, margin -2.9%. Still breaks R2.
+- Per-hour (10% fixed, 90% hourly): profit -$1.85M, margin -12.9%. Still breaks R2.
+Fixed pricing is the best of the three at this fee level. Compared with the earlier results, the fee needs to be about $3.5M or higher for this scope to clear 10%, and the $3.8M fixed test with the same settings only reached 8.2%, so a fee around $4.0M is the lowest I've confirmed to clear the floor with this full scope."
+
+[Round 5] SALES → OFFER
+  "$3.2M doesn't clear our margin floor with rotables in scope, so we can't accept it as written. Our final-stage offer: 5-year fixed, repairs, engines and rotables, no lease engine, 2.0% escalation, 96.0% availability, 10% penalty cap, at $4.0M year 1. If that's still out of reach, we'd consider dropping rotables and offering a lower fee."
+  Terms: $4.0M/yr, fixed, 2.0% escalation, 5 yrs, 96.0% availability, 10% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 5] CUSTOMER → COUNTER
+  "$4.0M is still too high for us, and we'd rather not drop rotables. We'll meet you at $3.0M with repairs, engines and rotables, 5-year fixed, no lease engine, 2.0% escalation, 96% availability, and a 10% penalty cap. That's the same scope you proposed, at a price that works for both sides. Please confirm, since this is close to our limit."
+  Terms: $3.0M/yr, fixed, 2.0% escalation, 5 yrs, 96.0% availability, 10% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 6] SALES → PRICING ANALYST: "Evaluate: 5-year fixed at $3.0M, 2.0% escalation, 96.0% availability, 10% penalty cap, repairs+engines+rotables, no lease engine. Profit and margin? Also test alternative: same at $3.6M and 5-year with 3.0% escalation at $3.0M (does higher escalation help margin given the fixed fee?)."
+  ANALYST: "Results for 5-year fixed deals (10% penalty cap, 96.0% availability, repairs+engines+rotables, no lease engine). All three break R2 (10% minimum margin):
+- $3.0M, 2.0% escalation: profit -$1.79M, margin -13.4%.
+- $3.6M, 2.0% escalation: profit $0.60M, margin 3.7%.
+- $3.0M, 3.0% escalation: profit -$1.57M, margin -11.5%.
+Yes, higher escalation helps at $3.0M, improving margin by about 2 points (from -13.4% to -11.5%), but it is not enough to clear the floor. The fee is the main driver: $3.6M lifts margin to only 3.7%. Earlier tests showed $4.0M at 96.0% availability clears the floor at 12.3%, so this scope needs a fee of roughly $4.0M under these settings."
+
+[Round 6] SALES → PRICING ANALYST: "With the customer's full scope (repairs+engines+rotables, no lease engine, 96.0% availability, 10% penalty cap), what is the margin at a 5-year fixed fee of $3.9M and $4.0M with 2.0% escalation and 3.0% escalation? Also try 5.0% escalation at $3.6M to see if escalation can carry the margin."
+  ANALYST: "With the full scope (repairs+engines+rotables, no lease engine, 96.0% availability, 10% penalty cap, 5-year fixed):
+- $3.9M, 2.0% escalation: profit $1.80M, margin 10.3% (meets all rules, but only just above the floor).
+- $3.9M, 3.0% escalation: profit $2.09M, margin 11.8%.
+- $3.9M, 5.0% escalation: profit $2.69M, margin 14.6%.
+- $4.0M, 2.0% escalation: profit $2.20M, margin 12.3%.
+- $4.0M, 3.0% escalation: profit $2.50M, margin 13.7%.
+The $3.6M test at 5.0% escalation did not run: the call failed because I left out the required availability, penalty cap, scope and lease engine fields. Based on the earlier $3.6M test at 2.0% escalation (3.7% margin), escalation at 5.0% would need to add roughly 6 points, so I can't say from the data so far whether escalation alone carries $3.6M to the floor. Escalation does help: at $3.9M each 1-point step adds roughly 1.5 points of margin. The fee is still the main driver, and $3.9M at 2.0% escalation is the lowest tested fee that clears the floor on this scope."
+
+[Round 6] SALES → OFFER
+  "We're close, but $3.0M doesn't work for this scope. Our offer is $3.9M year 1 with 5-year fixed pricing, repairs, engines and rotables, no lease engine, 96.0% availability, and a 10% penalty cap. To ease the year-1 number, we're raising escalation to 3.0% per year rather than 2.0%."
+  Terms: $3.9M/yr, fixed, 3.0% escalation, 5 yrs, 96.0% availability, 10% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 6] CUSTOMER → COUNTER
+  "A 3.0% escalation makes $3.9M worse for us, and it's still above our approval limit, so we can't accept it. Our proposal is $3.3M year 1 with 2.0% escalation, 5-year fixed, repairs, engines and rotables, no lease engine, 96% availability, and a 10% penalty cap. This is a move up from $3.0M and is our final number on this structure. Please confirm."
+  Terms: $3.3M/yr, fixed, 2.0% escalation, 5 yrs, 96.0% availability, 10% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 7] SALES → PRICING ANALYST: "Evaluate 5-year fixed at $3.3M, 2.0% escalation, 96.0% availability, 10% penalty cap, repairs+engines+rotables, no lease engine. Profit and margin? Also check $3.3M with 3.0% escalation, and $3.3M with a hybrid pricing model."
+  ANALYST: "All three $3.3M options fail the 10% margin floor (each breaks R2), using 5-year terms, 96.0% availability, 10% penalty cap, repairs+engines+rotables, and no lease engine:
+- Fixed, 2.0% escalation: profit -$0.59M, margin -4.0%.
+- Fixed, 3.0% escalation: profit -$0.35M, margin -2.3%.
+- Hybrid, 2.0% escalation: profit $0.00M, margin 0.0%.
+Escalation at 3.0% improves margin by about 1.7 points, but the fee is still the main constraint. The lowest fee I've confirmed to clear 10% on this full scope is $3.9M at 2.0% escalation (10.3%). Hybrid pricing is not better than fixed at this fee level, so I would not recommend it here."
+
+[Round 7] SALES → OFFER
+  "$3.3M on this full scope falls below our margin floor, so we can't meet it. Our best offer is $3.9M year 1 with 2.0% escalation, 5-year fixed, repairs, engines and rotables, no lease engine, 96.0% availability, and a 10% penalty cap. This is the lowest fee at which we can responsibly deliver rotables and engine coverage."
+  Terms: $3.9M/yr, fixed, 2.0% escalation, 5 yrs, 96.0% availability, 10% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 7] CUSTOMER → COUNTER
+  "$3.9M is just under our approval limit, but at that level the deal is barely above our alternative, so we need to close the gap. Our offer is $3.4M year 1 on the same terms: 5-year fixed, repairs, engines and rotables, no lease engine, 2.0% escalation, 96% availability, 10% penalty cap. That is a clear step up from our $3.3M and reflects the full scope you've described. If you can meet it, we can close this round."
+  Terms: $3.4M/yr, fixed, 2.0% escalation, 5 yrs, 96.0% availability, 10% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 8] SALES → PRICING ANALYST: "Confirm profit and margin for 5-year fixed at $3.4M, 2.0% escalation, 96.0% availability, 10% penalty cap, repairs+engines+rotables, no lease engine. Also check $3.7M with same terms, and $3.9M with 2.0% escalation and 98% not allowed. Give the lowest fee above $3.4M that clears 10%."
+  ANALYST: "Both fees fail the 10% margin floor (each breaks R2), using 5-year fixed, 2.0% escalation, 96.0% availability, 10% penalty cap, repairs+engines+rotables, and no lease engine:
+- $3.4M: profit -$0.20M, margin -1.3%.
+- $3.7M: profit $1.00M, margin 6.1%.
+The $3.9M option at 2.0% escalation was already tested and clears the floor at 10.3% (profit $1.80M), so the lowest fee above $3.4M that clears 10% is $3.9M. Nothing between $3.7M and $3.9M has been tested. Your note on 98% availability is correct: it is not allowed here, because 98% requires full scope, and the rules only permit it with repairs, engines and rotables all included. Since this scope is full, 98% would be permitted under the company rules, but I did not test it, and a higher availability guarantee would be expected to reduce margin further."
+
+[Round 8] SALES → OFFER
+  "$3.4M still falls short of our margin floor on this scope, so we can't accept it. We're holding at $3.9M year 1, 5-year fixed, 2.0% escalation, repairs, engines and rotables, no lease engine, 96.0% availability, and a 10% penalty cap. This is the lowest level at which the deal works for us, and we're near the end of the round budget."
+  Terms: $3.9M/yr, fixed, 2.0% escalation, 5 yrs, 96.0% availability, 10% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 8] CUSTOMER → COUNTER
+  "We can't accept $3.9M, and we're not going to stay at $3.4M either. Our final offer is $3.6M year 1 on the same terms: 5-year fixed, repairs, engines and rotables, no lease engine, 2.0% escalation, 96% availability, 10% penalty cap. This is a real move from $3.4M and is the most we can approve. If you accept, we can sign this round."
+  Terms: $3.6M/yr, fixed, 2.0% escalation, 5 yrs, 96.0% availability, 10% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 9] SALES → PRICING ANALYST: "Find the terms that let me accept a $3.6M year-1 fee with full scope (repairs+engines+rotables, no lease engine, 5-year) while clearing 10% margin. Options to test: 3.6M fixed with 2.0% escalation and 96.0% availability plus penalty cap 5%, and 3.6M fixed with 96.0% and 97.0% escalation changes, or switching scope to exclude rotables. Start with the baseline: 3.6M, fixed, 2.0%, 96.0%, 10% cap, full scope, no lease engine."
+  ANALYST: "Baseline and variants at $3.6M, 5-year fixed, 96.0% availability, no lease engine:
+- Full scope (repairs+engines+rotables), 2.0% escalation, 10% penalty cap (baseline): profit $0.60M, margin 3.7%. Breaks R2.
+- Full scope, 2.0% escalation, 5% penalty cap: profit $0.80M, margin 5.0%. Breaks R2.
+- Full scope, 3.0% escalation, 10% penalty cap: profit $0.87M, margin 5.3%. Breaks R2.
+- Repairs+engines (rotables excluded), 2.0% escalation, 10% penalty cap: profit $4.05M, margin 25.1%. Meets all rules.
+So $3.6M cannot clear 10% with full scope through penalty cap or escalation changes alone. Rotables is the driver: removing it turns a 3.7% margin into 25.1%. The lower penalty cap and higher escalation each help only a little. If you want to keep full scope, the lowest fee I've confirmed to clear 10% is $3.9M at 2.0% escalation (10.3%). I haven't tested full scope at $3.6M with 97% escalation, since the escalation options allowed are up to 5.0%, and your 97.0% input is not a valid escalation value."
+
+[Round 9] SALES → OFFER
+  "$3.6M with rotables in scope doesn't clear our margin floor, so we can't accept it. We can offer a deal we can support: 5-year fixed, repairs and engines (rotables excluded), no lease engine, $3.6M year 1, 2.0% escalation, 96.0% availability, 10% penalty cap. Rotables can be added back at $3.9M if you want them included."
+  Terms: $3.6M/yr, fixed, 2.0% escalation, 5 yrs, 96.0% availability, 10% penalty cap, scope: repairs+engines, lease engine: no
+
+[Round 9] CUSTOMER → COUNTER
+  "Dropping rotables at $3.6M gives us a deal worse than our alternative, so we can't take that. Our counter is $2.8M year 1 for repairs and engines only, 5-year fixed, 2.0% escalation, 96% availability, 10% penalty cap, no lease engine. That's a clear improvement on our alternative and within our approval. We're at our limit on the rotables-included price, so this is the most we can do."
+  Terms: $2.8M/yr, fixed, 2.0% escalation, 5 yrs, 96.0% availability, 10% penalty cap, scope: repairs+engines, lease engine: no
+
+[Round 10] SALES → PRICING ANALYST: "Evaluate: 5-year fixed at $2.8M, 2.0% escalation, 96.0% availability, 10% penalty cap, repairs+engines only (no rotables), no lease engine. Profit and margin, and does it meet company rules?"
+  ANALYST: "5-year fixed at $2.8M, 2.0% escalation, 96.0% availability, 10% penalty cap, repairs+engines (no rotables), no lease engine: profit $0.85M, margin 6.8%. This breaks R2 (10% minimum margin), so it does not meet company rules. Dropping rotables helps, since the same $2.8M with full scope lost money, but this fee still falls short. From earlier tests, repairs+engines at $3.0M reached 12.3% margin (profit $1.65M) and meets all rules, so the fee needs to be at or above roughly $3.0M for this scope. I have not tested fees between $2.8M and $3.0M."
+
+[Round 10] SALES → OFFER
+  "$2.8M for repairs and engines doesn't clear our margin floor. We can do $3.0M for repairs and engines only, 5-year fixed, 2.0% escalation, 96.0% availability, 10% penalty cap, no lease engine. This is the lowest level that works on our side."
+  Terms: $3.0M/yr, fixed, 2.0% escalation, 5 yrs, 96.0% availability, 10% penalty cap, scope: repairs+engines, lease engine: no
+
+[Round 10] CUSTOMER → COUNTER
+  "$3.0M for repairs and engines is too close to our alternative to justify, so we'll meet you at $2.9M. We'd like 97% availability in return, since that's the main value we're getting from this deal. Terms: repairs and engines, 5-year fixed, 2.0% escalation, 97% availability, 10% penalty cap, no lease engine, no rotables. Please confirm."
+  Terms: $2.9M/yr, fixed, 2.0% escalation, 5 yrs, 97.0% availability, 10% penalty cap, scope: repairs+engines, lease engine: no
+
+[Round 11] SALES → PRICING ANALYST: "Evaluate: 5-year fixed at $2.9M, 2.0% escalation, 97.0% availability, 10% penalty cap, repairs+engines (no rotables), no lease engine. Profit and margin? Does 97% availability with partial scope break the company rule? Also check $2.9M at 96.0% availability."
+  ANALYST: "5-year fixed at $2.9M, 2.0% escalation, 10% penalty cap, repairs+engines (no rotables), no lease engine:
+- 97.0% availability: profit $0.66M, margin 5.1%. Breaks R2 (10% minimum margin).
+- 96.0% availability: profit $1.25M, margin 9.6%. Also breaks R2, but just under the floor.
+The 97% availability guarantee is allowed with partial scope. The company rule only restricts 98% availability to full scope, and 97% is not restricted by scope, so no availability rule is broken. The problem is margin: 97% cuts margin about 4.5 points at this fee. Based on earlier results, repairs+engines at $3.0M reached 12.3% at 96.0% availability (meets all rules), so $3.0M is the lowest fee confirmed to clear the floor for this scope. I have not tested $2.9M to $3.0M at 97%."
+
+[Round 11] SALES → OFFER
+  "We can't go to $2.9M with 97% availability; it doesn't clear our margin floor. Our final offer is $3.0M for repairs and engines, 5-year fixed, 2.0% escalation, 96.0% availability, 10% penalty cap, no lease engine, no rotables. This is our last move."
+  Terms: $3.0M/yr, fixed, 2.0% escalation, 5 yrs, 96.0% availability, 10% penalty cap, scope: repairs+engines, lease engine: no
+
+[Round 11] CUSTOMER → ACCEPT
+  "We accept the final offer: $3.0M year 1, 5-year fixed, 2.0% escalation, 96% availability, 10% penalty cap, repairs and engines, no rotables, no lease engine. Please send the contract for signature."
+
+======================================================================
+DEAL after 11 round(s): $3.0M/yr, fixed, 2.0% escalation, 5 yrs, 96.0% availability, 10% penalty cap, scope: repairs+engines, lease engine: no
+  Provider score: $1.65M profit, margin 12.3%
+  Customer score: $0.15M savings vs walk-away, within budget: True
+  Risk rules broken: none
+
+Log saved: D:\gt-servicedeal\logs\A_peaking_s13_20261129_123624.jsonl  (134 events)

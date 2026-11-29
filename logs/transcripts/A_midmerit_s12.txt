@@ -1,0 +1,47 @@
+Setup A: Baseline: full team (claude-haiku-5-5)
+Scenario seed 12: 3,420 h/yr, $9,300/h downtime, budget x1.17
+
+[Round 1] SALES → PRICING ANALYST: "Please evaluate a proposed opening offer: profit and expected margin for these terms. Customer: utility, mid-merit, 3,420 hours/yr, ~200 starts/yr. I want a balanced opening that leaves room to concede."
+  ANALYST: "The proposed opening offer ($6.0M/yr, hybrid pricing, 3.0% escalation, 10 years, 96.0% availability, 10% penalty cap, repairs + engines, no lease engine) is viable. The estimate gives an expected profit of $18.14M over the contract (in today's money) and an expected margin of 37.1%, with no company rules broken. The margin is well above the 10% floor, so there is room to concede. Note that the 10-year term meets the 2.5% minimum escalation rule, and rotables are excluded from scope. The main levers for margin are the fee level and scope, so if you concede on price or add scope, check the margin again before committing."
+
+[Round 1] SALES → OFFER
+  "We propose a 10-year LTSA covering repairs and engines, with a $6.0M year-1 fee on hybrid pricing (50% fixed, 50% tied to actual running hours). Escalation is 3% per year, availability guarantee 96%, and the penalty cap is 10% of the annual fee. We're open to discussing terms that fit your operating profile."
+  Terms: $6.0M/yr, hybrid, 3.0% escalation, 10 yrs, 96.0% availability, 10% penalty cap, scope: repairs+engines, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Thanks for the proposal. Your 10-year hybrid offer at $6.0M is over our approved budget and doesn't fit our operating profile. We'd consider a 5-year fixed-price LTSA covering repairs, engines and rotables, with a $4.5M year-1 fee, 2% escalation, 97% availability, a 10% penalty cap, and a lease engine during overhauls. Can you meet these terms?"
+  Terms: $4.5M/yr, fixed, 2.0% escalation, 5 yrs, 97.0% availability, 10% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] SALES → PRICING ANALYST: "Evaluate customer counter-offer: profit and expected margin. Also confirm company rules compliance."
+  ANALYST: "The customer counter-offer ($4.5M/yr, fixed, 2.0% escalation, 5 years, 97.0% availability, 10% penalty cap, repairs + engines + rotables, lease engine yes) is not acceptable. The estimate shows an expected profit of -$5.67M and a margin of -28.1%, which breaks company rule R2 (minimum 10% margin). All other rules are met: the penalty cap is within 20%, the term is under 10 years so the escalation minimum does not apply, and 97.0% availability is allowed with engines in scope. The loss is driven by the low fee combined with full scope, a 97% availability guarantee, and a lease engine, so this would need a substantially higher fee or reduced scope/guarantee to be viable."
+
+[Round 2] SALES → PRICING ANALYST: "Find a deal near the customer's preference (5-year, fixed, lower fee) that keeps margin at least 10%. Test: 5-year fixed, full scope, lease engine no, 97% availability, 2% escalation, fee $7.5M. Also report profit/margin."
+  ANALYST: "The test structure ($7.5M/yr, fixed, 2.0% escalation, 5 years, 97.0% availability, 10% penalty cap, repairs + engines + rotables, no lease engine) passes all company rules. It gives an expected profit of $7.10M and an expected margin of 21.2%, which clears the 10% floor. Since the margin is about 11 points above the minimum, there is some room to lower the fee, but I haven't tested exact break-even points, so I'd recheck any lower fee before offering it. Dropping the lease engine is what makes this work; the counter-offer's lease engine and $4.5M fee were the main reasons it lost money."
+
+[Round 2] SALES → PRICING ANALYST: "Test a lower fee: 5-year fixed, full scope, no lease engine, 97% availability, 2% escalation, 10% penalty cap, fee $6.5M. Report profit and margin."
+  ANALYST: "At $6.5M/yr (fixed, 2.0% escalation, 5 years, 97.0% availability, 10% penalty cap, repairs + engines + rotables, no lease engine), the estimate gives an expected profit of $3.19M and a margin of 11.0%. This passes all company rules, but only just: it is about 1 point above the 10% floor. Going lower than $6.5M would likely break the margin rule, so $6.5M is close to the lowest fee I'd recommend for this structure. The $7.5M version (21.2% margin) gives more room to concede."
+
+[Round 2] SALES → OFFER
+  "We can meet you on the shorter term, fixed pricing, full scope, and 97% availability, but we can't include a lease engine at the $4.5M level. Our offer is a 5-year fixed LTSA covering repairs, engines and rotables at $6.5M year 1, with 2% escalation, 97% availability and a 10% penalty cap, without the lease engine. This is the most we can move on fee while keeping the deal sustainable."
+  Terms: $6.5M/yr, fixed, 2.0% escalation, 5 yrs, 97.0% availability, 10% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 2] CUSTOMER → COUNTER
+  "We can't accept $6.5M: it's above our approved budget and comes out worse than our alternative. Our counter is a 5-year fixed LTSA with repairs, engines and rotables at $5.0M year 1, 2% escalation, 97% availability, 10% penalty cap, and a lease engine included. The lease engine matters a lot to us because overhaul downtime is our biggest cost. If you can meet us there, we can move quickly."
+  Terms: $5.0M/yr, fixed, 2.0% escalation, 5 yrs, 97.0% availability, 10% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 3] SALES → PRICING ANALYST: "Evaluate: 5-year fixed, full scope, 97% availability, 2% escalation, 10% cap, lease engine yes, fee $5.0M. Report profit and margin. Also test the same with lease engine no at $5.0M and the lease engine yes at $5.5M."
+  ANALYST: "All three variants fail company rule R2 (minimum 10% margin), so none of them is viable. At $5.0M with lease engine yes, the expected profit is -$3.71M (-16.6% margin). At $5.0M with lease engine no, it is -$2.68M (-12.0%). At $5.5M with lease engine yes, it is -$1.75M (-7.1%). Removing the lease engine improves margin by about 4.6 points, and a $0.5M fee increase improves it by about 9.5 points. The lease engine version would need a fee above $5.5M to reach the 10% floor; I haven't tested the exact break-even, so I'd recheck before quoting a specific number. Other terms in these tests were the same as the $6.5M and $7.5M tests, where the no-lease-engine structure passed at $6.5M (11.0%) and $7.5M (21.2%)."
+
+[Round 3] SALES → PRICING ANALYST: "Evaluate: 5-year fixed, full scope, 97% availability, 2% escalation, 10% cap, lease engine no, fee $5.0M. Report profit and margin."
+  ANALYST: "At $5.0M/yr (fixed, 2.0% escalation, 5 years, 97.0% availability, 10% penalty cap, repairs + engines + rotables, no lease engine), the expected profit is -$2.68M with a margin of -12.0%. This breaks company rule R2 (minimum 10% margin), so it is not viable. This matches the earlier no-lease-engine result at $5.0M. The lowest fee I've tested that passes all rules with this structure is $6.5M (11.0% margin), so the fee needs to be at or above that level."
+
+[Round 3] SALES → PRICING ANALYST: "Evaluate: 5-year fixed, full scope, 97% availability, 2% escalation, 10% cap, lease engine yes, fee $5.5M. Report profit and margin."
+  ANALYST: "At $5.5M/yr with the lease engine included (fixed, 2.0% escalation, 5 years, 97.0% availability, 10% penalty cap, repairs + engines + rotables), the expected profit is -$1.75M with a margin of -7.1%. This breaks company rule R2 (minimum 10% margin), so it is not viable. This matches the earlier $5.5M lease-engine test. Dropping the lease engine at this fee would improve margin, but I haven't tested that exact combination. Structures that passed in my tests were $6.5M without the lease engine (11.0%) and $7.5M without the lease engine (21.2%)."
+
+[Round 3] SALES → WALK_AWAY
+  "We appreciate the discussion, but we can't offer a 5-year LTSA with full scope and a lease engine at $5.0M. At that level the contract would lose money, and we can't accept that. Our best structure remains $6.5M without the lease engine, which is the lowest fee we can sustain. We wish you the best with your overhaul planning."
+
+======================================================================
+NO DEAL after 3 round(s).
+
+Log saved: D:\gt-servicedeal\logs\A_midmerit_s12_20261129_122913.jsonl  (38 events)

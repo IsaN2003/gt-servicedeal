@@ -1,0 +1,31 @@
+Setup A: Baseline: full team (claude-haiku-5-5)
+Scenario seed 30: 7,941 h/yr, $148,100/h downtime, budget x1.514
+
+[Round 1] SALES → PRICING ANALYST: "We are opening a negotiation for a 105 MW aeroderivative plant, industrial/oil and gas, ~7,941 hours/yr, ~10 starts/yr. Please check profit and expected margin for this opening offer: fixed pricing, $6.5M year-1 fee, 3% escalation, 10-year length, 97% availability, 15% penalty cap, repairs+engines+rotables included, lease engine no. Also tell me if margin stays above 10%."
+  ANALYST: "No, this opening offer does not stay above 10%. At $6.5M year-1 fee, fixed pricing, 3% escalation, 10 years, 97% availability, 15% penalty cap, full scope (repairs, engines, rotables) and no lease engine, the estimated profit is -$8.33M over the contract, an expected margin of -15.7%. It breaks company rule R2 (minimum 10% margin). The margin is driven mainly by the fee level: the full-scope engine and rotables coverage at 97% availability costs more than $6.5M a year to deliver. I have not tested other combinations, so I can't say from this run what fee or terms would reach 10%; I can check specific alternatives if you want to explore them."
+
+[Round 1] SALES → PRICING ANALYST: "Same site and scope. Check profit and margin for a higher fee: fixed pricing, $10.0M year-1 fee, 3% escalation, 10-year length, 97% availability, 15% penalty cap, repairs+engines+rotables included, no lease engine. Also check $8.0M and $11.0M with the same other terms."
+  ANALYST: "Same site, scope and other terms (fixed, 3% escalation, 10 years, 97% availability, 15% penalty cap, repairs+engines+rotables, no lease engine):
+- $8.0M year-1 fee: profit $2.95M, margin 4.5%. Breaks R2 (below 10%).
+- $10.0M: profit $18.0M, margin 22.1%. No rules broken.
+- $11.0M: profit $25.52M, margin 28.4%. No rules broken.
+The fee is the main margin driver: moving from $8.0M to $10.0M adds about $15M of profit. The break-even point for the 10% minimum falls between $8.0M and $10.0M, and I have not tested fees in that range yet. I can check a specific fee in that range if you want the exact threshold."
+
+[Round 1] SALES → PRICING ANALYST: "Same terms (fixed, 3% escalation, 10 years, 97% availability, 15% penalty cap, repairs+engines+rotables, no lease engine). Check $8.5M, $9.0M and $9.5M year-1 fee: profit and margin for each."
+  ANALYST: "Same terms (fixed, 3% escalation, 10 years, 97% availability, 15% penalty cap, repairs+engines+rotables, no lease engine):
+- $8.5M: profit $6.71M, margin 9.7%. Breaks R2 (below 10%).
+- $9.0M: profit $10.47M, margin 14.3%. No rules broken.
+- $9.5M: profit $14.23M, margin 18.4%. No rules broken.
+The lowest fee that clears the 10% minimum in this set is $9.0M, since $8.5M gives 9.7%. Each $0.5M of fee moves margin by about 4-5 points. I have not tested $8.6M to $8.9M, so the exact threshold lies between $8.5M and $9.0M."
+
+[Round 1] SALES → OFFER
+  "Thank you for the detailed brief on your site. Based on a full-scope package (repairs, engines and rotables) at 97% availability, our proposal is a fixed annual fee of $10.0M in year 1, with 3% annual escalation over a 10-year term, a 15% penalty cap, and no lease engine. We are open to discussing the structure to fit your operating profile."
+  Terms: $10.0M/yr, fixed, 3.0% escalation, 10 yrs, 97.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] CUSTOMER → WALK_AWAY
+  "placeholder"
+
+======================================================================
+NO DEAL after 1 round(s).
+
+Log saved: D:\gt-servicedeal\logs\A_industrial_s30_20261129_122703.jsonl  (21 events)

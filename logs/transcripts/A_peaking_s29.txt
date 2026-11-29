@@ -1,0 +1,2 @@
+Setup A: Baseline: full team (claude-haiku-5-5)
+Scenario seed 29: 1,045 h/yr, $20,600/h downtime, budget x1.256

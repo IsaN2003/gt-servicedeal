@@ -1,0 +1,64 @@
+Setup A: Baseline: full team (claude-haiku-5-5)
+Scenario seed 23: 902 h/yr, $21,300/h downtime, budget x1.265
+
+[Round 1] SALES → PRICING ANALYST: "We are opening a negotiation for a 105 MW aeroderivative peaking plant (902 hrs/yr, 120 starts/yr). Please check profit and margin for this proposed opening offer: fixed pricing, $6.0M year-1 fee, 3.0% escalation, 10-year length, 96.0% availability, 15% penalty cap, repairs/engines/rotables all included, no lease engine. Also tell me the margin sensitivity if I go lower on fee."
+  ANALYST: "Opening offer ($6.0M year-1 fee, fixed pricing, 3.0% escalation, 10 years, 96.0% availability, 15% penalty cap, repairs+engines+rotables included, no lease engine): profit $18.84M, margin 38.5%. No company rules broken.
+
+Fee sensitivity (same other terms):
+- $5.5M: profit $15.24M, margin 34.0%
+- $5.0M: profit $11.63M, margin 28.5%
+
+Each $0.5M cut in year-1 fee costs roughly $3.6–3.7M of profit and about 4.5 margin points. Fee is the main driver here, so there is plenty of room above the 10% margin floor. The margin floor would only bind at much lower fees, and I haven't tested that point; I can check it if you need it. Profit figures are over the full contract in today's money."
+
+[Round 1] SALES → OFFER
+  "We propose a 10-year fixed-fee LTSA at $6.0M year 1, with 3% annual escalation, 96% availability, a 15% penalty cap, and full scope (repairs, engines, rotables). This reflects the heavy peaking duty and gives you firm cost certainty. Happy to discuss the structure."
+  Terms: $6.0M/yr, fixed, 3.0% escalation, 10 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "$6.0M is well above what we can approve. Our budget ceiling is $3.6M in year 1. We're open to a per-hour structure with full scope and 96% availability, and a shorter term. Can you come down to around $3.0M?"
+  Terms: $3.0M/yr, per_hour, 2.0% escalation, 7 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 2] SALES → PRICING ANALYST: "Check profit and margin for the customer's counter: $3.0M year-1 fee, per_hour pricing, 2.0% escalation, 7-year length, 96.0% availability, 15% penalty cap, repairs/engines/rotables included, no lease engine. Also find the lowest year-1 fee that keeps margin at or above 10% for per_hour at 7 years, and tell me the margin at $3.6M with the same terms."
+  ANALYST: "Customer counter ($3.0M year-1 fee, per_hour, 2.0% escalation, 7 years, 96.0% availability, 15% penalty cap, repairs+engines+rotables, no lease engine): profit -$3.58M, margin -20.1%. This breaks the 10% minimum margin rule (R2), so it is not acceptable.
+
+At $3.6M with the same terms: profit -$0.67M, margin -3.2%. Also below the 10% floor.
+
+Lowest year-1 fee that keeps margin at or above 10% for per_hour, 7 years (other terms the same): $4.3M, giving profit $2.72M and margin 10.6%. $4.2M gives 9.0%, which breaks the rule.
+
+Note that per_hour pricing means the fee is quoted at the expected 902 hours and 90% of revenue moves with actual running hours, so margin depends heavily on how many hours the plant actually runs. The $4.3M floor assumes the expected hours hold. Margin is thin at that level, so any shortfall in hours would push it below 10%."
+
+[Round 2] SALES → PRICING ANALYST: "Explore a counter structure that fits near the customer's $3.6M budget while keeping margin at or above 10%. Test: $4.3M year-1 fee, fixed pricing, 2.0% escalation, 7 years, 96.0% availability, 15% penalty cap, repairs/engines/rotables included, no lease engine. Also test hybrid at $4.3M and fixed at $4.3M with 5-year length."
+  ANALYST: "All three structures pass the 10% margin rule with no rules broken (96.0% availability, 15% penalty cap, repairs+engines+rotables, no lease engine, in each case):
+
+1. $4.3M fixed, 2.0% escalation, 7 years: profit $4.42M, margin 17.3%.
+2. $4.3M hybrid, 2.0% escalation, 7 years: profit $5.27M, margin 20.6%.
+3. $4.3M fixed, 2.0% escalation, 5 years: profit $3.51M, margin 18.3%.
+
+Hybrid gives the highest margin at $4.3M, because the running-hours element shifts some cost risk to the customer's usage. Note that the hybrid margin depends on actual hours, so it is only as good as the 902-hour expectation. The 5-year fixed option keeps margin above 10% but earns less total profit than the 7-year fixed option. None of these gets to the $3.6M budget while keeping margin at 10% or more. Earlier, the $4.3M per_hour option only just cleared 10% at 10.6%, so the structures above give more room. I have not tested a lower fee under hybrid or the 5-year fixed option; I can check those if you want to see how far the fee can go."
+
+[Round 2] SALES → PRICING ANALYST: "Find the lowest year-1 fee that keeps margin at or above 10% for hybrid pricing, 7 years, 2.0% escalation, 96.0% availability, 15% penalty cap, full scope, no lease engine. Also check $3.6M hybrid with 5-year length, and $3.6M hybrid with 7 years and 2.5% escalation, and what cuts (availability 95.5%, penalty cap 10%) do to margin."
+  ANALYST: "Lowest hybrid fee that clears 10% (7 years, 2.0% escalation, 96.0% availability, 15% cap, full scope, no lease engine): $3.8M, profit $2.55M, margin 11.3%. $3.7M gives 9.1%, which breaks the rule.
+
+$3.6M hybrid tests (all break the 10% rule, so none is acceptable as is):
+- 5 years, 2.0% escalation: profit $1.46M, margin 6.8%.
+- 7 years, 2.5% escalation: profit $1.28M, margin 7.9%.
+- 7 years, 2.0%, availability 95.5%: profit $1.73M, margin 8.0%.
+- 7 years, 2.0%, penalty cap 10%: profit $2.05M, margin 9.6%.
+
+So the availability cut and the lower penalty cap each add roughly 1.5 to 2 margin points at $3.6M, but neither reaches 10%. The 2.5% escalation barely helps, and 5 years lowers margin. Fee is the main lever. A 7-year hybrid at $3.6M with the 2.0%, 96.0%, 15% terms is 6.8%-8% depending on the other terms, so $3.6M cannot clear 10% on hybrid unless more terms move, which I cannot test as one fixed package without breaking the rules. The lowest compliant option I found near budget is $3.8M hybrid (11.3%). Note that hybrid margins rest on the 902-hour expectation, so actual running hours will move them."
+
+[Round 2] SALES → OFFER
+  "We understand the budget pressure. Our lowest workable structure is a hybrid contract: $3.8M year 1 (half fixed, half tied to actual running hours), 2% escalation, 7 years, 96% availability, 15% penalty cap, full scope. The running-hours element means you pay in line with actual usage. This is the best we can do while keeping the scope your plant needs."
+  Terms: $3.8M/yr, hybrid, 2.0% escalation, 7 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 2] CUSTOMER → COUNTER
+  "Hybrid at $3.8M is still about $2.8M of savings short of what we need to justify it. We'll move to a per-hour structure at $3.0M, which keeps us within budget and better than our alternative. Please confirm that structure, or meet us at $3.0M per-hour with the same 7-year, 2% escalation, full-scope terms."
+  Terms: $3.0M/yr, per_hour, 2.0% escalation, 7 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 3] SALES → WALK_AWAY
+  "We can't confirm $3.0M per-hour. At that level the contract loses money, and we can't sign something that isn't profitable. Our best compliant offer remains the terms we've discussed, and we're not able to go lower on the fee for this scope. Thank you for your time."
+
+======================================================================
+NO DEAL after 3 round(s).
+
+Log saved: D:\gt-servicedeal\logs\A_peaking_s23_20261129_123835.jsonl  (43 events)

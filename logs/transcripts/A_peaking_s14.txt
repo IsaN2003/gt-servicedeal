@@ -1,0 +1,45 @@
+Setup A: Baseline: full team (claude-haiku-5-5)
+Scenario seed 14: 1,004 h/yr, $18,000/h downtime, budget x1.309
+
+[Round 1] SALES → PRICING ANALYST: "Please evaluate a candidate opening offer: profit and expected margin for these terms. Peaking utility, 105 MW aeroderivative, ~1,004 hours/yr, ~120 starts/yr."
+  ANALYST: "The proposed opening offer is compliant with all company rules and shows a healthy margin. Terms: $6.0M/yr year-1 fee, hybrid pricing (50% fixed, 50% hours-based), 3.0% annual escalation, 10-year term, 96.0% availability, 15% penalty cap, scope = repairs + engines (no rotables), no lease engine. Result: expected profit of $26.35M over the contract (today's money) and an expected margin of 53.9%, with no rules broken. Note that the margin is well above the 10% floor, so there is room in the model for the sales team to trade on terms if needed, though I'm not advising on negotiation strategy."
+
+[Round 1] SALES → OFFER
+  "We propose a 10-year hybrid service agreement with a $6.0M year-1 fee (50% fixed, 50% scaled to actual running hours), 3% annual escalation, 96% availability, a 15% annual penalty cap, and coverage for repairs and engines. This reflects the peaking duty profile and keeps risk balanced for both sides."
+  Terms: $6.0M/yr, hybrid, 3.0% escalation, 10 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Thanks for the proposal. $6.0M is well above what we can approve, and the scope we'd need is broader than the offer. Our counter: 5-year hybrid term, $2.8M year-1 fee, 2% escalation, 96.5% availability, 30% penalty cap, with repairs, engines, and rotables included and a lease engine during overhauls. That gives both sides a workable deal within our budget."
+  Terms: $2.8M/yr, hybrid, 2.0% escalation, 5 yrs, 96.5% availability, 30% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] SALES → PRICING ANALYST: "Evaluate the customer's counter-offer: profit and expected margin. Also confirm whether it breaks any company rule."
+  ANALYST: "The customer's counter-offer is not acceptable as written. Terms: $2.8M/yr year-1 fee, hybrid pricing, 2.0% escalation, 5-year term, 96.5% availability, 30% penalty cap, scope = repairs + engines + rotables, lease engine included. The estimate gives an expected profit of -$3.91M and a margin of -31.2%, meaning the company loses money over the contract. It breaks two company rules: R1, the penalty cap of 30% exceeds the 20% maximum, and R2, the margin is below the 10% minimum. The main drivers are the low $2.8M fee against a full-scope package with engine leasing, plus the high penalty exposure. Any version of this deal would need a materially higher fee and a penalty cap of 20% or less to comply."
+
+[Round 2] SALES → OFFER
+  "We can move on term and scope, but the full package with engine leasing and a 30% penalty cap doesn't work at $2.8M. Our counter: 5-year hybrid term, $4.5M year-1 fee, 2% escalation, 96.5% availability, 20% penalty cap, with repairs, engines, and rotables included, and lease engine during overhauls."
+  Terms: $4.5M/yr, hybrid, 2.0% escalation, 5 yrs, 96.5% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] CUSTOMER → COUNTER
+  "$4.5M is above our approval limit of $3.8M, so we can't accept that. The scope and term you've outlined are workable for us. Our best offer: 5-year hybrid, $3.6M year-1 fee, 2% escalation, 96.5% availability, 25% penalty cap, with repairs, engines, rotables, and lease engine included."
+  Terms: $3.6M/yr, hybrid, 2.0% escalation, 5 yrs, 96.5% availability, 25% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 3] SALES → PRICING ANALYST: "Evaluate this counter: profit and expected margin, and whether it breaks any company rule. Also tell me the minimum annual fee that keeps margin at or above 10% with a 20% penalty cap, for these same other terms."
+  ANALYST: "The $3.6M counter does not work. Terms: $3.6M/yr, hybrid, 2.0% escalation, 5 years, 96.5% availability, 25% penalty cap, full scope (repairs + engines + rotables), lease engine included. The estimate gives an expected profit of -$0.57M and a margin of -3.5%, and it breaks two rules: R1 (25% penalty cap exceeds the 20% limit) and R2 (margin below the 10% minimum). For the minimum fee, I tested $5.0M with a 20% penalty cap and the other terms unchanged: profit is $5.29M with a 23.6% margin and no rules broken, so the threshold is above $3.6M and at or below $5.0M. I have not pinned down the exact break-even fee to the $0.1M step; I can narrow it further if you want that precise figure. Note that the 25% cap in the counter must drop to 20% regardless of fee."
+
+[Round 3] SALES → PRICING ANALYST: "For these terms, find the lowest annual fee (in $0.1M steps) that gives at least 10% expected margin. Give profit and margin at that fee and at $4.0M, $4.2M."
+  ANALYST: "Lowest compliant fee is $4.2M/yr. Terms held constant: hybrid, 2.0% escalation, 5 years, 96.5% availability, 20% penalty cap, full scope (repairs + engines + rotables), lease engine included.
+- $4.0M: profit $1.29M, margin 7.2%. Breaks R2 (below 10%).
+- $4.2M: profit $2.09M, margin 11.1%. No rules broken. This is the lowest fee in $0.1M steps that clears 10%. ($4.1M gives 9.2%, which fails.)
+The fee is the main margin driver here, so every $0.1M of fee moves margin by roughly 2 points. The other terms are already at their compliant settings (20% cap), so the fee is the only lever in this scenario."
+
+[Round 3] SALES → OFFER
+  "$3.6M with a 25% cap isn't workable for us, and we can't go below $4.2M on this full scope with engine leasing. Our final offer: $4.2M year-1 fee, 5-year hybrid, 2% escalation, 96.5% availability, 20% penalty cap, repairs, engines, rotables, and lease engine included. This is the lowest fee we can offer while meeting our standards."
+  Terms: $4.2M/yr, hybrid, 2.0% escalation, 5 yrs, 96.5% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 3] CUSTOMER → WALK_AWAY
+  "$4.2M is still over our approval limit and, on this scope, is worse than our alternative. We can't accept it. Thanks for your time; we'll go with the third-party option."
+
+======================================================================
+NO DEAL after 3 round(s).
+
+Log saved: D:\gt-servicedeal\logs\A_peaking_s14_20261129_123649.jsonl  (33 events)
