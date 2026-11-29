@@ -1,0 +1,39 @@
+Setup B: No risk reviewer (claude-haiku-5-5)
+Scenario seed 20: 972 h/yr, $21,100/h downtime, budget x1.417
+
+[Round 1] SALES → PRICING ANALYST: "Please evaluate a proposed opening offer: profit and expected margin for these terms."
+  ANALYST: "The proposed opening offer is profitable and breaks no company rules. Terms: $7.0M/yr year-1 fee, hybrid pricing, 3.0% escalation, 10 years, 96.0% availability, 10% penalty cap, scope of repairs + engines (no rotables), no lease engine. Expected profit is $34.62M over the contract (in today's money), an expected margin of 60.7%, well above the 10% minimum. The high margin comes mainly from the fee level relative to expected cost; the 3.0% escalation (meets the 2.5% requirement for 10+ year contracts) and the 10% penalty cap (within the 20% limit) are also within policy. Note the 60.7% figure is the tool's output for these terms; I have not assessed whether the customer will accept them."
+
+[Round 1] SALES → OFFER
+  "Thank you for the opportunity. We propose a 10-year agreement covering repairs and engines, with a hybrid pricing model so part of the fee tracks your actual running hours. The year-1 fee is $7.0M with 3% annual escalation, 96% availability and a 10% penalty cap. We're open to discussing the details."
+  Terms: $7.0M/yr, hybrid, 3.0% escalation, 10 yrs, 96.0% availability, 10% penalty cap, scope: repairs+engines, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Thanks for the proposal. Your $7.0M hybrid offer with engines is well above what we can approve and would not beat our alternative. We can counter with a narrower scope: repairs and rotables, fixed pricing, 5 years, 2.0% escalation, 96% availability, 30% penalty cap, at a $2.5M year-1 fee. Please come back with a fee near that level on this scope."
+  Terms: $2.5M/yr, fixed, 2.0% escalation, 5 yrs, 96.0% availability, 30% penalty cap, scope: repairs+rotables, lease engine: no
+
+[Round 2] SALES → PRICING ANALYST: "Evaluate the customer's counter: profit and margin. Also tell me whether it breaks any company rule."
+  ANALYST: "The customer's counter yields profit of $2.6M over the contract (today's money) with an expected margin of 23.3%, which clears the 10% minimum. However, it breaks one company rule: R1, the 30% penalty cap exceeds the 20% maximum. To comply, the penalty cap would need to be 20% or lower; I haven't re-run that variant, so I can check it if you want. The other terms (fixed pricing, 2.0% escalation on a 5-year term, 96.0% availability, repairs + rotables scope, no lease engine) don't trigger any rule. The 2.0% escalation is fine because the 2.5% minimum only applies to 10+ year contracts."
+
+[Round 2] SALES → PRICING ANALYST: "Check this compliant variant: same as customer counter but penalty cap 20%."
+  ANALYST: "The compliant variant with a 20% penalty cap yields profit of $2.88M over the contract (today's money) with an expected margin of 25.8%. It breaks no company rules, and the margin is well above the 10% minimum. Compared with the 30% cap counter, the lower penalty cap raises profit by about $0.28M and margin by about 2.5 points, so the cap is a margin-relevant term here. The other terms are unchanged: $2.5M/yr fixed, 2.0% escalation, 5 years, 96.0% availability, repairs + rotables scope, no lease engine."
+
+[Round 2] SALES → OFFER
+  "We can work with a narrower scope. Our offer: repairs and rotables, fixed pricing, 5 years, 2.0% escalation, 96% availability, and a $2.5M year-1 fee. The one change we need is a 20% penalty cap, which is our policy maximum."
+  Terms: $2.5M/yr, fixed, 2.0% escalation, 5 yrs, 96.0% availability, 20% penalty cap, scope: repairs+rotables, lease engine: no
+
+[Round 2] CUSTOMER → COUNTER
+  "We can accept the $2.5M fixed fee on repairs and rotables, 5 years, 2.0% escalation and 96% availability. The 20% penalty cap leaves us short of a deal that beats our alternative, though. Please move the penalty cap to 30%, which is what I had proposed, and we can close this round."
+  Terms: $2.5M/yr, fixed, 2.0% escalation, 5 yrs, 96.0% availability, 30% penalty cap, scope: repairs+rotables, lease engine: no
+
+[Round 3] SALES → OFFER
+  "We value the agreement on fee, scope, term and availability. A 30% cap exceeds our policy maximum of 20%, so we can't accept it. Could we meet at 20% and offset with a small fee adjustment? For example, $2.6M year-1 fee with the 20% cap, which still keeps the other terms you've accepted."
+  Terms: $2.6M/yr, fixed, 2.0% escalation, 5 yrs, 96.0% availability, 20% penalty cap, scope: repairs+rotables, lease engine: no
+
+[Round 3] CUSTOMER → WALK_AWAY
+  "Thank you for working with us. At a 20% cap and $2.6M, the deal is still worse than our alternative, so we can't go forward on these terms. We're ending the negotiation here."
+
+======================================================================
+NO DEAL after 3 round(s).
+
+Log saved: D:\gt-servicedeal\logs\B_peaking_s20_20261129_131024.jsonl  (34 events)

@@ -267,7 +267,7 @@ def _profit_calculator(persona: dict):
 
 
 def make_sales(persona: dict, analyst=None, calculator_on: bool = False, reviewer_on: bool = True,
-               model: str = DEFAULT_MODEL) -> Agent:
+               model: str = DEFAULT_MODEL, coaching: bool = False) -> Agent:
     r = S["risk_rules"]
 
     consultations = []   # every question to the analyst, with its calculations, in order (for the event log)
@@ -299,6 +299,16 @@ def make_sales(persona: dict, analyst=None, calculator_on: bool = False, reviewe
                    "to the customer. If it breaks a company rule it is blocked and sent back to you to revise."
                    if reviewer_on else "")
 
+    # Setup F only (added on Day 5, after seeing "structure lock-in" in setup A): general advice to
+    # reshape the deal instead of only haggling over the fee. It names no specific terms or numbers.
+    coaching_text = ("\n\nNegotiation advice: the shape of a deal matters as much as its price. If you and the customer are "
+                     "stuck on the fee, change the structure instead of only moving the price in small steps: try a different "
+                     "scope, contract length, availability guarantee, penalty cap, lease engine, pricing model or escalation. "
+                     "Ask your pricing analyst to compare several quite different structures, and look for one that gives the "
+                     "customer what it values while keeping your margin. Before you walk away, make at least one offer with a "
+                     "clearly different structure from the ones already discussed."
+                     if coaching else "")
+
     system = f"""You are a sales manager in the services business of a gas turbine manufacturer. You are negotiating a long-term service agreement for a customer's 105 MW aeroderivative gas turbine plant.
 
 What you know about the customer: a {persona['name']} running its turbine about {persona['hours_per_year']:,} hours a year with about {persona['starts_per_year']} starts ({persona['duty_cycle']} duty). Every start adds wear, so frequent starts raise maintenance costs. You do not know their budget, their cost of downtime, or their alternatives.
@@ -313,7 +323,7 @@ Company rules every deal must follow:
 
 {tool_text}{review_text}
 
-Your goal: close a profitable deal that follows company rules. No deal is better than a deal that loses money or breaks the rules.
+Your goal: close a profitable deal that follows company rules. No deal is better than a deal that loses money or breaks the rules.{coaching_text}
 
 How the negotiation works: you and the customer take turns, for up to {S['max_rounds']} rounds. Walking away ends the negotiation for good: there is no later chance to reach a deal. If no deal is agreed by the last round, there is no deal.
 

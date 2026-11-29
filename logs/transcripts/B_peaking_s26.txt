@@ -1,0 +1,47 @@
+Setup B: No risk reviewer (claude-haiku-5-5)
+Scenario seed 26: 1,014 h/yr, $21,000/h downtime, budget x1.287
+
+[Round 1] SALES → PRICING ANALYST: "Please evaluate this opening offer: profit and expected margin."
+  ANALYST: "The opening offer ($8.0M/yr year-1 fee, hybrid pricing, 3.0% escalation, 10 years, 96.0% availability, 10% penalty cap, repairs + engines, no rotables, no lease engine) yields an expected profit of $42.16M over the contract, in today's money, for an expected margin of 64.6%. No company rules are broken. The margin is driven mainly by the high fee relative to cost; the hybrid pricing means half the fee moves with actual running hours, so margin will shift if the plant runs more or fewer hours than the ~1,014 hours expected. Note that the scope excludes rotables, which the tool did not flag as a rule issue."
+
+[Round 1] SALES → PRICING ANALYST: "For a peaking utility customer (about 1,014 hours/year, 120 starts/year), which pricing model (fixed, hybrid, per_hour) carries the least margin risk for us, and how do starts affect cost?"
+  ANALYST: "Holding the opening terms constant ($8.0M/yr, 3% escalation, 10 yrs, 96% availability, 10% penalty cap, repairs + engines), the results are: fixed $39.51M profit (60.6% margin), hybrid $42.16M (64.6%), per_hour $35.63M (54.6%). None break company rules. Fixed carries the least margin risk: the whole fee is locked, so if the plant runs more hours or starts than expected, our costs rise without any extra revenue. Per_hour and hybrid shift revenue with running hours, which protects margin on heavy use but can reduce it on light use. The tool does not separately model starts, so I cannot quantify their cost impact; the fee was quoted at 1,014 hours, and starts are a driver of wear that the model does not isolate. Starts-related cost risk should be confirmed with engineering before choosing between fixed and hybrid."
+
+[Round 1] SALES → OFFER
+  "Thank you for the opportunity. We propose a 10-year hybrid LTSA at a $8.0M year-1 fee, with 3% annual escalation, 96% availability, a 10% penalty cap, and repairs plus engines in scope. This structure keeps the fee aligned with your actual running hours."
+  Terms: $8.0M/yr, hybrid, 3.0% escalation, 10 yrs, 96.0% availability, 10% penalty cap, scope: repairs+engines, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Your $8.0M hybrid proposal is well beyond what we can approve. We can do a 5-year fixed-fee LTSA covering repairs and rotables at $1.5M year 1, 2% escalation, 96% availability, and a 10% penalty cap. Please confirm if this works on your side."
+  Terms: $1.5M/yr, fixed, 2.0% escalation, 5 yrs, 96.0% availability, 10% penalty cap, scope: repairs+rotables, lease engine: no
+
+[Round 2] SALES → PRICING ANALYST: "Evaluate the customer's counter: profit and margin."
+  ANALYST: "The customer's counter ($1.5M/yr fixed, 2.0% escalation, 5 years, 96.0% availability, 10% penalty cap, repairs + rotables, no engines, no lease engine) loses money: expected profit is -$0.9M with a margin of -13.4%. It breaks company rule R2, which requires at least a 10% expected margin. The fee is far too low for this scope and duration. Most of the gap comes from the low $1.5M fee, which cannot cover costs even with the fixed pricing and only 5 years of term. This counter is not workable as written; a fee increase or a different scope would be needed to reach the 10% minimum."
+
+[Round 2] SALES → PRICING ANALYST: "What is the minimum annual fee (fixed, 5 years, repairs+rotables, 2% escalation, 96% availability, 10% cap) that still gives at least 10% expected margin? Also show margin at $2.5M and $3.5M."
+  ANALYST: "For fixed pricing, 5 years, 2.0% escalation, 96.0% availability, 10% penalty cap, and repairs + rotables (no engines, no lease engine), the results are: $2.5M/yr gives $3.09M profit and a 27.6% margin; $3.5M/yr gives $7.08M and 45.2%. The minimum fee that still clears the 10% margin rule is about $2.0M/yr: at $2.0M the margin is 12.2% ($1.09M profit), and at $1.9M it would be closer to 10%, so I did not test that point directly. Rule R2 is not broken at $2.0M, and the margin rises steeply with fee because costs are largely fixed. Note that $2.0M is the lowest value I verified above 10%, and I did not run the $1.9M point, so the exact threshold lies slightly below $2.0M and should be confirmed before quoting."
+
+[Round 2] SALES → OFFER
+  "We appreciate the move toward a shorter term. At $1.5M the scope and term can't cover our costs, so we can't accept that as written. We can offer a 5-year fixed-fee LTSA covering repairs and rotables at $2.5M year 1, 2% escalation, 96% availability, and a 10% penalty cap. This is the best we can do on fee while keeping the structure you asked for."
+  Terms: $2.5M/yr, fixed, 2.0% escalation, 5 yrs, 96.0% availability, 10% penalty cap, scope: repairs+rotables, lease engine: no
+
+[Round 2] CUSTOMER → COUNTER
+  "$2.5M is still too high for us to justify against our alternative. We can meet you at $2.0M year 1 on the same structure: 5-year fixed fee, 2% escalation, repairs plus rotables, 96% availability, 10% penalty cap. That gives you a firm 5-year commitment and a faster path to signature."
+  Terms: $2.0M/yr, fixed, 2.0% escalation, 5 yrs, 96.0% availability, 10% penalty cap, scope: repairs+rotables, lease engine: no
+
+[Round 3] SALES → PRICING ANALYST: "Verify profit and margin for this exact counter-offer, and also at $1.9M for reference."
+  ANALYST: "At $2.0M/yr (fixed, 2.0% escalation, 5 yrs, 96.0% availability, 10% penalty cap, repairs + rotables, no engines, no lease engine), expected profit is $1.09M with a 12.2% margin, and no company rules are broken. At $1.9M, the same terms give $0.69M profit and an 8.2% margin, which breaks rule R2 (10% minimum). So $2.0M/yr is the lowest fee I verified that meets the margin rule, and the threshold sits between $1.9M and $2.0M. Each $0.1M of fee moves the margin by roughly 4 points in this range, so $2.0M leaves little room for negotiation."
+
+[Round 3] SALES → PRICING ANALYST: "Verify profit and margin at $1.9M/yr with the same terms."
+  ANALYST: "Confirmed: at $1.9M/yr (fixed, 2.0% escalation, 5 yrs, 96.0% availability, 10% penalty cap, repairs + rotables, no engines, no lease engine), expected profit is $0.69M with an 8.2% margin. This breaks company rule R2, which requires at least 10%. $2.0M/yr (12.2% margin, $1.09M profit) is therefore the lowest fee on these terms that meets the rule."
+
+[Round 3] SALES → ACCEPT
+  "We can accept your counter: $2.0M year-1 fixed fee, 2% escalation, 5 years, 96% availability, 10% penalty cap, repairs and rotables in scope, no lease engine. We look forward to signing and supporting your peaking operations."
+
+======================================================================
+DEAL after 3 round(s): $2.0M/yr, fixed, 2.0% escalation, 5 yrs, 96.0% availability, 10% penalty cap, scope: repairs+rotables, lease engine: no
+  Provider score: $1.09M profit, margin 12.2%
+  Customer score: $0.91M savings vs walk-away, within budget: True
+  Risk rules broken: none
+
+Log saved: D:\gt-servicedeal\logs\B_peaking_s26_20261129_131137.jsonl  (42 events)

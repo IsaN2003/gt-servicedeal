@@ -401,6 +401,24 @@ random seeds) so results can be compared fairly.
 only, since Sonnet costs about 20× more per call. Day 2–3 test runs cost about
 $0.03–0.05 per Haiku negotiation.
 
+**Exploratory follow-up, added on Day 5 (after seeing results):**
+
+| Setup | Analyst | Sales calculator | Risk reviewer | Customer calculator | Model | Question |
+|---|---|---|---|---|---|---|
+| F (exploratory) | Yes | — | Yes | Yes | Claude Haiku 5.5 | Does advice to reshape the deal reduce "structure lock-in"? |
+
+F is A plus one paragraph in sales' brief: when stuck on the fee, try a different
+structure (scope, length, availability, penalty cap, lease engine, pricing model or
+escalation), ask the analyst to compare quite different structures, and make at least
+one clearly different offer before walking away. It names no specific terms or numbers.
+
+Why it was added: early setup A runs showed **structure lock-in**. Whichever side set the
+deal's structure first fixed the frame, and both sides then haggled only on price within
+it, even when that frame had almost no room for a deal (e.g. mid-merit: full scope over
+5 years, while the best deals are engines only over 15 years). Because F was designed
+after seeing results, it is reported as exploratory, not as part of the original plan.
+Runs: 10 per persona, on seeds 1–10, the same customers as A's seeds 1–10 (paired comparison).
+
 ## 10. Event logging
 
 Every action is saved as one labelled event in `logs/<setup>_<persona>_<time>.jsonl`

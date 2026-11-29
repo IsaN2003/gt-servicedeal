@@ -5,6 +5,7 @@ Usage:  python src/run_experiment.py pilot               (9 runs: a quick end-to
         python src/run_experiment.py full --setups A B   (only some setups)
         python src/run_experiment.py full --workers 6 --max-cost 10
         python src/run_experiment.py full --dry-run      (just show what would run)
+        python src/run_experiment.py full --setups F     (the exploratory coaching setup)
 
 - Resumable: a run whose log already exists in logs/ is skipped, so if the batch stops
   (crash, Ctrl+C, spend limit), just run the same command again.
@@ -32,7 +33,9 @@ PLANS = {
               ("D", ["midmerit"], [1]), ("E", ["midmerit"], [1])],
     "full": [("A", PERSONAS, range(1, 31)), ("B", PERSONAS, range(1, 31)), ("C", PERSONAS, range(1, 31)),
              ("C2", PERSONAS, range(1, 11)), ("E", PERSONAS, range(1, 11)),
-             ("D", ["midmerit"], range(1, 6))],
+             ("D", ["midmerit"], range(1, 6)),
+             # exploratory follow-up (Day 5): same customers as A's seeds 1-10, for a paired comparison
+             ("F", PERSONAS, range(1, 11))],
 }
 
 

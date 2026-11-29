@@ -36,7 +36,8 @@ def run_negotiation(persona_key: str, setup: str = "A", seed=None) -> dict:
     analyst = make_pricing_analyst(persona, model) if cfg["pricing_analyst"] else None
     reviewer = make_risk_reviewer(persona, model) if cfg["risk_reviewer"] else None
     customer = make_customer(persona, cfg["customer_calculator"], model)
-    sales = make_sales(persona, analyst, cfg["sales_calculator"], reviewer is not None, model)
+    sales = make_sales(persona, analyst, cfg["sales_calculator"], reviewer is not None, model,
+                       coaching=cfg.get("sales_coaching", False))
     print(f"Setup {setup}: {cfg['description']} ({model})")
     if seed is not None:
         print(f"Scenario seed {seed}: {persona['hours_per_year']:,} h/yr, ${persona['downtime_cost_per_hour']:,.0f}/h downtime, budget x{persona['budget_multiplier']}")

@@ -23,9 +23,10 @@ ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results" / "results.csv"
 CHART_DIR = ROOT / "results" / "charts"
 
-SETUP_ORDER = ["A", "B", "C", "C2", "D", "E"]
+SETUP_ORDER = ["A", "B", "C", "C2", "D", "E", "F"]
 SETUP_NAMES = {"A": "A full team", "B": "B no reviewer", "C": "C no cost info",
-               "C2": "C2 sales calc", "D": "D Sonnet", "E": "E cust. no calc"}
+               "C2": "C2 sales calc", "D": "D Sonnet", "E": "E cust. no calc",
+               "F": "F coached sales"}
 PERSONA_ORDER = ["industrial", "datacentre", "midmerit", "peaking"]     # most room to negotiate first
 PERSONA_NAMES = {"industrial": "Industrial", "datacentre": "Data centre",
                  "midmerit": "Mid-merit utility", "peaking": "Peaking utility"}

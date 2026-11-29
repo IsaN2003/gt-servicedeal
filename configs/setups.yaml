@@ -5,6 +5,7 @@
 #   sales_calculator:    sales has the profit calculator itself (only used when there is no analyst)
 #   risk_reviewer:       every sales offer is checked against the company rules before the customer sees it
 #   customer_calculator: the customer can check its savings vs its alternative
+#   sales_coaching:      (setup F only) sales' brief adds advice to reshape the deal, not only the fee
 
 setups:
   A:
@@ -54,3 +55,12 @@ setups:
     sales_calculator: false
     risk_reviewer: true
     customer_calculator: false
+
+  F:
+    description: "Exploratory (added Day 5): full team, sales coached to reshape the deal instead of only the fee"
+    model: claude-haiku-5-5
+    pricing_analyst: true
+    sales_calculator: false
+    risk_reviewer: true
+    customer_calculator: true
+    sales_coaching: true

@@ -1,0 +1,28 @@
+Setup B: No risk reviewer (claude-haiku-5-5)
+Scenario seed 24: 1,096 h/yr, $21,200/h downtime, budget x1.307
+
+[Round 1] SALES → PRICING ANALYST: "Please evaluate this opening offer: profit, margin, and expected value. Peaking utility, 1,096 hours/yr, 120 starts/yr, 105 MW aeroderivative."
+  ANALYST: "The opening offer is compliant with all company rules. Terms: $8.0M/yr year-1 fee, hybrid pricing (50% fixed, 50% scaled to actual hours), 3.0% escalation, 7 years, 96.0% availability, 15% penalty cap, full scope (repairs, engines, rotables), no lease engine. Result: expected profit of $26.22M over the contract (in today's money), a margin of 53.7%, well above the 10% minimum. Note the tool does not return a probability-weighted "expected value" beyond this expected profit figure, so the $26.22M is the figure to use. Because the margin is high, there is room on price or terms if the sales team wants to be more competitive, but I have not been asked to negotiate and have no information on the customer's budget or priorities."
+
+[Round 1] SALES → OFFER
+  "We propose a 7-year agreement covering repairs, engines and rotables, with a $8.0M year-1 fee on a hybrid pricing model (half fixed, half tied to actual running hours). Escalation is 3% per year, availability guarantee 96%, and penalties capped at 15% of the annual fee. This structure reflects your peaking profile and keeps your costs predictable."
+  Terms: $8.0M/yr, hybrid, 3.0% escalation, 7 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Thanks for the proposal. $8.0M is well above what this scope is worth to us, and we need the fee within our approved budget. Our counter: $2.5M year-1 fee, hybrid pricing, 2% escalation, 5 years, 96.5% availability, 20% penalty cap, with repairs, engines and rotables included and a lease engine during overhauls. Please come back with your best position on this structure."
+  Terms: $2.5M/yr, hybrid, 2.0% escalation, 5 yrs, 96.5% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] SALES → PRICING ANALYST: "Evaluate the customer's counter: profit and margin. Also tell me the margin at the lowest fee that still yields at least 10% margin for this structure, and check rule compliance."
+  ANALYST: "The customer's counter ($2.5M/yr, hybrid, 2.0% escalation, 5 yrs, 96.5% availability, 20% penalty cap, full scope with lease engine) is not viable: it yields a loss of -$4.93M, a margin of -44.0%, and breaks rule R2 (minimum 10% margin). Margin improves with fee, but the lowest fee I tested that clears 10% is about $4.6M/yr (16.9% margin, $3.49M profit); at $4.5M/yr the margin is 15.3%, so the threshold sits roughly between $4.0M and $4.5M once you move down further. Precisely, $4.0M gives 6.1% (breaks R2), and $4.5M is compliant at 15.3%, so the minimum compliant fee is between $4.0M and $4.5M; I did not test every $0.1M step in that range, so treat the exact cutoff as approximate. All of these counter-structures use the same 5-year, 2.0% escalation, 96.5% availability, 20% cap, and lease-engine terms, and the lease engine and the 96.5% availability both add cost. The biggest margin levers are the fee and the length/escalation, not the penalty cap. I have no information on the customer's budget, so I am not recommending a counter-price."
+
+[Round 2] SALES → OFFER
+  "We appreciate the counter, but $2.5M does not cover the cost of supporting a full-scope engine and lease package. We can move meaningfully from our opening: a $6.5M year-1 fee on the same hybrid structure, with 3% escalation, 7 years, 96% availability, a 15% penalty cap, and full scope without the lease engine. That keeps the price tied to your actual running hours while giving you a predictable budget."
+  Terms: $6.5M/yr, hybrid, 3.0% escalation, 7 yrs, 96.0% availability, 15% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 2] CUSTOMER → WALK_AWAY
+  "Thank you, but a $6.5M fee is still far outside what we can approve, and on these terms the deal is clearly worse than our alternative. We are not able to proceed on this basis, so we will end the negotiation here."
+
+======================================================================
+NO DEAL after 2 round(s).
+
+Log saved: D:\gt-servicedeal\logs\B_peaking_s24_20261129_131114.jsonl  (30 events)

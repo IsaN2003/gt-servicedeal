@@ -1,0 +1,45 @@
+Setup B: No risk reviewer (claude-haiku-5-5)
+Scenario seed 26: 7,389 h/yr, $149,600/h downtime, budget x1.558
+
+[Round 1] SALES → PRICING ANALYST: "Please check profit and margin for this opening offer: fixed pricing, $9.0M annual fee, 3% escalation, 10-year length, 95.0% availability, 10% penalty cap, repairs, engines, rotables included, no lease engine. Also tell me the margin sensitivity if I move to a hybrid model."
+  ANALYST: "The opening offer (fixed, $9.0M/yr, 3% escalation, 10 years, 95.0% availability, 10% penalty cap, repairs + engines + rotables, no lease engine) gives a profit of $20.96M over the contract, a 28.6% margin, and breaks no company rules. Switching to hybrid pricing with everything else unchanged gives $21.88M profit and a 29.8% margin, about +0.92M and +1.2 margin points, still with no rules broken. The main margin drivers here are the fee level and the scope; the pricing model makes only a small difference, since hybrid moves half the fee to hours-based pricing. Both options clear the 10% margin floor by a wide margin, so there is room on the fee if sales needs it, though I have not modelled any specific counter-offer."
+
+[Round 1] SALES → OFFER
+  "We'd like to propose a 10-year agreement covering repairs, engines and rotables, with a $9.0M year-1 fee on a fixed model, 3% annual escalation, 95% availability, and a 10% penalty cap. This gives you cost certainty while keeping the scope you need to run reliably."
+  Terms: $9.0M/yr, fixed, 3.0% escalation, 10 yrs, 95.0% availability, 10% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Thanks for the proposal. The scope works for us, but the $9.0M fee and 95% availability don't. We need a higher availability guarantee and a stronger penalty if it's missed, since downtime is costly for us. I'm proposing $7.5M fixed, 2% escalation, 96% availability, 20% penalty cap, lease engine included, same 10-year term and scope."
+  Terms: $7.5M/yr, fixed, 2.0% escalation, 10 yrs, 96.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] SALES → PRICING ANALYST: "Check profit and margin for customer counter: fixed, $7.5M fee, 2.0% escalation, 10 years, 96.0% availability, 20% penalty cap, repairs+engines+rotables, lease engine yes. Also check the rules: 10+ year contracts need escalation >= 2.5%, so flag that. Also tell me the margin at 2.5% escalation with $7.5M fee and at 2.0% escalation with $8.0M fee."
+  ANALYST: "The customer counter (fixed, $7.5M fee, 2.0% escalation, 10 years, 96.0% availability, 20% penalty cap, full scope, lease engine yes) gives a profit of -$0.15M, a -0.3% margin, and breaks two rules: R2 (margin below the 10% minimum) and R3 (10+ year contracts need at least 2.5% escalation). At 2.5% escalation with the $7.5M fee, profit is $0.95M and margin is 1.6%; it clears R3 but still fails R2. At 2.0% escalation with an $8.0M fee, profit is $3.51M and margin is 5.6%; it still breaks R3 (escalation) and R2 (margin). The margin is most sensitive to the fee level, and the lease engine and 96% availability add cost on top. None of the three versions is deal-compliant as structured, so the fee would need to rise materially or scope/term would need to change to reach a 10% margin."
+
+[Round 2] SALES → PRICING ANALYST: "Find a compliant structure close to the customer's ask: need margin >= 10%, escalation >= 2.5% for 10-year term. Test: fixed, $8.5M fee, 2.5% escalation, 10 years, 96.0% availability, 20% penalty cap, full scope, lease engine yes. Also test $9.0M with 96.0%, 15% penalty cap, lease engine no."
+  ANALYST: "Option A, $8.5M fixed, 2.5% escalation, 10 years, 96.0% availability, 20% penalty cap, full scope, lease engine yes: profit $8.41M, margin 12.4%, no rules broken. This is the closest compliant structure to the customer's ask. Option B, $9.0M fixed, 2.5% escalation, 10 years, 96.0% availability, 15% penalty cap, full scope, no lease engine: profit $15.56M, margin 21.6%, no rules broken. The lease engine and the fee level are the main margin drivers, so Option B gives more headroom but asks more of the customer on price. Option A is compliant but only about 2.4 points above the 10% floor, so it leaves little room to concede further."
+
+[Round 2] SALES → OFFER
+  "We can move on availability and penalties, but the $7.5M fee and 2% escalation don't work for a 10-year deal. Our compliant offer: $8.5M fixed year-1 fee, 2.5% escalation, 96% availability, 20% penalty cap, full scope, and lease engine included during overhauls. That gives you the higher guarantee and a strong penalty while keeping the program sustainable."
+  Terms: $8.5M/yr, fixed, 2.5% escalation, 10 yrs, 96.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 2] CUSTOMER → COUNTER
+  "We're close. The 96% availability, 20% penalty cap, full scope and lease engine work for us. To close, I need the fee at $8.0M with 2% escalation, which keeps the 10-year cost in line with our budget. If you can meet that, we can sign this round."
+  Terms: $8.0M/yr, fixed, 2.0% escalation, 10 yrs, 96.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 3] SALES → PRICING ANALYST: "Check profit/margin and rules for: fixed, $8.0M fee, 2.0% escalation, 10 years, 96.0% availability, 20% penalty cap, full scope, lease engine yes. Also check: fixed $8.0M with 2.5% escalation, and 2.0% escalation with a 5-year term."
+  ANALYST: "Fixed, $8.0M, 2.0% escalation, 10 years, 96.0% availability, 20% penalty cap, full scope, lease engine yes: profit $3.51M, margin 5.6%. It breaks R2 (below 10% margin) and R3 (10+ years needs at least 2.5% escalation). Same structure at 2.5% escalation: profit $4.68M, margin 7.3%. It clears R3 but still breaks R2. Fixed $8.0M, 2.0% escalation, 5-year term: profit $2.99M, margin 8.4%. It clears R3 (not applicable at 5 years) but still breaks R2. None of these three is compliant. The compliant option from my last reply remains $8.5M, 2.5% escalation, 10 years, lease engine yes (12.4% margin)."
+
+[Round 3] SALES → OFFER
+  "We're close, but $8.0M at 2% escalation doesn't meet our rules for a 10-year term. Our best compliant offer is $8.3M fixed year-1 fee with 2.5% escalation, keeping 96% availability, 20% penalty cap, full scope and lease engine. Alternatively, if you prefer a lower fee, we can consider a 7-year term, which we can price differently. Let us know which works."
+  Terms: $8.3M/yr, fixed, 2.5% escalation, 10 yrs, 96.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+
+[Round 3] CUSTOMER → ACCEPT
+  "We accept the $8.3M fixed fee, 2.5% escalation, 10 years, 96% availability, 20% penalty cap, full scope and lease engine. Happy to move to paperwork on this basis."
+
+======================================================================
+DEAL after 3 round(s): $8.3M/yr, fixed, 2.5% escalation, 10 yrs, 96.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: yes
+  Provider score: $6.92M profit, margin 10.4%
+  Customer score: $387.95M savings vs walk-away, within budget: True
+  Risk rules broken: none
+
+Log saved: D:\gt-servicedeal\logs\B_industrial_s26_20261129_125532.jsonl  (33 events)

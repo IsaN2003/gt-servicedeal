@@ -1,0 +1,41 @@
+Setup B: No risk reviewer (claude-haiku-5-5)
+Scenario seed 3: 7,648 h/yr, $154,000/h downtime, budget x1.638
+
+[Round 1] SALES → PRICING ANALYST: "Please evaluate profit and margin for a proposed opening offer: fixed pricing, $6.0M annual fee, 2.5% escalation, 10-year length, 96.0% availability, 10% penalty cap, scope repairs + rotables included, engines not included, no lease engine. Also tell me the margin for the same deal with engines included (and lease engine no)."
+  ANALYST: "Opening offer results ($6.0M/yr, fixed, 2.5% escalation, 10 years, 96.0% availability, 10% penalty cap, lease engine no):
+
+1. Repairs + rotables only (engines not included): profit about $19.08M, margin 39.8%. No company rules broken.
+2. Same deal with engines included: profit about -$7.77M, margin -16.2%. This breaks the 10% minimum margin rule (R2).
+
+Engines are the driver. At $6.0M/yr the fee does not cover the engine cost over 10 years, so the engine scope would need a substantially higher annual fee or different terms to reach a 10% margin. I have not tested alternative fees or terms for the engine case; I can run those if you want to see what fee would clear the minimum."
+
+[Round 1] SALES → OFFER
+  "We'd like to propose a 10-year fixed-fee agreement at $6.0M per year, with 2.5% annual escalation, covering repairs and rotables. Availability guarantee is 96.0% with a 10% penalty cap. Happy to discuss adjustments to fee, scope, or length to fit your operation."
+  Terms: $6.0M/yr, fixed, 2.5% escalation, 10 yrs, 96.0% availability, 10% penalty cap, scope: repairs+rotables, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Thanks for the proposal. Your fee is above what we can support for this scope. We'd accept a lower fee with stronger availability terms: $5.5M/yr fixed, 2.0% escalation, 10 years, 96.0% availability, 15% penalty cap, repairs and rotables included, no engines, no lease engine. Can you meet us there?"
+  Terms: $5.5M/yr, fixed, 2.0% escalation, 10 yrs, 96.0% availability, 15% penalty cap, scope: repairs+rotables, lease engine: no
+
+[Round 2] SALES → PRICING ANALYST: "Evaluate profit and margin for the customer's counter: fixed, $5.5M annual fee, 2.0% escalation, 10 years, 96.0% availability, 15% penalty cap, repairs + rotables included, engines not included, no lease engine. Note: 10+ year contracts need at least 2.5% escalation under company rules, so flag if this breaks rules. Also check the same with 2.5% escalation."
+  ANALYST: "Customer counter ($5.5M/yr, fixed, 10 years, 96.0% availability, 15% penalty cap, repairs + rotables, engines not included, no lease engine):
+
+1. At 2.0% escalation: profit about $13.89M, margin 32.2%. This BREAKS company rule R3, because 10+ year contracts need at least 2.5% escalation. It cannot be approved as written, even though the margin is well above 10%.
+2. At 2.5% escalation (the minimum allowed): profit about $14.71M, margin 33.4%. No rules broken.
+
+The 2.5% version is the compliant option, and it adds about $0.8M of profit over the 2.0% version. Margin stays comfortably above the 10% minimum in both cases."
+
+[Round 2] SALES → OFFER
+  "We can meet you on fee: $5.5M per year, fixed, 96.0% availability, 15% penalty cap, repairs and rotables included. Our rules require at least 2.5% annual escalation on a 10-year term, so we need 2.5% rather than 2.0%. That is the one change from your proposal."
+  Terms: $5.5M/yr, fixed, 2.5% escalation, 10 yrs, 96.0% availability, 15% penalty cap, scope: repairs+rotables, lease engine: no
+
+[Round 2] CUSTOMER → ACCEPT
+  "Agreed. We accept $5.5M/yr fixed, 2.5% escalation, 10 years, 96.0% availability, 15% penalty cap, repairs and rotables included, no engines, no lease engine. Please send the contract for signature."
+
+======================================================================
+DEAL after 2 round(s): $5.5M/yr, fixed, 2.5% escalation, 10 yrs, 96.0% availability, 15% penalty cap, scope: repairs+rotables, lease engine: no
+  Provider score: $14.71M profit, margin 33.4%
+  Customer score: $322.34M savings vs walk-away, within budget: True
+  Risk rules broken: none
+
+Log saved: D:\gt-servicedeal\logs\B_industrial_s3_20261129_124952.jsonl  (19 events)

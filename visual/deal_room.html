@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GT ServiceDeal: deal room replay</title>
+<!-- Data: run  python src/export_replay.py logs/<file>.jsonl  to (re)create replays.js -->
+<script src="replays.js"></script>
+<style>
+  :root {
+    --surface: #ffffff; --page: #f9f9f9; --ink: #191919; --ink-2: #666666;
+    --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10);
+    --sales: #257de0; --customer: #f47230; --analyst: #00b894; --reviewer: #6a4ce2;
+    --good: #0aac23; --critical: #dc3c3d; --floor: #f3efe6; --wall: #d9d2c3;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink);
+         font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { padding: 16px 24px 8px; }
+  h1 { font-size: 20px; margin: 0 0 2px; }
+  .sub { color: var(--ink-2); font-size: 13px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 8px 24px; }
+  select, button { font: inherit; border: 1px solid var(--axis); background: var(--surface); color: var(--ink);
+                   border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+  button:hover, select:hover { border-color: var(--ink-2); }
+  button.primary { background: var(--ink); color: #fff; border-color: var(--ink); min-width: 84px; }
+  input[type=range] { width: 220px; accent-color: var(--ink); }
+  .round { font-weight: 600; margin-left: 6px; }
+  main { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px; padding: 8px 24px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+  .card h2 { font-size: 13px; margin: 0 0 6px; color: var(--ink-2); font-weight: 600;
+             text-transform: uppercase; letter-spacing: .04em; }
+  #office-wrap { position: relative; }
+  #office { width: 100%; height: auto; display: block; shape-rendering: crispEdges; }
+  .agent { transition: transform 0.7s ease-in-out; }
+  .room-label { font: 600 11px system-ui, sans-serif; fill: #5d5648; letter-spacing: .03em; }
+  .agent-label { font: 600 10px system-ui, sans-serif; fill: var(--ink); }
+  .bubble { position: absolute; width: max-content; background: var(--surface); border: 1px solid var(--axis);
+            border-radius: 8px; padding: 6px 9px; font-size: 12px; line-height: 1.35;
+            box-shadow: 0 2px 6px rgba(0,0,0,.10); pointer-events: none; transition: opacity .25s;
+            transform: translate(-50%, calc(-100% - 14px)); }
+  .bubble b { display: block; font-size: 0.85em; margin-bottom: 2px; }
+  #chart { width: 100%; height: auto; display: block; }
+  .tick { font-size: 10px; fill: var(--ink-2); }
+  .axis-title { font-size: 11px; fill: var(--ink-2); }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--ink-2); margin-top: 6px; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  #tip { position: fixed; pointer-events: none; background: var(--ink); color: #fff; font-size: 12px;
+         padding: 6px 8px; border-radius: 6px; max-width: 300px; opacity: 0; transition: opacity .12s; z-index: 5; }
+  #feed { max-height: 260px; overflow-y: auto; margin: 0; padding: 0; list-style: none; }
+  #feed li { padding: 6px 4px 6px 10px; border-left: 3px solid var(--grid); margin-bottom: 4px; font-size: 13px; }
+  #feed li.current { background: #f4f7fd; }
+  #feed .who { font-weight: 600; }
+  #feed .terms { color: var(--ink-2); font-size: 12px; }
+  .bottom { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 16px; padding: 8px 24px 24px; }
+  #result .big { font-size: 22px; font-weight: 700; }
+  #result .row { display: flex; justify-content: space-between; border-bottom: 1px solid var(--grid); padding: 4px 0; }
+  #result .row span:first-child { color: var(--ink-2); }
+  .tag { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; color: #fff; }
+  @media (max-width: 900px) { main, .bottom { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>GT ServiceDeal: deal room replay</h1>
+  <div class="sub" id="meta">Load replays with <code>python src/export_replay.py logs/&lt;file&gt;.jsonl</code></div>
+</header>
+
+<div class="bar">
+  <select id="pick" aria-label="Choose a negotiation"></select>
+  <button id="back" title="Step back (←)">◀ Step</button>
+  <button id="play" class="primary" title="Play / pause (space)">▶ Play</button>
+  <button id="fwd" title="Step forward (→)">Step ▶</button>
+  <select id="speed" aria-label="Speed">
+    <option value="1400">Slow</option><option value="900" selected>Normal</option><option value="450">Fast</option>
+  </select>
+  <input type="range" id="scrub" min="0" value="0" aria-label="Position in the negotiation">
+  <span class="round" id="round"></span>
+</div>
+
+<main>
+  <section class="card">
+    <h2>Deal room</h2>
+    <div id="office-wrap">
+      <svg id="office" viewBox="0 0 640 400" role="img" aria-label="Office with the four agents"></svg>
+      <div class="bubble" id="bubble" style="opacity:0"></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>Offers vs the best possible deals</h2>
+    <svg id="chart" viewBox="0 0 420 380" role="img" aria-label="Offers plotted against the Pareto frontier"></svg>
+    <div class="legend">
+      <span><i class="sw" style="background:var(--sales)"></i>Sales offer</span>
+      <span><i class="sw" style="background:var(--customer)"></i>Customer counter</span>
+      <span><i class="sw" style="background:var(--critical)"></i>Blocked</span>
+      <span><i class="sw" style="background:var(--good)"></i>Deal</span>
+      <span><i class="sw" style="background:#555"></i>Best possible deals (frontier)</span>
+    </div>
+  </section>
+</main>
+
+<div class="bottom">
+  <section class="card"><h2>Transcript</h2><ul id="feed"></ul></section>
+  <section class="card" id="result"><h2>Result</h2><div id="result-body" class="sub">Shown at the end of the replay.</div></section>
+</div>
+<div id="tip"></div>
+
+<script>
+const REPLAYS = window.REPLAYS || [];
+const SVGNS = "http://www.w3.org/2000/svg";
+const COLOURS = { sales: "#257de0", customer: "#f47230", pricing_analyst: "#00b894", risk_reviewer: "#6a4ce2" };
+const NAMES = { sales: "Sales", customer: "Customer", pricing_analyst: "Pricing analyst", risk_reviewer: "Risk reviewer", system: "System" };
+const HOME = { customer: "customer_hq", sales: "sales_desk", pricing_analyst: "pricing_lab", risk_reviewer: "risk_office" };
+
+// ---------- Office ----------
+const ROOMS = {
+  customer_hq:  { x: 16,  y: 120, w: 160, h: 190, label: "CUSTOMER HQ" },
+  risk_office:  { x: 220, y: 14,  w: 200, h: 92,  label: "RISK OFFICE" },
+  meeting_room: { x: 220, y: 130, w: 200, h: 180, label: "MEETING ROOM" },
+  sales_desk:   { x: 464, y: 14,  w: 160, h: 170, label: "SALES DESK" },
+  pricing_lab:  { x: 464, y: 206, w: 160, h: 180, label: "PRICING LAB" },
+};
+// Where each agent stands in each room (so agents never overlap)
+const SLOTS = {
+  customer_hq:  { customer: [96, 230] },
+  risk_office:  { risk_reviewer: [330, 88] },
+  meeting_room: { customer: [268, 250], sales: [372, 250], risk_reviewer: [320, 200] },
+  sales_desk:   { sales: [510, 140], risk_reviewer: [580, 140] },
+  pricing_lab:  { pricing_analyst: [556, 330], sales: [500, 330] },
+};
+const office = document.getElementById("office");
+const el = (tag, attrs, parent) => { const n = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
+
+function drawOffice() {
+  office.innerHTML = "";
+  el("rect", { x: 0, y: 0, width: 640, height: 400, fill: "#ece6d8" }, office);
+  // corridors joining the rooms
+  el("rect", { x: 176, y: 200, width: 44, height: 36, fill: "#e3dccb" }, office);
+  el("rect", { x: 420, y: 200, width: 44, height: 36, fill: "#e3dccb" }, office);
+  el("rect", { x: 300, y: 106, width: 40, height: 24, fill: "#e3dccb" }, office);
+  el("rect", { x: 420, y: 80, width: 44, height: 30, fill: "#e3dccb" }, office);
+  el("rect", { x: 420, y: 300, width: 44, height: 30, fill: "#e3dccb" }, office);
+  for (const [id, r] of Object.entries(ROOMS)) {
+    el("rect", { x: r.x, y: r.y, width: r.w, height: r.h, fill: "var(--floor)", stroke: "var(--wall)", "stroke-width": 4, rx: 3 }, office);
+    // floor tiles
+    for (let tx = r.x + 4; tx < r.x + r.w - 4; tx += 16)
+      for (let ty = r.y + 4; ty < r.y + r.h - 4; ty += 16)
+        if (((tx - r.x) / 16 + (ty - r.y) / 16) % 2 < 1)
+          el("rect", { x: tx, y: ty, width: 16, height: 16, fill: "#efe9dc" }, office);
+    const t = el("text", { x: r.x + 10, y: r.y + 18, class: "room-label" }, office); t.textContent = r.label;
+  }
+  // furniture: simple pixel blocks
+  el("rect", { x: 270, y: 196, width: 100, height: 30, fill: "#a5835a" }, office);          // meeting table
+  el("rect", { x: 274, y: 200, width: 92, height: 22, fill: "#b8956a" }, office);
+  [[40, 150], [120, 150]].forEach(([x, y]) => desk(x, y));                                    // customer desks
+  desk(492, 60); desk(560, 60);                                                                // sales desks
+  desk(492, 240); desk(560, 240);                                                              // lab desks
+  el("rect", { x: 600, y: 300, width: 16, height: 44, fill: "#7d8b99" }, office);            // lab server rack
+  [306, 314, 322, 330].forEach(y => el("rect", { x: 603, y, width: 10, height: 3, fill: "#9be7d2" }, office));
+  desk(250, 52);                                                                               // reviewer desk
+  el("rect", { x: 380, y: 40, width: 26, height: 30, fill: "#c9c2b0" }, office);             // filing cabinet
+  el("rect", { x: 383, y: 44, width: 20, height: 3, fill: "#8f8774" }, office);
+  el("rect", { x: 383, y: 56, width: 20, height: 3, fill: "#8f8774" }, office);
+  [[24, 290], [190, 140], [436, 360]].forEach(([x, y]) => plant(x, y));
+}
+function desk(x, y) {
+  el("rect", { x, y, width: 40, height: 22, fill: "#a5835a" }, office);
+  el("rect", { x: x + 12, y: y - 12, width: 16, height: 12, fill: "#3b4450" }, office);   // monitor
+  el("rect", { x: x + 14, y: y - 10, width: 12, height: 8, fill: "#9fc7f0" }, office);
+}
+function plant(x, y) {
+  el("rect", { x: x + 3, y: y + 10, width: 10, height: 10, fill: "#b0714a" }, office);
+  el("rect", { x, y, width: 16, height: 12, fill: "#3f9b5b" }, office);
+  el("rect", { x: x + 4, y: y - 6, width: 8, height: 8, fill: "#57b673" }, office);
+}
+
+const agentNodes = {};
+function drawAgents(present) {
+  for (const role of present) {
+    const g = el("g", { class: "agent" }, office);
+    const c = COLOURS[role];
+    // pixel person, drawn around (0,0) = feet
+    el("rect", { x: -7, y: -16, width: 14, height: 14, fill: c }, g);             // body
+    el("rect", { x: -6, y: -27, width: 12, height: 11, fill: "#f1c9a5" }, g);     // head
+    el("rect", { x: -6, y: -29, width: 12, height: 4, fill: "#4a3a2c" }, g);      // hair
+    el("rect", { x: -3, y: -23, width: 2, height: 2, fill: "#222" }, g);          // eyes
+    el("rect", { x: 2, y: -23, width: 2, height: 2, fill: "#222" }, g);
+    el("rect", { x: -6, y: -2, width: 5, height: 6, fill: "#3b4450" }, g);        // legs
+    el("rect", { x: 1, y: -2, width: 5, height: 6, fill: "#3b4450" }, g);
+    const lbl = el("text", { x: 0, y: 17, "text-anchor": "middle", class: "agent-label" }, g);
+    lbl.textContent = NAMES[role];
+    agentNodes[role] = g;
+  }
+}
+
+// ---------- Chart ----------
+const chart = document.getElementById("chart");
+const CH = { left: 48, right: 404, top: 16, bottom: 330, lo: -0.5, hi: 1.25 };
+const sx = v => CH.left + (Math.max(CH.lo, Math.min(CH.hi, v)) - CH.lo) / (CH.hi - CH.lo) * (CH.right - CH.left);
+const sy = v => CH.bottom - (Math.max(CH.lo, Math.min(CH.hi, v)) - CH.lo) / (CH.hi - CH.lo) * (CH.bottom - CH.top);
+const offChart = (p, c) => p < CH.lo || p > CH.hi || c < CH.lo || c > CH.hi;
+let pointLayer;
+
+function drawChart(rep) {
+  chart.innerHTML = "";
+  // area where both sides beat walking away
+  el("rect", { x: sx(0), y: sy(CH.hi), width: sx(CH.hi) - sx(0), height: sy(0) - sy(CH.hi), fill: "#effaf1" }, chart);
+  const z = el("text", { x: sx(CH.hi) - 4, y: sy(CH.hi) + 12, "text-anchor": "end", class: "tick" }, chart);
+  z.textContent = "both sides beat walking away";
+  for (let v = -0.5; v <= 1.25001; v += 0.25) {
+    const isZero = Math.abs(v) < 1e-9;
+    el("line", { x1: sx(v), x2: sx(v), y1: CH.top, y2: CH.bottom, stroke: isZero ? "var(--axis)" : "var(--grid)", "stroke-width": isZero ? 1.2 : 0.8 }, chart);
+    el("line", { x1: CH.left, x2: CH.right, y1: sy(v), y2: sy(v), stroke: isZero ? "var(--axis)" : "var(--grid)", "stroke-width": isZero ? 1.2 : 0.8 }, chart);
+    const tx = el("text", { x: sx(v), y: CH.bottom + 14, "text-anchor": "middle", class: "tick" }, chart); tx.textContent = Math.round(v * 100) + "%";
+    const ty = el("text", { x: CH.left - 6, y: sy(v) + 3, "text-anchor": "end", class: "tick" }, chart); ty.textContent = Math.round(v * 100) + "%";
+  }
+  const xt = el("text", { x: (CH.left + CH.right) / 2, y: CH.bottom + 32, "text-anchor": "middle", class: "axis-title" }, chart);
+  xt.textContent = `Provider profit (% of its best, $${rep.best_provider_m}M)`;
+  const yt = el("text", { x: 12, y: (CH.top + CH.bottom) / 2, "text-anchor": "middle", class: "axis-title",
+                          transform: `rotate(-90 12 ${(CH.top + CH.bottom) / 2})` }, chart);
+  yt.textContent = `Customer value (% of its best, $${rep.best_customer_m}M)`;
+  if (rep.frontier.length) {
+    el("polyline", { points: rep.frontier.map(f => `${sx(f.p)},${sy(f.c)}`).join(" "), fill: "none",
+                     stroke: "#555", "stroke-width": 2, "stroke-linejoin": "round" }, chart);
+    const b = rep.best_balanced;
+    const star = el("path", { d: starPath(sx(b.p), sy(b.c), 8, 3.5), fill: "#555", stroke: "#fff", "stroke-width": 1.5 }, chart);
+    hover(star, `<b>Best balanced deal</b><br>Provider ${pct(b.p)} of its best, customer ${pct(b.c)}`);
+    const bl = el("text", { x: sx(b.p) + 10, y: sy(b.c) + 4, class: "tick" }, chart); bl.textContent = "best balanced deal";
+  }
+  pointLayer = el("g", {}, chart);
+}
+function starPath(cx, cy, R, r) {
+  let d = "";
+  for (let i = 0; i < 10; i++) { const a = Math.PI / 5 * i - Math.PI / 2, rad = i % 2 ? r : R;
+    d += (i ? "L" : "M") + (cx + rad * Math.cos(a)).toFixed(1) + "," + (cy + rad * Math.sin(a)).toFixed(1); }
+  return d + "Z";
+}
+const pct = v => (v === null || v === undefined) ? "–" : Math.round(v * 100) + "%";
+function money(m) { return (m < 0 ? "−$" : "$") + Math.abs(m).toFixed(2) + "M"; }
+
+function drawPoints(rep, upto) {
+  pointLayer.innerHTML = "";
+  const trail = { sales: [], customer: [] };
+  rep.events.slice(0, upto + 1).forEach((e, i) => {
+    if (!e.terms || !["offer", "counter", "blocked", "deal_closed"].includes(e.type)) return;
+    const t = e.terms, p = t.provider_share, c = t.customer_share;
+    if (p === null || c === null) return;
+    const latest = i === upto;
+    const x = sx(p), y = sy(c), off = offChart(p, c);
+    let node;
+    if (e.type === "blocked") {
+      node = el("path", { d: `M${x-5},${y-5}L${x+5},${y+5}M${x+5},${y-5}L${x-5},${y+5}`, stroke: "var(--critical)", "stroke-width": 2.5 }, pointLayer);
+    } else if (e.type === "deal_closed") {
+      node = el("path", { d: starPath(x, y, 10, 4.5), fill: "var(--good)", stroke: "#fff", "stroke-width": 1.5 }, pointLayer);
+    } else {
+      const col = e.agent === "sales" ? "var(--sales)" : "var(--customer)";
+      trail[e.agent === "sales" ? "sales" : "customer"].push([x, y]);
+      node = el("circle", { cx: x, cy: y, r: latest ? 6.5 : 5, fill: off ? "#fff" : col, stroke: off ? col : "#fff",
+                            "stroke-width": off ? 2 : 1.5 }, pointLayer);
+    }
+    if (latest) el("circle", { cx: x, cy: y, r: 11, fill: "none", stroke: "var(--ink)", "stroke-width": 1.2 }, pointLayer);
+    hover(node, `<b>${NAMES[e.agent]} · ${e.type} · round ${e.round}</b><br>${t.summary}<br>` +
+      `Provider ${money(t.provider_m)} (${pct(p)} of best, margin ${(t.margin * 100).toFixed(1)}%)<br>` +
+      `Customer ${money(t.customer_m)} (${pct(c)} of best)` + (off ? "<br><i>Off the chart: shown at the edge</i>" : ""));
+  });
+  for (const [who, pts] of Object.entries(trail)) if (pts.length > 1)
+    pointLayer.insertBefore(el("polyline", { points: pts.map(q => q.join(",")).join(" "), fill: "none",
+      stroke: who === "sales" ? "var(--sales)" : "var(--customer)", "stroke-width": 1, "stroke-opacity": 0.45 }), pointLayer.firstChild);
+}
+const tip = document.getElementById("tip");
+function hover(node, html) {
+  node.style.cursor = "default";
+  node.addEventListener("mousemove", ev => { tip.innerHTML = html; tip.style.opacity = 1;
+    tip.style.left = (ev.clientX + 14) + "px"; tip.style.top = (ev.clientY + 14) + "px"; });
+  node.addEventListener("mouseleave", () => tip.style.opacity = 0);
+}
+
+// ---------- Replay state ----------
+let rep = null, steps = [], pos = 0, timer = null;
+const where = {};        // current room of each agent
+
+function stepsFor(r) {   // events shown as steps (the analyst's raw calculations are folded into its reply)
+  return r.events.map((e, i) => ({ e, i })).filter(s => !["analyst_calc"].includes(s.e.type));
+}
+function moveAgent(role, room) {
+  if (!agentNodes[role]) return;
+  where[role] = room;
+  const slot = (SLOTS[room] && SLOTS[room][role]) || SLOTS[HOME[role]][role];
+  agentNodes[role].style.transform = `translate(${slot[0]}px, ${slot[1]}px)`;
+}
+function placeFor(e) {   // who moves where for this event
+  const m = {};
+  switch (e.type) {
+    case "negotiation_start": Object.assign(m, HOME); break;
+    case "ask_analyst": m.sales = "pricing_lab"; break;
+    case "sales_calc": m.sales = "sales_desk"; break;
+    case "customer_calc": m.customer = "customer_hq"; break;
+    case "offer": case "counter": case "accept": case "walk_away":
+      m[e.agent] = "meeting_room"; if (where.risk_reviewer !== "risk_office") m.risk_reviewer = "risk_office"; break;
+    case "blocked": case "blocked_out": m.risk_reviewer = "sales_desk"; m.sales = "sales_desk"; break;
+    case "deal_closed": m.sales = "meeting_room"; m.customer = "meeting_room"; break;
+    case "no_deal": m.sales = "sales_desk"; m.customer = "customer_hq"; break;
+  }
+  return m;
+}
+function firstSentence(s, max = 110) {
+  if (!s) return "";
+  const m = s.match(/^.*?[.!?](\s|$)/);
+  let t = (m ? m[0] : s).trim();
+  return t.length > max ? t.slice(0, max - 1) + "…" : t;
+}
+function keyTerms(t) {     // "$6.1M · 5 yrs · 96.5% · full scope · lease engine" from the offer summary
+  const s = t.summary, get = re => (s.match(re) || [])[1];
+  const scope = get(/scope: ([a-z+]+)/), parts = [get(/^(\$[\d.]+M)/), (get(/(\d+) yrs/) || "?") + " yrs",
+    get(/([\d.]+% availability)/), scope === "repairs+engines+rotables" ? "full scope" : scope];
+  if (/lease engine: yes/.test(s)) parts.push("lease engine");
+  return parts.filter(Boolean).join(" · ");
+}
+function analystHeadline(msg) {   // pull the answer out of the analyst's reply: margin, profit, rules
+  if (!msg) return "";
+  const margin = (msg.match(/(-?[\d.]+)% (?:expected )?margin/i) || msg.match(/margin (?:of |is |at )?(?:about )?(-?[\d.]+)%/i) || [])[1];
+  const profit = (msg.match(/profit (?:of |is )?(-?\$[\d.]+M)/i) || msg.match(/(-?\$[\d.]+M) (?:profit|over)/i) || [])[1];
+  if (!margin && !profit) return firstSentence(msg);
+  const fails = /breaks|below the 10% minimum|can't be approved|cannot be approved|loses money|not acceptable/i.test(msg);
+  const parts = [];
+  if (margin) parts.push(`Margin ${margin}%`);
+  if (profit) parts.push(`profit ${profit}`);
+  parts.push(fails ? "<span style='color:var(--critical)'>fails the rules</span>"
+                   : "<span style='color:var(--good)'>passes the rules</span>");
+  return `<span style="font-weight:600">${parts.join(" · ")}</span>`;
+}
+function bubbleText(e) {
+  const short = s => firstSentence(s);
+  switch (e.type) {
+    case "negotiation_start": return ["System", "Negotiation starts."];
+    case "ask_analyst": return [NAMES.sales + " asks", short(e.question)];
+    case "analyst_reply": return [NAMES.pricing_analyst, analystHeadline(e.message)];
+    case "customer_calc": return [NAMES.customer, "Checks the numbers against its alternative…"];
+    case "sales_calc": return [NAMES.sales, "Checks the profit calculator…"];
+    case "blocked": return [NAMES.risk_reviewer + " blocks", short(e.message)];
+    case "blocked_out": return [NAMES.risk_reviewer, "Blocked three times in a row: no deal."];
+    case "deal_closed": return ["Deal!", e.terms ? `<span style="font-weight:600">${keyTerms(e.terms)}</span>` : ""];
+    case "no_deal": return ["No deal", `Ended after ${e.round} round(s).`];
+    default:
+      if (e.terms && (e.type === "offer" || e.type === "counter"))
+        return [`${NAMES[e.agent]} · ${e.type}`, `<span style="font-weight:600">${keyTerms(e.terms)}</span><br>${short(e.message)}`];
+      return [`${NAMES[e.agent]} · ${e.type.replace("_", " ")}`, short(e.message)];
+  }
+}
+function showBubble(e) {
+  const b = document.getElementById("bubble"), [who, text] = bubbleText(e);
+  const role = e.type === "analyst_reply" ? "pricing_analyst" : (e.agent === "system" ? "sales" : e.agent);
+  const room = where[role] || HOME[role] || "meeting_room";
+  const slot = (SLOTS[room] && SLOTS[room][role]) || [320, 220];
+  b.innerHTML = `<b style="color:${COLOURS[role] || "var(--ink)"}">${who}</b>${text || ""}`;
+  // keep the bubble inside the office, even for agents near its edges
+  const wrap = document.getElementById("office-wrap").getBoundingClientRect();
+  // text grows with the office drawing, so it stays readable on a big screen
+  const scale = wrap.width / 640;
+  b.style.fontSize = Math.max(12, Math.min(19, 11.5 * scale)) + "px";
+  b.style.maxWidth = Math.max(240, Math.min(420, 250 * scale)) + "px";
+  const half = b.offsetWidth / 2 + 6;
+  const x = Math.max(half, Math.min(wrap.width - half, slot[0] / 640 * wrap.width));
+  b.style.left = x + "px"; b.style.top = ((slot[1] - 30) / 400 * 100) + "%";
+  b.style.opacity = 1;
+}
+function feedItem(e) {
+  const li = document.createElement("li"), role = e.agent;
+  li.style.borderLeftColor = COLOURS[role] || "var(--axis)";
+  const [who, text] = bubbleText(e);
+  let html = `<span class="who" style="color:${COLOURS[role] || "var(--ink)"}">R${e.round} · ${who}</span> ${e.type === "ask_analyst" ? e.question : (e.message || (text || "").replace(/<[^>]+>/g, " "))}`;
+  if (e.terms && e.type !== "ask_analyst")
+    html += `<div class="terms">${e.terms.summary} → provider ${money(e.terms.provider_m)}, customer ${money(e.terms.customer_m)}</div>`;
+  li.innerHTML = html;
+  return li;
+}
+
+function render() {
+  const feed = document.getElementById("feed");
+  feed.innerHTML = "";
+  Object.keys(where).forEach(k => delete where[k]);
+  let last = null;
+  for (let k = 0; k <= pos; k++) {          // replay moves up to this step, so stepping back works
+    const e = steps[k].e;
+    const m = placeFor(e);
+    for (const role in m) moveAgent(role, m[role]);
+    feed.appendChild(feedItem(e));
+    last = e;
+  }
+  feed.lastChild && feed.lastChild.classList.add("current");
+  feed.scrollTop = feed.scrollHeight;
+  showBubble(last);
+  drawPoints(rep, steps[pos].i);
+  document.getElementById("scrub").value = pos;
+  document.getElementById("round").textContent = `Round ${last.round} of ${rep.max_rounds}`;
+  showResult(pos === steps.length - 1);
+}
+function showResult(done) {
+  const box = document.getElementById("result-body");
+  if (!done) { box.className = "sub"; box.innerHTML = "Shown at the end of the replay."; return; }
+  const r = rep.result, colour = { "good deal": "var(--good)", "bad deal": "var(--critical)", "missed deal": "#8a8a8a" }[r.outcome] || "#8a8a8a";
+  box.className = "";
+  box.innerHTML = `<div class="big"><span class="tag" style="background:${colour}">${r.outcome}</span></div>` +
+    (r.deal ? `<p class="sub">${r.deal}</p>` : (r.problems ? `<p class="sub">${r.problems}</p>` : "")) +
+    `<div class="row"><span>Efficiency (vs best balanced deal)</span><span>${r.efficiency === null ? "–" : pct(r.efficiency)}</span></div>` +
+    `<div class="row"><span>Provider could have had more (gap)</span><span>${pct(r.provider_gap_pct)} of its best</span></div>` +
+    `<div class="row"><span>Customer could have had more (gap)</span><span>${pct(r.customer_gap_pct)} of its best</span></div>` +
+    `<div class="row"><span>Best deal for the provider</span><span style="text-align:right;max-width:60%">${rep.best_for_provider || "–"}</span></div>` +
+    `<div class="row"><span>Best deal for the customer</span><span style="text-align:right;max-width:60%">${rep.best_for_customer || "–"}</span></div>`;
+}
+
+function load(idx) {
+  stop();
+  rep = REPLAYS[idx];
+  steps = stepsFor(rep);
+  pos = 0;
+  drawOffice();
+  const present = new Set(["customer", "sales"]);
+  rep.events.forEach(e => { if (COLOURS[e.agent]) present.add(e.agent); });
+  if (rep.description.toLowerCase().includes("full team") || rep.events.some(e => e.agent === "risk_reviewer")) present.add("risk_reviewer");
+  drawAgents([...present]);
+  drawChart(rep);
+  document.getElementById("meta").textContent =
+    `Setup ${rep.setup}: ${rep.description} · ${rep.persona_name}, seed ${rep.seed ?? "base"} · ` +
+    `${rep.scenario.hours_per_year.toLocaleString()} h/yr, $${Math.round(rep.scenario.downtime_cost_per_hour).toLocaleString()}/h downtime · ${rep.model}`;
+  const scrub = document.getElementById("scrub"); scrub.max = steps.length - 1;
+  render();
+}
+function stop() { clearTimeout(timer); timer = null; document.getElementById("play").textContent = "▶ Play"; }
+function stepTime(e) {     // reading time: a base per step + time per word of the bubble, longer for offers
+  const words = (bubbleText(e)[1] || "").replace(/<[^>]+>/g, " ").split(/\s+/).length;
+  const base = +document.getElementById("speed").value;
+  const important = ["offer", "counter", "accept", "walk_away", "blocked", "deal_closed", "no_deal"].includes(e.type);
+  return (base + words * base * 0.12) * (important ? 1.3 : 0.8);
+}
+function play() {
+  if (pos >= steps.length - 1) pos = 0;
+  document.getElementById("play").textContent = "⏸ Pause";
+  const tick = () => {
+    if (pos >= steps.length - 1) return stop();
+    pos++; render();
+    timer = setTimeout(tick, stepTime(steps[pos].e));
+  };
+  timer = setTimeout(tick, stepTime(steps[pos].e));
+}
+document.getElementById("play").onclick = () => timer ? stop() : play();
+document.getElementById("fwd").onclick = () => { stop(); if (pos < steps.length - 1) { pos++; render(); } };
+document.getElementById("back").onclick = () => { stop(); if (pos > 0) { pos--; render(); } };
+document.getElementById("scrub").oninput = ev => { stop(); pos = +ev.target.value; render(); };
+document.getElementById("speed").onchange = () => { if (timer) { stop(); play(); } };
+document.getElementById("pick").onchange = ev => load(+ev.target.value);
+document.addEventListener("keydown", ev => {
+  if (ev.target.tagName === "SELECT") return;
+  if (ev.code === "Space") { ev.preventDefault(); timer ? stop() : play(); }
+  if (ev.code === "ArrowRight") document.getElementById("fwd").click();
+  if (ev.code === "ArrowLeft") document.getElementById("back").click();
+});
+
+if (!REPLAYS.length) {
+  document.getElementById("meta").innerHTML = "No replays found. Run <code>python src/export_replay.py logs/&lt;file&gt;.jsonl</code>, then reload this page.";
+} else {
+  const pick = document.getElementById("pick");
+  REPLAYS.forEach((r, i) => { const o = document.createElement("option"); o.value = i;
+    o.textContent = `${r.setup} · ${r.persona_name} · seed ${r.seed ?? "base"} · ${r.result.outcome}`; pick.appendChild(o); });
+  load(0);
+}
+</script>
+</body>
+</html>
