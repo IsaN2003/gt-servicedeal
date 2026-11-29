@@ -1,0 +1,2 @@
+Setup B: No risk reviewer (claude-haiku-5-5)
+Scenario seed 25: 8,907 h/yr, $323,200/h downtime, budget x1.964

@@ -1,0 +1,39 @@
+Setup B: No risk reviewer (claude-haiku-5-5)
+Scenario seed 22: 8,296 h/yr, $276,500/h downtime, budget x1.687
+
+[Round 1] SALES → PRICING ANALYST: "Please check profit and margin for this opening offer: fixed pricing, $8.0M annual fee, 3% escalation, 10-year length, 97% availability, 20% penalty cap, full scope (repairs, engines, rotables), no lease engine."
+  ANALYST: "This opening offer does not work. At $8.0M/yr fixed, 3% escalation, 10 years, 97% availability, 20% penalty cap, full scope and no lease engine, the expected profit is -$0.29M, a margin of -0.4%. That breaks company rule R2 (minimum 10% margin). The offer loses money at this fee, so the fee is the main driver. Fixed pricing also means the company carries all the running-hour risk. The other terms in the offer comply with the company rules, but the fee would need to rise substantially to reach a 10% margin. I can test higher fee levels or alternative structures if you want."
+
+[Round 1] SALES → PRICING ANALYST: "What fee is needed to reach at least 10% margin for this structure? Please check $10.5M fixed, and also the same terms under per_hour pricing at $10.5M."
+  ANALYST: "At $10.5M/yr fixed, with the same terms (3% escalation, 10 years, 97% availability, 20% penalty cap, full scope, no lease engine), the expected profit is $18.11M, a margin of 21.1%, and no company rules are broken. Under per_hour pricing at $10.5M, the profit is $19.21M, a margin of 22.4%, also with no rules broken. Per-hour pricing scores slightly higher because 90% of the fee scales with actual running hours, so the company's margin is less exposed to the customer running fewer hours than the 8,296 expected. I did not test a fee between $8.0M and $10.5M, so the minimum fee that reaches 10% for fixed pricing is somewhere in that range and I have not pinned it down yet. I can run intermediate fees if you need the exact break-even point."
+
+[Round 1] SALES → PRICING ANALYST: "Profit and margin for per_hour pricing at $10.5M with the same other terms."
+  ANALYST: "Per_hour pricing at $10.5M/yr, with 3% escalation, 10 years, 97% availability, 20% penalty cap, full scope and no lease engine, gives an expected profit of $19.21M and a margin of 22.4%. No company rules are broken. This matches the result I gave you earlier. Per_hour pricing is slightly more profitable than fixed at the same fee ($18.11M, 21.1%), because 90% of the fee moves with actual running hours."
+
+[Round 1] SALES → PRICING ANALYST: "Find the lowest annual fee that keeps margin at or above 10% for fixed pricing, with the same terms. Please check $9.0M and $9.5M fixed."
+  ANALYST: "For fixed pricing with the same terms (3% escalation, 10 years, 97% availability, 20% penalty cap, full scope, no lease engine), $9.0M/yr gives a profit of $7.07M and a margin of 9.6%, which breaks rule R2 (minimum 10%). $9.5M/yr gives a profit of $10.75M and a margin of 13.9%, with no rules broken. The lowest compliant fee is therefore between $9.0M and $9.5M. I have not yet tested $9.1M to $9.4M, so I can narrow it further if you need the exact threshold. Per-hour pricing at $10.5M gives 22.4%, so it has more room if the customer prefers that structure."
+
+[Round 1] SALES → PRICING ANALYST: "Same terms at $9.0M fixed pricing."
+  ANALYST: "At $9.0M/yr fixed, with the same terms (3% escalation, 10 years, 97% availability, 20% penalty cap, full scope, no lease engine), the expected profit is $7.07M and the margin is 9.6%. That is below the 10% minimum, so it breaks rule R2. This confirms my earlier result. The lowest compliant fee for fixed pricing is between $9.0M and $9.5M."
+
+[Round 1] SALES → OFFER
+  "Thank you for the open discussion. Our proposal: a 10-year fixed-fee LTSA with full scope (repairs, engines, rotables), 97% availability, a 20% penalty cap, 3% annual escalation, and an annual fee of $10.5M in year 1. This reflects the full scope and the availability level for a baseload data centre plant. We are open to discussing the structure, including a per-hour option, to fit your cash-flow needs."
+  Terms: $10.5M/yr, fixed, 3.0% escalation, 10 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 1] CUSTOMER → COUNTER
+  "Thanks for the proposal. Full scope and 97% availability are what we need, but $10.5M fixed is above what we can support. Our counter: $9.5M year-1 fee, 2.5% escalation, same 10-year term, 97% availability, 20% penalty cap, full scope, fixed pricing. We're prepared to move quickly if this works."
+  Terms: $9.5M/yr, fixed, 2.5% escalation, 10 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: no
+
+[Round 2] SALES → PRICING ANALYST: "Profit and margin for the customer's counter: $9.5M fixed, 2.5% escalation, 10 years, 97% availability, 20% penalty cap, full scope, no lease engine. Also check the rule that 10+ year contracts need at least 2.5% escalation."
+  ANALYST: "The customer's counter ($9.5M/yr fixed, 2.5% escalation, 10 years, 97% availability, 20% penalty cap, full scope, no lease engine) gives an expected profit of $9.37M and a margin of 12.3%. No company rules are broken. The 2.5% escalation meets the rule for 10+ year contracts, since the minimum is 2.5%. It is the lowest allowed escalation for a 10-year term, so it cannot go lower. Compared with the 3% escalation case at $9.5M (13.9% margin, $10.75M profit), the counter costs about 1.6 points of margin."
+
+[Round 2] SALES → ACCEPT
+  "We can accept your counter: $9.5M year-1 fixed fee, 2.5% escalation, 10 years, 97% availability, 20% penalty cap, full scope (repairs, engines, rotables), no lease engine. Happy to move to contract drafting."
+
+======================================================================
+DEAL after 2 round(s): $9.5M/yr, fixed, 2.5% escalation, 10 yrs, 97.0% availability, 20% penalty cap, scope: repairs+engines+rotables, lease engine: no
+  Provider score: $9.37M profit, margin 12.3%
+  Customer score: $816.07M savings vs walk-away, within budget: True
+  Risk rules broken: none
+
+Log saved: D:\gt-servicedeal\logs\B_datacentre_s22_20261129_131715.jsonl  (28 events)
