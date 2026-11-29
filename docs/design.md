@@ -430,6 +430,10 @@ offers, because they never reach the customer.
 - **Start costs are a lower bound** (NREL), so start-related wear may be understated.
 - **Single plant size** (105 MW) for all personas.
 - **Downtime is assumed evenly spread** across running hours.
+- **Setup D differs from A in more than the model.** Claude Sonnet 5.5 rejects forced
+  tool use, so its agents choose whether to use a tool ("auto") and are reminded to reply
+  through one; Haiku agents are forced to. Sonnet 5.5 also thinks before answering by
+  default. D therefore compares "the stronger model as it runs", not the model alone.
 
 These are documented rather than changed, so the model is not tuned after seeing
 results.

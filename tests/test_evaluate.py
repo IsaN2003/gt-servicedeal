@@ -35,6 +35,8 @@ def test_good_deal(tmp_path, cache):
     assert row["customer_gap_m"] == pytest.approx(2.83, abs=0.01)
     assert row["provider_gap_pct"] == pytest.approx(0.26, abs=0.01)    # share of the provider's best ($9.72M)
     assert row["customer_gap_pct"] == pytest.approx(0.44, abs=0.01)    # share of the customer's best ($6.48M)
+    assert row["provider_share"] == pytest.approx(0.54, abs=0.01)     # $5.23M of $9.72M
+    assert row["customer_share"] == pytest.approx(0.31, abs=0.01)     # $2.04M of $6.48M
     assert row["efficiency"] == pytest.approx(0.62, abs=0.01)
     assert not row["on_frontier"]
     assert row["ended_by"] == "customer accept"

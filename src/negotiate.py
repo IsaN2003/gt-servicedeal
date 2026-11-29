@@ -139,20 +139,23 @@ def run_negotiation(persona_key: str, setup: str = "A", seed=None) -> dict:
 
     # --- Results ---
     print("\n" + "=" * 70)
+    # API usage, added up over every agent in this negotiation (for cost tracking)
+    agents = [a for a in (customer, sales, analyst, reviewer) if a is not None]
+    usage = {k: sum(a.usage[k] for a in agents) for k in ("input_tokens", "output_tokens", "api_calls")}
     result = {"run_id": run_id, "persona": persona_key, "setup": setup, "seed": seed, "rounds": round_no,
-              "deal": deal.model_dump() if deal else None}
+              "deal": deal.model_dump() if deal else None, "model": model, "usage": usage}
     if deal:
         prov, cust = provider_score(deal, persona), customer_score(deal, persona)
         result.update({"provider_profit_m": round(prov["profit"] / 1e6, 2), "margin": round(prov["margin"], 4),
                        "customer_value_m": round(cust["value"] / 1e6, 2), "within_budget": cust["within_budget"],
                        "rules_broken": check_risk_rules(deal, persona)})
-        log.add("deal_closed", "system", round_no, **{k: v for k, v in result.items() if k not in ("run_id", "persona", "setup", "seed")})
+        log.add("deal_closed", "system", round_no, **{k: v for k, v in result.items() if k not in ("run_id", "persona", "setup", "seed", "model")})
         print(f"DEAL after {round_no} round(s): {deal.summary()}")
         print(f"  Provider score: ${result['provider_profit_m']}M profit, margin {prov['margin']:.1%}")
         print(f"  Customer score: ${result['customer_value_m']}M savings vs walk-away, within budget: {cust['within_budget']}")
         print(f"  Risk rules broken: {result['rules_broken'] or 'none'}")
     else:
-        log.add("no_deal", "system", round_no, rounds=round_no)
+        log.add("no_deal", "system", round_no, rounds=round_no, usage=usage)
         print(f"NO DEAL after {round_no} round(s).")
 
     LOG_DIR.mkdir(exist_ok=True)

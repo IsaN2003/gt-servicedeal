@@ -15,6 +15,9 @@ from scoring import persona_economics, provider_score, customer_score, check_ris
 
 S = load_settings()
 DEFAULT_MODEL = "claude-haiku-5-5"     # setups.yaml can choose another model
+# Models that reject forced tool use (tool_choice "any" / "tool"): Claude Sonnet 5.5 returns a
+# 400 error for it. These agents use tool_choice "auto" and are reminded to reply through a tool.
+NO_FORCED_TOOL_CHOICE = {"claude-sonnet-5-5"}
 MAX_STEPS_PER_TURN = 8   # model calls per turn; the last one must be a response
 
 # --- The 8 contract terms, as a JSON schema the agents fill in -----------------
@@ -76,8 +79,10 @@ class Agent:
         self.tools = [helper_tool, respond_tool] if helper_tool else [respond_tool]
         self.run_helper = run_helper        # Python function behind the helper tool
         self.messages = []
-        self.client = anthropic.Anthropic()
+        # max_retries: if the API is busy (rate limits), wait and retry instead of crashing
+        self.client = anthropic.Anthropic(max_retries=8)
         self.tool_calls = []                # helper tool calls made, for the log
+        self.usage = {"input_tokens": 0, "output_tokens": 0, "api_calls": 0}   # for cost tracking
 
     def take_turn(self, incoming: str) -> dict:
         """Gives the agent the other side's latest message; returns its chosen action."""
@@ -90,11 +95,17 @@ class Agent:
         for step in range(1, MAX_STEPS_PER_TURN + 1):
             # On the last step, the agent must respond (no more calculator calls).
             last_step = step == MAX_STEPS_PER_TURN
-            choice = {"type": "tool", "name": "respond"} if last_step else {"type": "any"}
+            if self.model in NO_FORCED_TOOL_CHOICE:
+                choice = {"type": "auto"}
+            else:
+                choice = {"type": "tool", "name": "respond"} if last_step else {"type": "any"}
             response = self.client.messages.create(
                 model=self.model, max_tokens=1500, system=self.system,
                 tools=self.tools, tool_choice=choice, messages=self.messages,
             )
+            self.usage["input_tokens"] += response.usage.input_tokens
+            self.usage["output_tokens"] += response.usage.output_tokens
+            self.usage["api_calls"] += 1
             self.messages.append({"role": "assistant", "content": response.content})
             results = []
             action = None
@@ -108,6 +119,10 @@ class Agent:
                     self.tool_calls.append({"tool": block.name, "input": block.input, "result": result})
                 results.append({"type": "tool_result", "tool_use_id": block.id,
                                 "content": json.dumps(result), "is_error": "error" in result})
+            if not results:     # only possible with "auto": the model wrote text instead of using a tool
+                self.tool_calls.append({"respond_error": "replied without a tool"})
+                results.append({"type": "text", "text": "Reply only by calling one of your tools: "
+                                "use the respond tool to give your answer."})
             if step == MAX_STEPS_PER_TURN - 1 and action is None:
                 results.append({"type": "text", "text": "You have used all your tool checks for this turn. Call the respond tool now."})
             self.messages.append({"role": "user", "content": results})

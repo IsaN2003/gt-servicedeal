@@ -29,6 +29,20 @@ RESULTS_DIR = ROOT / "results"
 CACHE_PATH = RESULTS_DIR / "benchmark_cache.json"
 PERSONAS = load_personas()["personas"]
 
+# API prices, $ per million tokens (Claude API list prices, Nov 2026; Haiku 5.5's rate for prompts
+# up to 100,000 tokens, which every prompt here is). Only used to report what the experiment cost.
+PRICES = {"claude-haiku-5-5": {"input": 0.10, "output": 0.50},
+          "claude-sonnet-5-5": {"input": 2.00, "output": 10.00}}
+
+
+def api_cost(model: str, usage: dict) -> float:
+    """Dollar cost of one negotiation's API calls."""
+    if not usage or model not in PRICES:
+        return float("nan")
+    price = PRICES[model]
+    return (usage["input_tokens"] * price["input"] + usage["output_tokens"] * price["output"]) / 1e6
+
+
 # A deal counts as "on the frontier" if neither side could gain more than this
 # share of the best it could possibly get.
 FRONTIER_TOLERANCE = 0.01
@@ -135,6 +149,8 @@ def evaluate_log(path: Path, cache: dict) -> dict:
         "customer_calcs": count["customer_calc"],
         "ended_by": (f"{last_action['agent']} {last_action['type']}" if last_action else "max rounds"),
         "deals_possible": entry["n_acceptable"],
+        "api_calls": (final.get("usage") or {}).get("api_calls"),
+        "cost_usd": api_cost(start.get("model"), final.get("usage")),
     }
 
     # Each side is measured against the best it could possibly get, so both count equally
@@ -170,6 +186,9 @@ def evaluate_log(path: Path, cache: dict) -> dict:
             "provider_profit_m": prov["profit"] / 1e6, "customer_value_m": cust["value"] / 1e6,
             "margin": prov["margin"],
             "provider_gap_m": g["provider_gap"] / 1e6, "customer_gap_m": g["customer_gap"] / 1e6,
+            # who won the split: each side's result as a share of the best it could get
+            "provider_share": prov["profit"] / max_p if max_p else np.nan,
+            "customer_share": cust["value"] / max_v if max_v else np.nan,
             "provider_gap_pct": g["provider_gap"] / max_p if max_p else np.nan,
             "customer_gap_pct": g["customer_gap"] / max_v if max_v else np.nan,
             "on_frontier": on_frontier,
@@ -185,6 +204,7 @@ def evaluate_log(path: Path, cache: dict) -> dict:
             "problems": "", "deal": "",
             "provider_profit_m": 0.0, "customer_value_m": 0.0, "margin": np.nan,
             "provider_gap_m": g["provider_gap"] / 1e6, "customer_gap_m": g["customer_gap"] / 1e6,
+            "provider_share": 0.0, "customer_share": 0.0,
             "provider_gap_pct": 1.0 if entry["n_acceptable"] else np.nan,
             "customer_gap_pct": 1.0 if entry["n_acceptable"] else np.nan,
             "on_frontier": False,
@@ -197,9 +217,10 @@ def evaluate_log(path: Path, cache: dict) -> dict:
 
 COLUMNS = ["run_id", "setup", "persona", "seed", "model", "outcome", "problems", "deal",
            "provider_profit_m", "customer_value_m", "margin", "provider_gap_m", "customer_gap_m",
-           "provider_gap_pct", "customer_gap_pct",
+           "provider_share", "customer_share", "provider_gap_pct", "customer_gap_pct",
            "efficiency", "on_frontier", "deals_possible", "rounds", "sales_offers", "customer_counters",
-           "blocked", "analyst_questions", "sales_calcs", "customer_calcs", "ended_by"]
+           "blocked", "analyst_questions", "sales_calcs", "customer_calcs", "ended_by",
+           "api_calls", "cost_usd"]
 
 
 def write_csv(rows: list[dict], path: Path) -> None:
@@ -225,14 +246,18 @@ def print_summary(rows: list[dict]) -> None:
     for r in rows:
         groups[(r["setup"], r["persona"])].append(r)
     header = (f"{'setup':<6}{'persona':<12}{'runs':>5}{'good':>6}{'bad':>5}{'missed':>8}{'no-deal ok':>11}"
-              f"{'efficiency':>12}{'prov gap':>10}{'cust gap':>10}{'rounds':>8}{'blocks':>8}")
+              f"{'efficiency':>12}{'prov gap':>10}{'cust gap':>10}{'rounds':>8}{'blocks':>8}{'cost $':>9}")
     print("\n" + header + "\n" + "-" * len(header))
     for (setup, persona), rs in sorted(groups.items()):
         n = lambda o: sum(r["outcome"] == o for r in rs)
         print(f"{setup:<6}{persona:<12}{len(rs):>5}{n('good deal'):>6}{n('bad deal'):>5}{n('missed deal'):>8}"
               f"{n('correct no deal'):>11}{fmt(mean(r['efficiency'] for r in rs), '.0%', 12)}"
               f"{fmt(mean(r['provider_gap_pct'] for r in rs), '.0%', 10)}{fmt(mean(r['customer_gap_pct'] for r in rs), '.0%', 10)}"
-              f"{mean(r['rounds'] for r in rs):>8.1f}{mean(r['blocked'] for r in rs):>8.1f}")
+              f"{mean(r['rounds'] for r in rs):>8.1f}{mean(r['blocked'] for r in rs):>8.1f}"
+              f"{fmt(sum(r['cost_usd'] for r in rs if not np.isnan(r['cost_usd'])) if rs else np.nan, '.2f', 9)}")
+    costs = [r["cost_usd"] for r in rows if not np.isnan(r["cost_usd"])]
+    print(f"\nTotal API cost of these runs: ${sum(costs):.2f}"
+          + (f" ({len(rows) - len(costs)} older runs without usage data)" if len(costs) < len(rows) else ""))
     print("\nefficiency = the deal's score as a share of the best possible, with each side scored against"
           "\n             the best it could get, so both sides count equally (missed deals count as 0%)."
           "\ngaps = how much more each side could have had without the other losing, as a share of the"
@@ -255,6 +280,7 @@ def print_detail(row: dict, entry: dict) -> None:
     else:
         print(f"Gaps:    provider could have had ${row['provider_gap_m']:.2f}M more ({row['provider_gap_pct']:.0%} of its best), "
               f"customer ${row['customer_gap_m']:.2f}M more ({row['customer_gap_pct']:.0%} of its best)")
+        print(f"Split:   provider got {row['provider_share']:.0%} of its best, customer {row['customer_share']:.0%} of its best")
         print(f"Efficiency: {row['efficiency']:.0%}   on frontier: {row['on_frontier']}")
     print(f"Process: {row['rounds']} rounds, {row['sales_offers']} sales offers, {row['customer_counters']} counters, "
           f"{row['blocked']} blocked, {row['analyst_questions']} analyst questions, ended by {row['ended_by']}")
