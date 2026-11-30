@@ -37,7 +37,6 @@
   .fit { flex: 1; min-height: 0; container-type: size; display: flex; align-items: center; justify-content: center; }
   #office-wrap { position: relative; width: min(100cqw, 160cqh); aspect-ratio: 640 / 400; }
   #office { width: 100%; height: 100%; display: block; shape-rendering: crispEdges; }
-  .agent { transition: transform 0.7s ease-in-out; }
   .room-label { font: 600 11px system-ui, sans-serif; fill: #5d5648; letter-spacing: .03em; }
   .agent-label { font: 600 10px system-ui, sans-serif; fill: var(--ink); }
   .bubble { position: absolute; width: max-content; background: var(--surface); border: 1px solid var(--axis);
@@ -140,11 +139,11 @@ function drawOffice() {
   office.innerHTML = "";
   el("rect", { x: 0, y: 0, width: 640, height: 400, fill: "#ece6d8" }, office);
   // corridors joining the rooms
-  el("rect", { x: 176, y: 200, width: 44, height: 36, fill: "#e3dccb" }, office);
-  el("rect", { x: 420, y: 200, width: 44, height: 36, fill: "#e3dccb" }, office);
-  el("rect", { x: 300, y: 106, width: 40, height: 24, fill: "#e3dccb" }, office);
-  el("rect", { x: 420, y: 80, width: 44, height: 30, fill: "#e3dccb" }, office);
-  el("rect", { x: 420, y: 300, width: 44, height: 30, fill: "#e3dccb" }, office);
+  el("rect", { x: 172, y: 200, width: 52, height: 36, fill: "#e3dccb" }, office);   // HQ - meeting room
+  el("rect", { x: 300, y: 102, width: 40, height: 32, fill: "#e3dccb" }, office);   // meeting room - risk office
+  el("rect", { x: 416, y: 80, width: 52, height: 30, fill: "#e3dccb" }, office);    // risk office - sales desk
+  el("rect", { x: 416, y: 280, width: 52, height: 26, fill: "#e3dccb" }, office);   // meeting room - pricing lab
+  el("rect", { x: 528, y: 180, width: 32, height: 30, fill: "#e3dccb" }, office);   // sales desk - pricing lab
   for (const [id, r] of Object.entries(ROOMS)) {
     el("rect", { x: r.x, y: r.y, width: r.w, height: r.h, fill: "var(--floor)", stroke: "var(--wall)", "stroke-width": 4, rx: 3 }, office);
     // floor tiles
@@ -154,6 +153,9 @@ function drawOffice() {
           el("rect", { x: tx, y: ty, width: 16, height: 16, fill: "#efe9dc" }, office);
     const t = el("text", { x: r.x + 10, y: r.y + 18, class: "room-label" }, office); t.textContent = r.label;
   }
+  // doorways: open the walls where the corridors meet the rooms
+  [[170, 204, 56, 28], [304, 100, 32, 36], [414, 83, 56, 24], [414, 282, 56, 22], [530, 178, 28, 34]]
+    .forEach(([x, y, w, h]) => el("rect", { x, y, width: w, height: h, fill: "#e3dccb" }, office));
   // furniture: simple pixel blocks
   el("rect", { x: 270, y: 196, width: 100, height: 30, fill: "#a5835a" }, office);          // meeting table
   el("rect", { x: 274, y: 200, width: 92, height: 22, fill: "#b8956a" }, office);
@@ -190,8 +192,8 @@ function drawAgents(present) {
     el("rect", { x: -6, y: -29, width: 12, height: 4, fill: "#4a3a2c" }, g);      // hair
     el("rect", { x: -3, y: -23, width: 2, height: 2, fill: "#222" }, g);          // eyes
     el("rect", { x: 2, y: -23, width: 2, height: 2, fill: "#222" }, g);
-    el("rect", { x: -6, y: -2, width: 5, height: 6, fill: "#3b4450" }, g);        // legs
-    el("rect", { x: 1, y: -2, width: 5, height: 6, fill: "#3b4450" }, g);
+    g.legs = [el("rect", { x: -6, y: -2, width: 5, height: 6, fill: "#3b4450" }, g),   // legs (they move when walking)
+              el("rect", { x: 1, y: -2, width: 5, height: 6, fill: "#3b4450" }, g)];
     const lbl = el("text", { x: 0, y: 17, "text-anchor": "middle", class: "agent-label" }, g);
     lbl.textContent = NAMES[role];
     agentNodes[role] = g;
@@ -309,11 +311,84 @@ function stepsFor(r) {   // events shown as steps (the analyst's raw calculation
   });
   return out;
 }
-function moveAgent(role, room) {
-  if (!agentNodes[role]) return;
-  where[role] = room;
-  const slot = (SLOTS[room] && SLOTS[room][role]) || SLOTS[HOME[role]][role];
-  agentNodes[role].style.transform = `translate(${slot[0]}px, ${slot[1]}px)`;
+function moveAgent(role, room) { if (agentNodes[role]) where[role] = room; }   // where the agent should be
+
+// ---------- Walking ----------
+// Doorways between rooms: [room A, room B, point just inside A, point just inside B]
+const DOORS = [
+  ["customer_hq", "meeting_room", [164, 218], [232, 218]],
+  ["meeting_room", "risk_office", [320, 142], [320, 94]],
+  ["risk_office", "sales_desk", [408, 95], [476, 95]],
+  ["meeting_room", "pricing_lab", [408, 293], [476, 293]],
+  ["sales_desk", "pricing_lab", [544, 172], [544, 218]],
+];
+const actual = {};        // where each agent is drawn now: { room, x, y }
+let walks = {}, walkFrame = null, bubbleTimer = null;
+const slotOf = (role, room) => (SLOTS[room] && SLOTS[room][role]) || SLOTS[HOME[role]][role];
+
+function route(from, to) {                 // rooms to pass through (breadth-first search over doorways)
+  const prev = { [from]: null }, queue = [from];
+  while (queue.length) {
+    const r = queue.shift();
+    if (r === to) break;
+    for (const [a, b] of DOORS) for (const [x, y] of [[a, b], [b, a]])
+      if (x === r && !(y in prev)) { prev[y] = r; queue.push(y); }
+  }
+  const rooms = [];
+  for (let r = to; r !== null && r !== undefined; r = prev[r]) rooms.unshift(r);
+  return rooms;
+}
+function waypoints(role, fromRoom, toRoom) {
+  const pts = [], rooms = route(fromRoom, toRoom);
+  for (let i = 0; i < rooms.length - 1; i++) {
+    const d = DOORS.find(([a, b]) => (a === rooms[i] && b === rooms[i + 1]) || (b === rooms[i] && a === rooms[i + 1]));
+    pts.push(...(d[0] === rooms[i] ? [d[2], d[3]] : [d[3], d[2]]));
+  }
+  pts.push(slotOf(role, toRoom));
+  return pts;
+}
+function draw(role) {
+  const a = actual[role];
+  agentNodes[role].setAttribute("transform", `translate(${a.x.toFixed(1)},${a.y.toFixed(1)})`);
+}
+function snap(role, room) {
+  const [x, y] = slotOf(role, room);
+  actual[role] = { room, x, y };
+  delete walks[role];
+  agentNodes[role].legs.forEach(l => l.setAttribute("height", 6));
+  draw(role);
+}
+function walkSpeed() { return 170 * 900 / +document.getElementById("speed").value; }   // viewBox units per second
+function startWalk(role, room) {           // returns how long the walk takes, in ms
+  if (walks[role]) snap(role, walks[role].room);          // finish any walk still going
+  const pts = waypoints(role, actual[role].room, room);
+  let len = 0, x = actual[role].x, y = actual[role].y;
+  for (const [px, py] of pts) { len += Math.hypot(px - x, py - y); x = px; y = py; }
+  walks[role] = { room, pts, i: 0 };
+  actual[role].room = room;
+  if (!walkFrame) walkFrame = requestAnimationFrame(stepWalks);
+  return len / walkSpeed() * 1000;
+}
+let lastT = null;
+function stepWalks(t) {
+  const dt = lastT === null ? 0 : Math.min(0.05, (t - lastT) / 1000);
+  lastT = t;
+  for (const role of Object.keys(walks)) {
+    const w = walks[role], a = actual[role];
+    let budget = walkSpeed() * dt;
+    while (budget > 0 && w.i < w.pts.length) {
+      const [tx, ty] = w.pts[w.i], d = Math.hypot(tx - a.x, ty - a.y);
+      if (d <= budget) { a.x = tx; a.y = ty; budget -= d; w.i++; }
+      else { a.x += (tx - a.x) / d * budget; a.y += (ty - a.y) / d * budget; budget = 0; }
+    }
+    const stride = Math.floor(t / 130) % 2;                 // legs alternate while walking
+    agentNodes[role].legs[0].setAttribute("height", stride ? 6 : 4);
+    agentNodes[role].legs[1].setAttribute("height", stride ? 4 : 6);
+    draw(role);
+    if (w.i >= w.pts.length) snap(role, w.room);
+  }
+  if (Object.keys(walks).length) walkFrame = requestAnimationFrame(stepWalks);
+  else { walkFrame = null; lastT = null; }
 }
 function placeFor(e) {   // who moves where for this event
   const m = {};
@@ -402,7 +477,7 @@ function feedItem(e) {
   return li;
 }
 
-function render() {
+function render(animate = false) {
   const feed = document.getElementById("feed");
   feed.innerHTML = "";
   Object.keys(where).forEach(k => delete where[k]);
@@ -416,11 +491,27 @@ function render() {
   }
   feed.lastChild && feed.lastChild.classList.add("current");
   feed.scrollTop = feed.scrollHeight;
-  showBubble(last);
+  // move the drawn agents: walk to the new places when playing forward, jump when scrubbing or going back
+  let longest = 0, actorWalk = 0;
+  const actor = last.type === "analyst_reply" ? "pricing_analyst" : last.agent;
+  for (const role of Object.keys(agentNodes)) {
+    const target = where[role] || HOME[role];
+    if (!actual[role]) { snap(role, target); continue; }
+    const current = walks[role] ? walks[role].room : actual[role].room;
+    if (animate && current !== target) {
+      const ms = startWalk(role, target);
+      longest = Math.max(longest, ms);
+      if (role === actor) actorWalk = ms;
+    } else if (!animate) snap(role, target);
+  }
+  clearTimeout(bubbleTimer);
+  document.getElementById("bubble").style.opacity = 0;
+  bubbleTimer = setTimeout(() => showBubble(last), actorWalk);   // speak once arrived
   drawPoints(rep, steps[pos].i);
   document.getElementById("scrub").value = pos;
   document.getElementById("round").textContent = `Round ${last.round} of ${rep.max_rounds}`;
   showResult(pos === steps.length - 1);
+  return longest;
 }
 function showResult(done) {
   const box = document.getElementById("result-body");
@@ -445,6 +536,9 @@ function load(idx) {
   const present = new Set(["customer", "sales"]);
   rep.events.forEach(e => { if (COLOURS[e.agent]) present.add(e.agent); });
   if (rep.description.toLowerCase().includes("full team") || rep.events.some(e => e.agent === "risk_reviewer")) present.add("risk_reviewer");
+  for (const k of Object.keys(actual)) delete actual[k];
+  for (const k of Object.keys(agentNodes)) delete agentNodes[k];
+  walks = {};
   drawAgents([...present]);
   drawChart(rep);
   document.getElementById("meta").textContent =
@@ -465,13 +559,14 @@ function play() {
   document.getElementById("play").textContent = "⏸ Pause";
   const tick = () => {
     if (pos >= steps.length - 1) return stop();
-    pos++; render();
-    timer = setTimeout(tick, stepTime(steps[pos].e));
+    pos++;
+    const walking = render(true);
+    timer = setTimeout(tick, Math.max(stepTime(steps[pos].e), walking + stepTime(steps[pos].e) * 0.6));
   };
   timer = setTimeout(tick, stepTime(steps[pos].e));
 }
 document.getElementById("play").onclick = () => timer ? stop() : play();
-document.getElementById("fwd").onclick = () => { stop(); if (pos < steps.length - 1) { pos++; render(); } };
+document.getElementById("fwd").onclick = () => { stop(); if (pos < steps.length - 1) { pos++; render(true); } };
 document.getElementById("back").onclick = () => { stop(); if (pos > 0) { pos--; render(); } };
 document.getElementById("scrub").oninput = ev => { stop(); pos = +ev.target.value; render(); };
 document.getElementById("speed").onchange = () => { if (timer) { stop(); play(); } };
