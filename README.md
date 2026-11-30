@@ -15,6 +15,7 @@ https://github.com/user-attachments/assets/1c0ee9fa-efe0-4fff-9fa8-2a54335df0d2
 
 
 **▶ [Watch the negotiations live](https://isan2003.github.io/gt-servicedeal/visual/deal_room.html)**: four featured negotiations, replayable in your browser.
+
 ---
 
 ## The question
