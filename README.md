@@ -9,8 +9,11 @@ setups and one exploratory follow-up show which parts of the team actually help.
 
 > Personal portfolio project. Built with public cost data (EIA, NREL) and my own assumptions; no company data.
 
-![Deal room replay](visual/demo.gif)
-<!-- TODO: record the replay (visual/deal_room.html) and save it as visual/demo.gif -->
+
+
+https://github.com/user-attachments/assets/1c0ee9fa-efe0-4fff-9fa8-2a54335df0d2
+
+
 
 ---
 
